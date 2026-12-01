@@ -22,7 +22,7 @@ npm install
 npm run serve
 ```
 
-打开终端输出的本地地址，通常为 `http://localhost:1313/`。这些命令使用系统已安装的 Hugo 0.121.1 Extended，不通过 npm 另行下载 Hugo。正文放在 `content/zh-cn/`，学习笔记入口为 `content/zh-cn/docs/_index.md`。
+打开终端输出的本地地址，通常为 `http://localhost:1313/`。这些命令使用系统已安装的 Hugo 0.121.1 Extended，不通过 npm 另行下载 Hugo。正文放在 `content/zh-cn/`，按协议分为顶级 section：`mcp/`、`a2a/`、`skills/`，各自出现在顶部导航。
 
 ## 构建
 

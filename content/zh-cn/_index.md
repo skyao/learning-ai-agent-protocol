@@ -3,8 +3,8 @@ title: AI Agent 协议学习笔记
 ---
 
 {{< blocks/cover title="AI Agent 协议学习笔记" image_anchor="top" height="full" >}}
-<a class="btn btn-lg btn-primary me-3 mb-4" href="./docs/">
-  阅读笔记内容 <i class="fas fa-arrow-alt-circle-right ms-2"></i>
+<a class="btn btn-lg btn-primary me-3 mb-4" href="./mcp/">
+  从 MCP 开始阅读 <i class="fas fa-arrow-alt-circle-right ms-2"></i>
 </a>
 <a class="btn btn-lg btn-secondary me-3 mb-4" href="https://github.com/skyao/learning-ai-agent-protocol">
   查看笔记源码 <i class="fab fa-github ms-2 "></i>
