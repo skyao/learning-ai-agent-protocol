@@ -33,7 +33,8 @@ CopilotKit 按"控制度 vs 自由度"把生成式 UI 分成三类：
 
 ## 怎么组合
 
-- AG-UI 官方集成列表把 A2UI 和 MCP Apps 都列为"已支持"：AG-UI 负责把 Agent 产生的 UI 描述或 UI 资源随事件流送到前端，再由对应的渲染器渲染（具体承载方式待阅读集成文档后补充）
+- A2UI v1.0 规范把 AG-UI 列为 Agent ↔ 用户交互的**标准传输绑定**；A2UI v0.9 发布时，任何 AG-UI Agent 都可以通过 AG-UI 中间件驱动 A2UI（CopilotKit 提供 `--framework a2ui` 模板）。见 [A2UI 传输与集成](../../a2ui/transport/)
+- AG-UI 官方集成列表也把 MCP Apps 列为"已支持"
 - 反过来，用 A2UI 或 MCP Apps **不一定**需要 AG-UI；AG-UI 的价值在于统一了"运行过程"这一层（流式文本、工具调用、状态、中断），而不仅仅是 UI
 
 更多 A2UI 和 MCP Apps 的内容见同级的 [A2UI](../../a2ui/) 和 [MCP Apps](../../mcp-apps/)。
