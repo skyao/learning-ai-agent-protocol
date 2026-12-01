@@ -53,22 +53,32 @@ interface BaseEvent {
 
 ## 一个完整的事件流示例
 
-用户问"北京天气怎么样"，Agent 调用一个后端工具后回答。下面是示意（省略了 `type` 以外的部分字段）：
+用户问"北京天气怎么样"，Agent 调用一个后端工具后回答。下面是示意，只列出关键字段：
 
-```text
-RUN_STARTED            threadId=t1 runId=r1
-STEP_STARTED           stepName="plan"
-TOOL_CALL_START        toolCallId=tc1 toolCallName="get_weather" parentMessageId=m1
-TOOL_CALL_ARGS         toolCallId=tc1 delta='{"city":'
-TOOL_CALL_ARGS         toolCallId=tc1 delta='"北京"}'
-TOOL_CALL_END          toolCallId=tc1
-TOOL_CALL_RESULT       messageId=m2 toolCallId=tc1 content='{"temp":3,"sky":"晴"}'
-STEP_FINISHED          stepName="plan"
-TEXT_MESSAGE_START     messageId=m3 role="assistant"
-TEXT_MESSAGE_CONTENT   messageId=m3 delta="北京今天晴，"
-TEXT_MESSAGE_CONTENT   messageId=m3 delta="气温 3°C。"
-TEXT_MESSAGE_END       messageId=m3
-RUN_FINISHED           threadId=t1 runId=r1 outcome={type:"success"}
+```mermaid
+sequenceDiagram
+    participant C as 前端（AG-UI Client）
+    participant A as Agent
+    C->>A: POST RunAgentInput（threadId=t1, runId=r1, messages）
+    A-->>C: RUN_STARTED（threadId=t1, runId=r1）
+    A-->>C: STEP_STARTED（stepName=plan）
+    rect rgba(100, 150, 240, 0.12)
+    Note over C,A: 工具调用：开始—参数—结束
+    A-->>C: TOOL_CALL_START（toolCallId=tc1, toolCallName=get_weather）
+    A-->>C: TOOL_CALL_ARGS（delta='{"city":'）
+    A-->>C: TOOL_CALL_ARGS（delta='"北京"}'）
+    A-->>C: TOOL_CALL_END（toolCallId=tc1）
+    A-->>C: TOOL_CALL_RESULT（toolCallId=tc1, content='{"temp":3,"sky":"晴"}'）
+    end
+    A-->>C: STEP_FINISHED（stepName=plan）
+    rect rgba(100, 200, 120, 0.12)
+    Note over C,A: 文本消息：开始—内容—结束
+    A-->>C: TEXT_MESSAGE_START（messageId=m3, role=assistant）
+    A-->>C: TEXT_MESSAGE_CONTENT（delta="北京今天晴，"）
+    A-->>C: TEXT_MESSAGE_CONTENT（delta="气温 3°C。"）
+    A-->>C: TEXT_MESSAGE_END（messageId=m3）
+    end
+    A-->>C: RUN_FINISHED（outcome: success）
 ```
 
 ## 1. 运行与步骤

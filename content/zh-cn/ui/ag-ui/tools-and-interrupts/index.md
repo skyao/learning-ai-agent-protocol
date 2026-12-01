@@ -49,12 +49,23 @@ description: >
 
 需要人审批或补充信息时，Agent 不是挂起连接等待，而是**结束当前运行**并声明中断；客户端收集用户决定后，**发起一个新运行**来恢复。
 
-```text
-运行 r1: RUN_STARTED → ...工具调用 / 文本 / STATE_SNAPSHOT / MESSAGES_SNAPSHOT...
-        → RUN_FINISHED outcome={type:"interrupt", interrupts:[...]}
-            ↓ 用户做决定
-运行 r2（同一 threadId，新 runId，RunAgentInput 带 resume）
-        → RUN_STARTED → TOOL_CALL_RESULT ... → RUN_FINISHED outcome={type:"success"}
+```mermaid
+sequenceDiagram
+    actor U as 用户
+    participant C as 前端（AG-UI Client）
+    participant A as Agent
+    C->>A: 运行 r1：POST RunAgentInput（threadId=t1, runId=r1）
+    A-->>C: RUN_STARTED
+    A-->>C: 工具调用 / 文本消息 ...
+    A-->>C: STATE_SNAPSHOT + MESSAGES_SNAPSHOT（恢复所需的状态）
+    A-->>C: RUN_FINISHED（outcome: interrupt, interrupts=[int-1]）
+    Note over A: 运行 r1 结束，连接不保持
+    C->>U: 展示 interrupt.message，按 responseSchema 收集回答
+    U->>C: 批准 / 拒绝 / 修改参数
+    C->>A: 运行 r2：POST RunAgentInput（threadId=t1, runId=r2, resume=[int-1: resolved]）
+    A-->>C: RUN_STARTED
+    A-->>C: TOOL_CALL_RESULT（原 toolCallId）
+    A-->>C: RUN_FINISHED（outcome: success）
 ```
 
 ### Interrupt 对象

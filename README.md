@@ -22,7 +22,7 @@ npm install
 npm run serve
 ```
 
-打开终端输出的本地地址，通常为 `http://localhost:1313/`。这些命令使用系统已安装的 Hugo 0.121.1 Extended，不通过 npm 另行下载 Hugo。正文放在 `content/zh-cn/`，按协议分为 6 个顶级 section，各自出现在顶部导航：`overview/`（总览）、`mcp/`、`a2a/`、`skills/`（含 AGENTS.md）、`interaction/`（ACP、AG-UI、A2UI、MCP Apps）、`ecosystem/`（发现与身份、支付与商业）。
+打开终端输出的本地地址，通常为 `http://localhost:1313/`。这些命令使用系统已安装的 Hugo 0.121.1 Extended，不通过 npm 另行下载 Hugo。正文放在 `content/zh-cn/`，按协议分为 8 个顶级 section，各自出现在顶部导航：`overview/`（总览）、`mcp/`、`a2a/`、`skills/`（含 AGENTS.md）、`acp/`（Agent Client Protocol）、`ui/`（AG-UI、A2UI、MCP Apps）、`identity/`（ANP、AGNTCY、ANS）、`payment/`（AP2、UCP、Agentic Commerce Protocol、x402）。
 
 ## 构建
 

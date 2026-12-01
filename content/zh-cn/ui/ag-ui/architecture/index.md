@@ -11,14 +11,23 @@ description: >
 
 ## 组件
 
-```text
-┌─────────────┐     RunAgentInput (POST)      ┌──────────────┐
-│ Application │ ───────────────────────────▶ │              │
-│   (前端)     │                               │    Agent     │
-│ AG-UI Client│ ◀─────────────────────────── │  (后端框架)   │
-└─────────────┘   有序的 BaseEvent 事件流      └──────────────┘
-        │                                            ▲
-        └──────────── 可选：Secure Proxy ────────────┘
+```mermaid
+flowchart LR
+    subgraph FE["前端"]
+        App["Application<br/>面向用户的应用"]
+        Client["AG-UI Client<br/>如 HttpAgent"]
+        App --- Client
+    end
+    Proxy["Secure Proxy<br/>（可选）"]
+    subgraph BE["后端"]
+        A1["Agent A<br/>如 LangGraph"]
+        A2["Agent B<br/>如 CrewAI"]
+    end
+    Client -- "RunAgentInput（POST）" --> Proxy
+    Proxy -- "有序的 BaseEvent 事件流" --> Client
+    Proxy <--> A1
+    Proxy <--> A2
+    Client -. "也可直连" .-> A1
 ```
 
 - **Application**：面向用户的应用，聊天界面或任何带 AI 的应用
