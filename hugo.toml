@@ -1,5 +1,5 @@
 baseURL = "/"
-title = "xxx学习笔记"
+title = "AI Agent 协议学习笔记"
 
 # Language settings
 contentDir = "content/zh-cn"
@@ -59,8 +59,8 @@ languageName ="中文"
 # Weight used for sorting.
 weight = 1
 [languages.zh-cn.params]
-title = "xxx学习笔记"
-description = "xxx学习笔记，记录学习xxx的过程和相关资料"
+title = "AI Agent 协议学习笔记"
+description = "AI Agent 协议学习笔记，记录学习 AI Agent 协议的过程和相关资料"
 contentDir = "content/zh-cn"
 time_format_default = "2006.01.02"
 time_format_blog = "2006.01.02"
@@ -106,12 +106,12 @@ version = "0.0"
 
 # A link to latest version of the docs. Used in the "version-banner" partial to
 # point people to the main doc site.
-url_latest_version = "https://skyao.net/learning-xxx"
+url_latest_version = "https://skyao.net/learning-ai-agent-protocol/"
 
 # Repository configuration (URLs for in-page links to opening issues and suggesting changes)
-github_repo = "https://github.com/skyao/learning-xxx"
+github_repo = "https://github.com/skyao/learning-ai-agent-protocol"
 # An optional link to a related project repo. For example, the sibling repository where your product code lives.
-github_project_repo = "https://github.com/skyao/learning-xxx"
+github_project_repo = "https://github.com/skyao/learning-ai-agent-protocol"
 
 # Specify a value here if your content directory is not in your repo's root directory
 # github_subdir = ""
@@ -121,7 +121,7 @@ github_project_repo = "https://github.com/skyao/learning-xxx"
 github_branch= "main"
 
 # Google Custom Search Engine ID. Remove or comment out to disable search.
-gcs_engine_id = "d3c56aefaae284df1"
+gcs_engine_id = "a15bffdcd6bf4423d"
 # enable google analytics
 [services.googleAnalytics]
   id = "G-4BVWTNS4MB"
