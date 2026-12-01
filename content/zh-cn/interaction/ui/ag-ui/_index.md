@@ -4,6 +4,43 @@ linkTitle: "AG-UI"
 weight: 10
 date: 2026-12-01
 description: >
-  AG-UI：把 Agent 运行过程以事件流推送给前端的运行时协议
+  AG-UI（Agent–User Interaction Protocol）：把 Agent 运行过程以类型化事件流推送给前端的开放协议
 ---
 
+## 一句话
+
+AG-UI 定义了"一次请求进去，一条有序的类型化事件流出来"：客户端 POST 一个 `RunAgentInput`，Agent 以事件流返回文本、工具调用、推理、共享状态和进度。它不规定 UI 长什么样，只规定 Agent 与前端之间的**运行时连接**。
+
+## 在协议栈中的位置
+
+| 交互对象 | 协议 |
+|---|---|
+| Agent ↔ 工具与数据 | MCP |
+| Agent ↔ Agent | A2A |
+| **Agent ↔ 用户（应用）** | **AG-UI** |
+
+AG-UI 官方文档自己就是这样定位的。A2UI、MCP Apps 这类生成式 UI 规范负责"画什么"，AG-UI 负责"怎么传、怎么交互"，二者互补，见 [AG-UI 与生成式 UI](generative-ui/)。
+
+## 基本信息
+
+| 项 | 内容 |
+|---|---|
+| 起源 | CopilotKit 与 LangChain、CrewAI 的合作，2025-05 发布 |
+| 当前版本 | 1.0（稳定，由 JSON Schema 定义）；1.1 处于草案阶段 |
+| 事件 | 8 个家族共 31 种事件类型 |
+| 传输 | 不强制；官方客户端支持 HTTP + SSE、HTTP + Protobuf 二进制 |
+| 一方 SDK | TypeScript、Python、.NET |
+| 许可 | MIT |
+| 仓库 | [ag-ui-protocol/ag-ui](https://github.com/ag-ui-protocol/ag-ui) |
+| 文档 | [docs.ag-ui.com](https://docs.ag-ui.com/) |
+
+## 阅读顺序
+
+1. [介绍](introduction/)：为什么需要 AG-UI，生态支持情况
+2. [架构](architecture/)：`run(input)` 接口、`RunAgentInput`、`HttpAgent`、传输
+3. [事件](events/)：31 种事件逐个说明，这是协议的核心
+4. [消息](messages/)：消息类型与多模态内容
+5. [状态](state/)：共享状态、JSON Patch、事件流的序列化与压缩
+6. [工具与中断](tools-and-interrupts/)：前端工具、人在回路（human-in-the-loop）
+7. [AG-UI 与生成式 UI](generative-ui/)：与 A2UI、MCP Apps 的关系
+8. [参考资料](reference/)
