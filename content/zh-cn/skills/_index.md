@@ -10,6 +10,6 @@ date: 2025-10-16
 cascade:
 - type: "docs"
 description: >
-  Agent Skills：用文件和文件夹打包流程、脚本和领域知识，为 Agent 动态加载专业能力
+  Agent Skills 与 AGENTS.md：以文件形式为 Agent 提供流程、脚本、领域知识和项目说明
 ---
 
