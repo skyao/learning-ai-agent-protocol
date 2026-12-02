@@ -37,10 +37,12 @@ AG-UI 官方文档自己就是这样定位的。A2UI、MCP Apps 这类生成式 
 ## 阅读顺序
 
 1. [介绍](introduction/)：为什么需要 AG-UI，生态支持情况
-2. [架构](architecture/)：`run(input)` 接口、`RunAgentInput`、`HttpAgent`、传输
-3. [事件](events/)：31 种事件逐个说明，这是协议的核心
-4. [消息](messages/)：消息类型与多模态内容
-5. [状态](state/)：共享状态、JSON Patch、事件流的序列化与压缩
-6. [工具与中断](tools-and-interrupts/)：前端工具、人在回路（human-in-the-loop）
-7. [AG-UI 与生成式 UI](generative-ui/)：与 A2UI、MCP Apps 的关系
-8. [参考资料](reference/)
+2. [采用情况](adoption/)：哪些框架、云平台、商业产品原生支持 AG-UI，逐项附证据
+3. [架构](architecture/)：`run(input)` 接口、`RunAgentInput`、`HttpAgent`、传输
+4. [事件](events/)：31 种事件逐个说明，这是协议的核心
+5. [消息](messages/)：消息类型与多模态内容
+6. [状态](state/)：共享状态、JSON Patch、事件流的序列化与压缩
+7. [工具与中断](tools-and-interrupts/)：前端工具、人在回路（human-in-the-loop）
+8. [AG-UI 与生成式 UI](generative-ui/)：与 A2UI、MCP Apps 的关系
+9. [实践：多 Agent 对话网关](practice/)：Web 统一讲 AG-UI，网关用适配器接入 pi、DeepSeek Harness、LangGraph，把上面的概念全部用一遍
+10. [参考资料](reference/)
