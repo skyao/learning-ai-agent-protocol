@@ -47,6 +47,8 @@ AG-UI 源自 CopilotKit 与 LangChain、CrewAI 的合作，2025-05 发布。GitH
 
 ## 生态支持（2026-12）
 
+> 下表按 AG-UI 项目自己的分类整理。逐项核实厂商证据、按证据强度分级的版本见 [采用情况](../adoption/)。
+
 | 类别 | 项目 |
 |---|---|
 | 合作伙伴集成 | LangChain（LangGraph）、CrewAI |
