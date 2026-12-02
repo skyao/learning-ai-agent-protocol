@@ -44,5 +44,6 @@ AG-UI 官方文档自己就是这样定位的。A2UI、MCP Apps 这类生成式 
 6. [状态](state/)：共享状态、JSON Patch、事件流的序列化与压缩
 7. [工具与中断](tools-and-interrupts/)：前端工具、人在回路（human-in-the-loop）
 8. [AG-UI 与生成式 UI](generative-ui/)：与 A2UI、MCP Apps 的关系
-9. [实践：多 Agent 对话网关](practice/)：Web 统一讲 AG-UI，网关用适配器接入 pi、DeepSeek Harness、LangGraph，把上面的概念全部用一遍
-10. [参考资料](reference/)
+9. [场景用法](scenarios/)：按场景学，用户要做什么就用哪些事件和字段，从最简单的纯文本一问一答开始
+10. [实践：多 Agent 对话网关](practice/)：Web 统一讲 AG-UI，网关用适配器接入 pi、DeepSeek Harness、LangGraph，把上面的概念全部用一遍
+11. [参考资料](reference/)
