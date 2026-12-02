@@ -47,3 +47,4 @@ AG-UI 官方文档自己就是这样定位的。A2UI、MCP Apps 这类生成式 
 9. [场景用法](scenarios/)：按场景学，用户要做什么就用哪些事件和字段，从最简单的纯文本一问一答开始
 10. [实践：多 Agent 对话网关](practice/)：Web 统一讲 AG-UI，网关用适配器接入 pi、DeepSeek Harness、LangGraph，把上面的概念全部用一遍
 11. [参考资料](reference/)
+12. [官方文档全文翻译](docs/)：docs.ag-ui.com 全部页面的中文翻译，按官方结构组织

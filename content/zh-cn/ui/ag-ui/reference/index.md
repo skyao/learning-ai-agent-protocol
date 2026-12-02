@@ -10,6 +10,7 @@ description: >
 ## 官方
 
 - [AG-UI 文档](https://docs.ag-ui.com/)，文档索引：[llms.txt](https://docs.ag-ui.com/llms.txt)
+- 中文翻译：[AG-UI 官方文档全文翻译](../docs/)
 - 概念：[Architecture](https://docs.ag-ui.com/concepts/architecture)、[Events](https://docs.ag-ui.com/concepts/events)、[Messages](https://docs.ag-ui.com/concepts/messages)、[State](https://docs.ag-ui.com/concepts/state)、[Tools](https://docs.ag-ui.com/concepts/tools)、[Interrupts](https://docs.ag-ui.com/concepts/interrupts)、[Subagents](https://docs.ag-ui.com/concepts/subagents)、[Serialization](https://docs.ag-ui.com/concepts/serialization)、[Generative UI Specs](https://docs.ag-ui.com/concepts/generative-ui-specs)
 - 规范：[Spec draft（1.1 草案）](https://docs.ag-ui.com/spec/draft)，JSON Schema 为结构的权威定义
 - SDK 类型：[JS Core Types](https://docs.ag-ui.com/sdk/js/core/types)
