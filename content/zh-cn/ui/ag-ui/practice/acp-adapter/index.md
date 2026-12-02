@@ -13,8 +13,10 @@ description: >
 
 这个适配器只依赖 ACP 规范，不依赖 dsh 的私有接口。写好之后：
 
-- 换成其他支持 ACP 的 Agent（或者用社区的 `pi-acp` 接 pi）几乎不用改
+- 换成其他支持 ACP 的 Agent（或者用社区的 [pi-acp](https://github.com/svkozak/pi-acp) 接 pi）几乎不用改
 - 和 pi 适配器对照着看，能直接体会"私有协议"和"标准协议"翻译到 AG-UI 时的不同
+
+社区已有做同一件事的开源项目 [acp-to-agui](https://github.com/namanrajpal/acp-to-agui)：把任意 ACP Agent 以 AG-UI 事件经 SSE 暴露给 Web 前端，可以对照它的映射方式。本网关的 ACP 适配器多做的是网关那几件事：历史模式、能力声明、约定层、交互代理和重连。
 
 ## 会话建立
 

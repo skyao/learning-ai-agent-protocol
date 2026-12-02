@@ -18,13 +18,88 @@ description: >
 | AG-UI 适配器 | 原生支持 AG-UI 的 Agent | LangGraph、mini-agent |
 | ACP 适配器 | 支持 ACP 的 Agent | DeepSeek Harness |
 | pi RPC 适配器 | pi（它有 ACP 表达不了的能力，单独写） | pi |
-| 以后可加 | A2A、OpenAI Responses 等 | — |
+| 以后可加 | A2A、各家私有协议等，见下文 [网关和 Agent 之间的协议](#网关和-agent-之间的协议) | — |
 
 | | pi | DeepSeek Harness | LangGraph | mini-agent |
 |---|---|---|---|---|
 | 原生 AG-UI | 否 | 否（官方文档未提及） | 是，`ag-ui-langgraph` | 是 |
-| 原生 ACP | 否（社区有 [pi-acp](https://github.com/DxTa/pi-acp)） | 是，`--profile acp` | 否 | 否 |
+| 原生 ACP | 否（社区有 pi-acp 适配器，ACP 官方 Agent 列表收录的是 [svkozak/pi-acp](https://github.com/svkozak/pi-acp)） | 是，`--profile acp` | 否 | 否 |
 | 自己保存会话 | 是，能读回 | 是，能读回（`session/load`） | 是（checkpointer），**AG-UI 下无法读回** | 否 |
+
+## 网关和 Agent 之间的协议
+
+AG-UI 只是网关南向可能遇到的协议之一。Agent 对外暴露的接口大致分六类，网关为每一类写一个适配器：
+
+| 类别 | 协议 / 接口 | 典型 Agent | 传输 | 对网关的适合程度 |
+|---|---|---|---|---|
+| 面向用户界面 | AG-UI | LangGraph、ADK、Strands、Mastra、MS Agent Framework 等，见 [采用情况](../../adoption/) | HTTP + SSE | 最合适，只需归一化 |
+| 面向编辑器 | ACP | Gemini CLI、Goose、OpenCode、Kimi CLI、Qwen Code、Cursor、GitHub Copilot 等；Claude Agent、Codex CLI、pi 经适配器（见下文） | stdio JSON-RPC（远程传输仍是草案） | 适合本地运行的编码类 Agent |
+| Agent 之间 | A2A | ADK 等框架发布的 Agent、云平台托管的 Agent、企业内部服务化的 Agent | JSON-RPC、gRPC、HTTP+JSON 三种绑定，流式用 SSE | 适合远程、跨团队部署的 Agent |
+| 各家私有 | pi RPC、Codex `app-server`、OpenCode server 等 | 各自的 Agent | stdio JSONL / JSON-RPC、HTTP + SSE | 能力最全，但每家一个适配器 |
+| 无头 CLI 流 | `claude -p --output-format stream-json`、`codex exec --json` | CLI 类编码 Agent | 子进程 stdout JSONL | 接入简单，交互能力弱 |
+| 平台 API | LangChain Agent Protocol（LangGraph Platform / LangSmith Deployment 实现其超集）；OpenAI 兼容接口 | 部署在平台上的 Agent；包装成"模型"的 Agent | HTTP + SSE | 能对话，审批、状态等表达有限 |
+
+MCP 不在表里：Agent 可以被包成 MCP 工具，但那是"把 Agent 当工具调用"，没有会话和流式交互的语义，不适合做对话通道。
+
+### ACP 只用于 IDE 吗？
+
+ACP 的设计目标是**编辑器 ⇄ 编码 Agent**，名字里的 Client 原本指 Zed、JetBrains 这类编辑器。但协议本身只规定"客户端 ⇄ Agent"之间的会话、流式更新、工具调用和权限请求，并不绑定 IDE。官方的客户端列表里已经有大量非 IDE 的客户端：
+
+- Web / 桌面应用、移动端、Telegram / Discord / 飞书 / 企业微信机器人、notebook（marimo）
+- 框架集成：LangChain Deep Agents ACP、Mastra 的 `@mastra/acp`（把外部 ACP Agent 包成工具或子 Agent）
+- 桥接器：[acp-to-agui](https://github.com/namanrajpal/acp-to-agui)（把 ACP Agent 以 AG-UI 事件经 SSE 暴露给 Web 前端，和本网关的 ACP 适配器做的是同一件事）、[a2acode](https://github.com/kanywst/a2acode)（把 ACP Agent 以 A2A 协议暴露，`session/request_permission` 转成 A2A 的 `input-required`）、ACP Remote（WebSocket 远程传输）
+
+所以网关扮演 ACP 的"客户端"角色是正当用法。需要注意的地方：
+
+1. **不声明 IDE 色彩的能力。** `fs/*`、`terminal/*` 假定客户端掌管工作区。网关不声明它们，让 Agent 自己读写文件
+2. **语义偏编码。** 工具的 `kind`（read、edit、execute……）、diff 内容，对编码 Agent 正合适，对业务类 Agent 就不太自然
+3. **只能本地部署。** 规范里目前只定义了 stdio。Streamable HTTP / WebSocket 远程传输的 RFD 在 2026-04-22 进入 Draft，Rust SDK 2.0.0 已带实验实现。在它稳定之前，Agent 要和网关在同一台机器或同一个容器里，一个会话一个子进程
+4. **性价比高。** 一个 ACP 适配器能接一整批编码 Agent，官方列表已有五十多个
+
+几个常见 Agent 的 ACP 接入方式（以官方 Agent 列表为准，名称变化较快）：
+
+| Agent | ACP 接入 | 备注 |
+|---|---|---|
+| Claude Code（Claude Agent） | 适配器 [zed-industries/claude-agent-acp](https://github.com/zed-industries/claude-agent-acp) | 早期叫 `claude-code-acp`，已改名 |
+| Codex CLI | 适配器 [agentclientprotocol/codex-acp](https://github.com/agentclientprotocol/codex-acp) | 早期在 `zed-industries` 下，已迁到 ACP 组织 |
+| pi | 社区适配器 [svkozak/pi-acp](https://github.com/svkozak/pi-acp) | 官方列表收录的是这一个 |
+| Gemini CLI | 原生 | ACP 的第一个集成；启动参数在不同版本里出现过 `--experimental-acp` 和 `--acp` |
+| Goose | 原生 | `goose acp` |
+
+### A2A 为什么值得作为下一个适配器
+
+企业里服务化、跨团队的 Agent 大多会走 A2A。它和 AG-UI 的概念对得上：
+
+| A2A | AG-UI |
+|---|---|
+| `SendStreamingMessage` 的流式更新 | `TEXT_MESSAGE_*`、`ACTIVITY_*` |
+| Task 状态 `WORKING` | 运行中 |
+| `INPUT_REQUIRED`、`AUTH_REQUIRED`（规范注释称为"中断态"） | `RUN_FINISHED { outcome: interrupt }`，回答后带 `resume` 续跑 |
+| `COMPLETED` / `FAILED` / `CANCELED` / `REJECTED`（终止态） | `RUN_FINISHED` / `RUN_ERROR` |
+| `CancelTask` | 停止按钮 |
+| `SubscribeToTask` | 断线重连 |
+| Artifact | 消息或活动 |
+
+AG-UI 官方也有 A2A 中间件（`@ag-ui/a2a-middleware`，较新的 CopilotKit 版本用 `@ag-ui/a2a`），可以参考它的映射方式。
+
+### 各家私有协议与无头 CLI 流
+
+- **Codex `app-server`**：JSON-RPC 2.0（省略 `"jsonrpc"` 字段），默认 stdio，WebSocket 是实验功能。模型是 thread → turn → item，客户端 `thread/start`、`turn/start`，收 `turn/started`、`item/*`、`turn/completed` 等通知。可以用 `codex app-server generate-ts` 生成当前版本的类型
+- **OpenCode server**：`opencode serve` 启动无头 HTTP 服务，提供 OpenAPI 3.1 规范和 SSE 事件流（路径随版本不同）
+- **`claude -p` 流式 JSON**：`--output-format stream-json`（加 `--include-partial-messages` 得到逐 token 事件），`--input-format stream-json` 从 stdin 逐行读入用户消息。输入格式的文档较少
+- **`codex exec --json`**：stdout 输出 `thread.started`、`turn.*`、`item.*`、`error` 等 JSONL 事件，一次执行一个任务，用 `resume` 续接
+
+同一个 Agent 常常有多种接入方式，例如 Codex 既有 `app-server`，也有 ACP 适配器 codex-acp；pi 既有 RPC 模式，也有社区的 pi-acp。选择原则：**标准协议够用就用标准协议，需要独有能力时才写私有适配器**。demo 里 pi 走 RPC 而不是 pi-acp，就是因为要用插话、分支、扩展对话框这些 ACP 表达不了的能力。
+
+### 新 Agent 接入的优先级
+
+1. **原生 AG-UI**：只需归一化
+2. **A2A**：远程、跨团队的 Agent
+3. **ACP**：本地运行的编码类 Agent
+4. **私有协议**：独有能力值得时才写专用适配器
+5. **平台 API、OpenAI 兼容接口、无头 CLI 流**：兜底，只提供基本对话，其余能力全部置灰
+
+> 资料来源：[ACP Agent 列表](https://agentclientprotocol.com/overview/agents)、[ACP 客户端列表](https://agentclientprotocol.com/overview/clients)、[ACP 传输工作组](https://agentclientprotocol.com/announcements/transports-working-group)、[ACP 远程传输 RFD](https://agentclientprotocol.com/rfds/streamable-http-websocket-transport)、[A2A a2a.proto](https://github.com/a2aproject/A2A/blob/main/specification/a2a.proto)、[A2A v1.0 构建指南](https://aaif.io/blog/a2a-v1-0-a-builder-s-guide-part-1-discovery-tasks-and-clients)、[CopilotKit A2A 文档](https://docs.copilotkit.ai/a2a-protocol)、[Codex App Server](https://developers.openai.com/codex/app-server)、[Codex 非交互模式](https://developers.openai.com/codex/noninteractive)、[OpenCode Server](https://opencode.ai/docs/server/)、[Claude Code 无头模式](https://code.claude.com/docs/en/headless)、[LangChain Agent Protocol](https://github.com/langchain-ai/agent-protocol)，2026-12 查阅。
 
 ## pi：RPC 模式
 
@@ -120,3 +195,8 @@ demo 自带的一个几十行的 TS 服务：收到 `RunAgentInput`，把 `messa
 - pi：`message-types.md`（消息结构）、扩展里拦截工具调用的写法、`tool_execution_update.partialResult` 的语义
 - dsh：ACP 实现实际支持的能力（`session/load`、`plan`、`mcpServers`、图片）
 - LangGraph：`ag-ui-langgraph` 是否在运行开始时发 `MESSAGES_SNAPSHOT`（源码里有引用，未确认发送位置）；是否发 `ACTIVITY_*`
+- OpenCode server：SSE 事件流的路径，不同版本的文档分别写作 `/event` 和 `/global/event`，以安装版本的 `/doc` 为准
+- `claude -p --input-format stream-json`：stdin 的消息格式文档很少（已有 GitHub issue 指出），以官方 headless 文档的示例为准，实测确认
+- `codex exec --json`：第三方文档里的事件名（`turn/started` 风格）和官方文档（`thread.started`、`item.*` 风格）不一致，以官方和实测为准
+- ACP 远程传输：RFD 在 2026-04-22 进入 Draft，之后的进展未确认
+- A2A：`AUTH_REQUIRED` 在 `a2a.proto` 注释里是中断态，但 Google Gemini Enterprise 的文档说认证走带外、不算中断，以规范正文为准
