@@ -45,17 +45,17 @@ sequenceDiagram
     participant Agent
     participant Client
 
-    Note over Agent,Client: Subagent begins
+    Note over Agent,Client: 子代理开始
     Agent->>Client: SubagentStarted
 
-    Note over Agent,Client: Attributed output
+    Note over Agent,Client: 归属输出
     Agent->>Client: TextMessageStart / Content / End
     Agent->>Client: ToolCallStart / Args / End
 
-    Note over Agent,Client: Subagent concludes
-    alt Success
+    Note over Agent,Client: 子代理结束
+    alt 成功
         Agent->>Client: SubagentFinished
-    else Failure
+    else 失败
         Agent->>Client: SubagentError
     end
 ```

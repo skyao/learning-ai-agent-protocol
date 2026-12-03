@@ -59,7 +59,7 @@ sequenceDiagram
     Agent->>Client: REASONING_MESSAGE_END (msg-9)
     Agent->>Client: REASONING_ENCRYPTED_VALUE (message, msg-9)
     Agent->>Client: REASONING_END (span-1)
-    Note over Client: stores msg-9 with its encrypted value,<br/>returns both in the next run's input
+    Note over Client: 存储 msg-9 及其加密值，<br/>在下一次运行的输入中返回两者
 ```
 
 ## 数据类型

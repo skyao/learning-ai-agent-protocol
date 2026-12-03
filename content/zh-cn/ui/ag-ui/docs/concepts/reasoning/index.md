@@ -60,19 +60,19 @@ sequenceDiagram
     participant Agent
     participant Client
 
-    Note over Agent,Client: Reasoning begins
+    Note over Agent,Client: 推理开始
     Agent->>Client: ReasoningStart
 
-    Note over Agent,Client: Stream visible reasoning
+    Note over Agent,Client: 流式传输可见推理内容
     Agent->>Client: ReasoningMessageStart
     Agent->>Client: ReasoningMessageContent (delta)
     Agent->>Client: ReasoningMessageContent (delta)
     Agent->>Client: ReasoningMessageEnd
 
-    Note over Agent,Client: Attach encrypted chain-of-thought
+    Note over Agent,Client: 附带加密的思维链
     Agent->>Client: ReasoningEncryptedValue
 
-    Note over Agent,Client: Reasoning completes
+    Note over Agent,Client: 推理完成
     Agent->>Client: ReasoningEnd
 ```
 

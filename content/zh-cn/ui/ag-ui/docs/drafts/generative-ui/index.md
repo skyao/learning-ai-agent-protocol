@@ -44,10 +44,10 @@ OpenAI 对工具描述强制限制为 1024 个字符。Gemini 和 Anthropic 则�
 
 ```mermaid
 flowchart TD
-    A[Agent needs UI] --> B["Step 1: <b>What?</b> <br/> Agent calls generateUserInterface <br/>(description, data, output)"]
-    B --> C["Step 2: <b>How?</b> <br/> Secondary generator builds actual UI <br/>(JSON Schema, React, etc.)"]
-    C --> D[Rendered UI shown to user]
-    D --> E[Validated user input returned to Agent]
+    A[Agent 需要 UI] --> B["第 1 步：<b>做什么？</b> <br/> Agent 调用 generateUserInterface <br/>（描述、数据、输出）"]
+    B --> C["第 2 步：<b>怎么做？</b> <br/> 二级生成器构建实际 UI <br/>（JSON Schema、React 等）"]
+    C --> D[渲染后的 UI 展示给用户]
+    D --> E[校验后的用户输入返回给 Agent]
 ```
 
 ### 第 1 步：要生成什么？

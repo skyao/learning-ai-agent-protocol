@@ -31,23 +31,23 @@ AG-UI 采用客户端-服务端架构，标准化 Agent 与应用之间的通信
 
 ```mermaid
 flowchart LR
-    subgraph "Frontend"
-        App["Application"]
-        Client["AG-UI Client"]
+    subgraph "前端"
+        App["应用"]
+        Client["AG-UI 客户端"]
     end
 
-    subgraph "Backend"
+    subgraph "后端"
         A1["AI Agent A"]
-        P["Secure Proxy"]
+        P["安全代理"]
         A2["AI Agent B"]
         A3["AI Agent C"]
     end
 
     App <--> Client
-    Client <-->|"AG-UI Protocol"| A1
-    Client <-->|"AG-UI Protocol"| P
-    P <-->|"AG-UI Protocol"| A2
-    P <-->|"AG-UI Protocol"| A3
+    Client <-->|"AG-UI 协议"| A1
+    Client <-->|"AG-UI 协议"| P
+    P <-->|"AG-UI 协议"| A2
+    P <-->|"AG-UI 协议"| A3
 
     class P mintStyle;
     classDef mintStyle fill:#E0F7E9,stroke:#66BB6A,stroke-width:2px,color:#000000;

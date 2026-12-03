@@ -13,20 +13,20 @@ AG-UI 通过一个通道把 Agent 连接到面向用户的应用：一条有序�
 
 ```mermaid
 graph LR
-    subgraph "Application"
-        UI[User Interface]
-        C[AG-UI Client<br/>middleware · enforcement · verification]
+    subgraph "应用"
+        UI[用户界面]
+        C[AG-UI 客户端<br/>中间件 · 强制执行 · 校验]
         UI --- C
     end
-    subgraph "Agent side"
-        E[Agent Endpoint]
-        B[Framework Bridge]
-        A[Agent / LLM framework]
+    subgraph "Agent 侧"
+        E[Agent 端点]
+        B[框架桥接]
+        A[Agent / LLM 框架]
         E --- B
         B --- A
     end
     C -- "RunAgentInput" --> E
-    E -- "event stream" --> C
+    E -- "事件流" --> C
 ```
 
 ### 应用
@@ -56,10 +56,10 @@ sequenceDiagram
 
     Application->>Agent: RunAgentInput (threadId, runId, messages, tools, state)
     Agent->>Application: RUN_STARTED
-    Agent->>Application: … messages, tool calls, state, activity …
+    Agent->>Application: … 消息、工具调用、状态、活动 …
     Agent->>Application: RUN_FINISHED (outcome, usage)
-    Note over Application: renders, executes, stores
-    Application->>Agent: next RunAgentInput (same threadId)
+    Note over Application: 渲染、执行、存储
+    Application->>Agent: 下一次 RunAgentInput（相同 threadId）
 ```
 
 ## 设计原则

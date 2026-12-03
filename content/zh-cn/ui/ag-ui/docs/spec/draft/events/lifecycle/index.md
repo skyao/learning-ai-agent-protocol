@@ -25,9 +25,9 @@ stateDiagram-v2
     [*] --> Failed: RUN_ERROR
     Active --> Closed: RUN_FINISHED
     Active --> Failed: RUN_ERROR
-    Closed --> Active: RUN_STARTED (a new run)
-    Closed --> Failed: RUN_ERROR (late failure)
-    Failed --> Active: RUN_STARTED (a new run)
+    Closed --> Active: RUN_STARTED（一次新的运行）
+    Closed --> Failed: RUN_ERROR（延迟失败）
+    Failed --> Active: RUN_STARTED（一次新的运行）
 ```
 
 ### `RUN_STARTED`

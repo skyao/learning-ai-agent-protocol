@@ -59,10 +59,10 @@ sequenceDiagram
     participant UI
 
     Agent->>UI: ACTIVITY_SNAPSHOT (act-1, "web_search", {query, found: 0})
-    Note over UI: search widget appears
+    Note over UI: 搜索组件出现
     Agent->>UI: ACTIVITY_DELTA (act-1, replace /found → 3)
     Agent->>UI: ACTIVITY_DELTA (act-1, add /results/0 …)
-    Note over UI: widget updates in place
+    Note over UI: 组件在原位更新
 ```
 
 ## 数据类型

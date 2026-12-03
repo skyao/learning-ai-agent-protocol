@@ -56,16 +56,16 @@ sequenceDiagram
     participant Agent
     participant Client
 
-    Note over Agent,Client: Run begins
+    Note over Agent,Client: 运行开始
     Agent->>Client: RunStarted
 
-    opt Sending steps is optional
-        Note over Agent,Client: Step execution
+    opt 步骤发送是可选的
+        Note over Agent,Client: 步骤执行
         Agent->>Client: StepStarted
         Agent->>Client: StepFinished
     end
 
-    Note over Agent,Client: Run completes
+    Note over Agent,Client: 运行完成
     alt
         Agent->>Client: RunFinished
     else
@@ -144,14 +144,14 @@ sequenceDiagram
     participant Agent
     participant Client
 
-    Note over Agent,Client: Message begins
+    Note over Agent,Client: 消息开始
     Agent->>Client: TextMessageStart
 
-    loop Content streaming
+    loop 内容流式传输
         Agent->>Client: TextMessageContent
     end
 
-    Note over Agent,Client: Message completes
+    Note over Agent,Client: 消息完成
     Agent->>Client: TextMessageEnd
 ```
 
@@ -216,17 +216,17 @@ sequenceDiagram
     participant Agent
     participant Client
 
-    Note over Agent,Client: Tool call begins
+    Note over Agent,Client: 工具调用开始
     Agent->>Client: ToolCallStart
 
-    loop Arguments streaming
+    loop 参数流式传输
         Agent->>Client: ToolCallArgs
     end
 
-    Note over Agent,Client: Tool call completes
+    Note over Agent,Client: 工具调用完成
     Agent->>Client: ToolCallEnd
 
-    Note over Agent,Client: Tool execution result
+    Note over Agent,Client: 工具执行结果
     Agent->>Client: ToolCallResult
 ```
 
@@ -306,23 +306,23 @@ sequenceDiagram
     participant Agent
     participant Client
 
-    Note over Agent,Client: Initial state transfer
+    Note over Agent,Client: 初始状态传输
     Agent->>Client: StateSnapshot
 
-    Note over Agent,Client: Incremental updates
-    loop State changes over time
+    Note over Agent,Client: 增量更新
+    loop 状态随时间变化
         Agent->>Client: StateDelta
         Agent->>Client: StateDelta
     end
 
-    Note over Agent,Client: Occasional full refresh
+    Note over Agent,Client: 偶尔全量刷新
     Agent->>Client: StateSnapshot
 
-    loop More incremental updates
+    loop 更多增量更新
         Agent->>Client: StateDelta
     end
 
-    Note over Agent,Client: Message history update
+    Note over Agent,Client: 消息历史更新
     Agent->>Client: MessagesSnapshot
 ```
 
@@ -432,15 +432,15 @@ sequenceDiagram
     participant Agent
     participant Client
 
-    Note over Agent,Client: Reasoning begins
+    Note over Agent,Client: 推理开始
     Agent->>Client: ReasoningStart
 
-    Note over Agent,Client: Stream reasoning content
+    Note over Agent,Client: 流式传输推理内容
     Agent->>Client: ReasoningMessageStart
     Agent->>Client: ReasoningMessageContent
     Agent->>Client: ReasoningMessageEnd
 
-    Note over Agent,Client: Reasoning completes
+    Note over Agent,Client: 推理完成
     Agent->>Client: ReasoningEnd
 ```
 
@@ -537,16 +537,16 @@ sequenceDiagram
     participant Agent
     participant Client
 
-    Note over Agent,Client: Subagent begins
+    Note over Agent,Client: 子代理开始
     Agent->>Client: SubagentStarted
 
-    Note over Agent,Client: Attributed output
+    Note over Agent,Client: 归属输出
     Agent->>Client: TextMessageStart / Content / End
 
-    Note over Agent,Client: Subagent concludes
-    alt Success
+    Note over Agent,Client: 子代理结束
+    alt 成功
         Agent->>Client: SubagentFinished
-    else Failure
+    else 失败
         Agent->>Client: SubagentError
     end
 ```

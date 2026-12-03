@@ -65,13 +65,13 @@ sequenceDiagram
     participant UI
 
     Agent->>Client: TEXT_MESSAGE_START (msg-1, assistant)
-    Client->>UI: new message appears
-    loop streaming
+    Client->>UI: 新消息出现
+    loop 流式传输
         Agent->>Client: TEXT_MESSAGE_CONTENT (delta)
-        Client->>UI: text grows
+        Client->>UI: 文本增长
     end
     Agent->>Client: TEXT_MESSAGE_END (msg-1)
-    Client->>UI: message complete
+    Client->>UI: 消息完成
 ```
 
 ## 数据类型

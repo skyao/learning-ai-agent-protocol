@@ -14,18 +14,18 @@ Agent 有时需要暂停：在执行敏感操作前获得人工批准，请求�
 ```mermaid
 sequenceDiagram
   participant Agent
-  participant Client as Client App
+  participant Client as 客户端应用
 
-  Note over Agent,Client: Run 1 begins
+  Note over Agent,Client: 运行 1 开始
   Agent-->>Client: RunStarted (runId: r1)
   Agent-->>Client: ...ToolCall* / TextMessage* / StateSnapshot...
-  Note over Agent,Client: Agent needs user input — emit snapshot, then interrupt
+  Note over Agent,Client: Agent 需要用户输入——先发出快照，然后中断
   Agent-->>Client: RunFinished { outcome: { type: "interrupt", interrupts: [...] } }
 
-  Note over Agent,Client: User resolves interrupts
+  Note over Agent,Client: 用户处理中断
   Client-->>Agent: RunAgentInput { threadId, resume: [{interruptId, status, payload?}, ...] }
 
-  Note over Agent,Client: Run 2 begins; resume[].interruptId links back to run 1's interrupts
+  Note over Agent,Client: 运行 2 开始；resume[].interruptId 指回运行 1 的中断
   Agent-->>Client: RunStarted (runId: r2)
   Agent-->>Client: ...continue / ToolCallResult / ...
   Agent-->>Client: RunFinished { outcome: { type: "success" }, result }

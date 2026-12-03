@@ -52,8 +52,8 @@ sequenceDiagram
     Agent->>Application: RUN_STARTED
     Agent->>Application: TOOL_CALL_START ("transfer_funds") …
     Agent->>Application: RUN_FINISHED (outcome: interrupt,<br/>id: "int-1", toolCallId, responseSchema)
-    Application->>User: renders the approval
-    User->>Application: approves
+    Application->>User: 渲染审批界面
+    User->>Application: 批准
     Application->>Agent: RunAgentInput (runId: "run-2",<br/>resume: [{interruptId: "int-1", payload}])
     Agent->>Application: RUN_STARTED … RUN_FINISHED
 ```

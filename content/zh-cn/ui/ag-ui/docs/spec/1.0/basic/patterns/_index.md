@@ -20,7 +20,7 @@ sequenceDiagram
     participant Producer
     participant Consumer
     Producer->>Consumer: *_START (id)
-    Producer->>Consumer: content (id, delta) ×N
+    Producer->>Consumer: 内容 (id, delta) ×N
     Producer->>Consumer: *_END (id)
 ```
 
@@ -34,9 +34,9 @@ sequenceDiagram
 sequenceDiagram
     participant Producer
     participant Consumer
-    Producer->>Consumer: *_SNAPSHOT (the whole value)
-    Producer->>Consumer: *_DELTA (a patch) ×N
-    Producer->>Consumer: *_SNAPSHOT (resynchronise)
+    Producer->>Consumer: *_SNAPSHOT（完整值）
+    Producer->>Consumer: *_DELTA（一个补丁） ×N
+    Producer->>Consumer: *_SNAPSHOT（重新同步）
 ```
 
 参见[快照与增量](./snapshots/)。
@@ -50,9 +50,9 @@ sequenceDiagram
     participant Application
     participant Agent
     Application->>Agent: RunAgentInput
-    Agent->>Application: … events …
+    Agent->>Application: … 事件 …
     Agent->>Application: RUN_FINISHED (outcome: interrupt)
-    Note over Application: gathers the answer
+    Note over Application: 收集答案
     Application->>Agent: RunAgentInput (resume: answers)
     Agent->>Application: RUN_STARTED …
 ```

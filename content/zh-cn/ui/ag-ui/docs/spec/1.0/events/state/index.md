@@ -46,7 +46,7 @@ sequenceDiagram
     Agent->>Application: STATE_DELTA (add /draft/sections/0)
     Agent->>Application: STATE_DELTA (replace /draft/sections/0/status)
     Agent->>Application: RUN_FINISHED
-    Application->>Agent: next RunAgentInput (state: the current value)
+    Application->>Agent: 下一次 RunAgentInput（state：当前值）
 ```
 
 ## 数据类型

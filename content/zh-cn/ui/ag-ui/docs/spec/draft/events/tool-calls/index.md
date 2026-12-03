@@ -151,8 +151,8 @@ sequenceDiagram
     Agent->>Application: TOOL_CALL_ARGS (…)
     Agent->>Application: TOOL_CALL_END
     Agent->>Application: RUN_FINISHED
-    Note over Application: executes the tool<br/>(with user consent where due)
-    Application->>Agent: next RunAgentInput (messages include the tool result)
+    Note over Application: 执行工具<br/>（在需要时征得用户同意）
+    Application->>Agent: 下一次 RunAgentInput（messages 包含工具结果）
 ```
 
 ## 数据类型

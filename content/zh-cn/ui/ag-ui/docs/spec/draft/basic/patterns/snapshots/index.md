@@ -88,8 +88,8 @@ sequenceDiagram
     Producer->>Consumer: STATE_SNAPSHOT {"items": []}
     Producer->>Consumer: STATE_DELTA add /items/0
     Producer->>Consumer: STATE_DELTA replace /items/0/status
-    Note over Consumer: a delta fails to apply → warn, keep prior value
-    Producer->>Consumer: STATE_SNAPSHOT (resynchronises)
+    Note over Consumer: 增量应用失败 → 警告，保留先前值
+    Producer->>Consumer: STATE_SNAPSHOT（重新同步）
 ```
 
 ## 数据类型
