@@ -37,7 +37,7 @@ Matrix 不是阿里推出的协议。它 2014 年发布，由非营利的 Matrix
 | 群聊、成员与权限、已读、回复、线程、表情回应 | 不管 | 有 |
 | 联邦、端到端加密 | 不管 | 有 |
 
-一句话：**Matrix 是"会话的事实记录"，AG-UI 是"一次运行的实时通道"。** 怎么把两者接起来，见[与 AG-UI 联合](with-ag-ui/)。
+一句话：**Matrix 是"会话的事实记录"，AG-UI 是"一次运行的实时通道"。** 什么时候用哪个、怎么组合，见[分工与选型](division/)；两者都用时怎么接起来，见[与 AG-UI 联合](with-ag-ui/)。
 
 ```mermaid
 flowchart LR
@@ -76,7 +76,8 @@ flowchart LR
 1. [基础](basics/)：homeserver、房间、事件、同步、成员与权限、Spaces、加密
 2. [即时通讯功能](messaging/)：消息类型、回复、线程、编辑、表情回应、提及、输入状态、已读
 3. [Agent 接入](bots/)：Bot 与 AppService、加密、流式输出的现状、交互式消息
-4. [与 AG-UI 联合](with-ag-ui/)：分工、架构、字段映射、流式、中断、防循环
-5. [三个场景](scenarios/)：人和人、人和 Agent、多人多 Agent 群聊
-6. [阿里 AgentTeams 案例](agentteams/)
-7. [参考资料](reference/)
+4. [分工与选型](division/)：职责划分规则、四种组合模式、什么场景用哪个、常见误用、演进路径
+5. [与 AG-UI 联合](with-ag-ui/)：模式 3 的详细设计：架构、入口、字段映射、流式、中断、历史
+6. [三个场景](scenarios/)：人和人、人和 Agent、多人多 Agent 群聊
+7. [阿里 AgentTeams 案例](agentteams/)
+8. [参考资料](reference/)
