@@ -7,7 +7,7 @@ description: >
   阿里 AgentScope 团队开源的多 Agent 协作系统：人和 Agent 在 Matrix 房间里协作，任务、权限、凭证、文件放在 Matrix 之外
 ---
 
-> 依据：[agentscope-ai/AgentTeams](https://github.com/agentscope-ai/AgentTeams) README 与发布记录、[阿里云 AgentTeams 产品页](https://www.aliyun.com/product/agentteams)、[What Does Alibaba Cloud's Agent Infra Look Like](https://www.alibabacloud.com/blog/what-does-alibaba-clouds-agent-infra-look-like_603177)（2026-05-26）、[AgentTeams 深度解析](https://www.cnblogs.com/itech/p/23206961)（博客园 iTech，2026-10-06）、[阿里云 AgentCore 多 Agent 协作架构及实践](https://www.cnblogs.com/alisystemsoftware/p/23577216)（阿里云云原生，2026-11-06），2026-12 查阅。
+> 依据：[agentscope-ai/AgentTeams](https://github.com/agentscope-ai/AgentTeams) README 与发布记录、[阿里云 AgentTeams 产品页](https://www.aliyun.com/product/agentteams)、[What Does Alibaba Cloud's Agent Infra Look Like](https://www.alibabacloud.com/blog/what-does-alibaba-clouds-agent-infra-look-like_603177)（2026-05-26）、[AgentTeams 深度解析](https://www.cnblogs.com/itech/p/23206961)（博客园 iTech，2026-10-06）、[阿里云 AgentCore 多 Agent 协作架构及实践](https://www.cnblogs.com/alisystemsoftware/p/23577216)（阿里云云原生，2026-11-06），2026-12 查阅；另在仓库源码（提交 `74de68f`，2026-12-02）中检索了 AG-UI、A2A 的使用情况。
 
 ## 是什么
 
@@ -62,6 +62,26 @@ flowchart TB
 | 外部 IM | 内置 Matrix 省掉了钉钉、飞书的接入成本；同时也能通过关联 Leader Agent 的机器人从钉钉、飞书、企业微信访问 |
 | 前端接入（AgentCore） | Web 协作客户端、钉钉、飞书、企业微信，以及 **AG-UI 协议接入** |
 
+## 用了哪些协议：Matrix，没有 AG-UI 和 A2A
+
+在开源仓库最新代码（提交 `74de68f`，2026-12-02）里全文检索的结果：
+
+| 检索内容 | 结果 |
+|---|---|
+| `ag-ui`、`agui`、`ag_ui`、`@ag-ui`、`copilotkit` | 没有 |
+| `A2A` | 没有 |
+| SSE（`text/event-stream`） | 只在探测 MCP 网关的代码（`agentteams-controller/internal/server/gateway_mcp_probe.go`）和可观测性示例里模拟的模型接口中出现，和 AG-UI 无关 |
+| Matrix | 大量使用：同步、群组、历史、已读回执，如 `shared/lib/group_matrix.py`、`shared/lib/worker_matrix_history.py` |
+
+所以开源版的人机交互**完全走 Matrix**：人用 Element 或其他 Matrix 客户端，Manager 和 Worker 是房间成员，前端没有逐字输出、工具卡片这类过程展示，相当于[分工与选型](../division/)里的**模式 2（只用 Matrix）**。Agent 之间也不用 A2A，而是靠房间里的对话加上 Manager 的任务流来协作。
+
+阿里云 AgentCore 的文章在前端接入方式里列出了"AG-UI 协议接入"，但没有说明它接的是单个 Agent 还是整个团队、一次运行怎么对应到 Matrix 房间，也没有说明 AgentCore 和开源 AgentTeams 是否是同一套实现。如果它确实把两者一起用，会接近模式 3 或模式 4，这只是推测。
+
+| | Matrix | AG-UI | A2A |
+|---|---|---|---|
+| 开源 AgentTeams | 用（核心） | 没用 | 没用 |
+| 阿里云 AgentCore | 用 | 列出了"AG-UI 协议接入"，细节未公开 | 资料里没提 |
+
 ## 为什么选 Matrix
 
 README 给出的理由：
@@ -90,17 +110,18 @@ AgentCore 文章的分工说得很清楚：
 |---|---|---|
 | IM 层 | Matrix（Tuwunel） | Matrix（任意 homeserver） |
 | Agent 接入 | AppService | AppService（Agent 网关） |
-| Agent 之间协作 | 房间里的对话，Manager 协调 | 同样以房间对话为主；可叠加 AG-UI 子 Agent、A2A |
+| Agent 之间协作 | 房间里的对话，Manager 协调；不用 A2A | 同样以房间对话为主；可叠加 AG-UI 子 Agent、A2A |
 | 任务状态 | 独立的任务服务 | 状态事件或任务服务；AG-UI 活动消息给自己的客户端 |
-| 富前端 | AgentCore 提供 AG-UI 接入 | Matrix + AG-UI 双通道，见[与 AG-UI 联合](../with-ag-ui/) |
+| 富前端 | 开源版没有，只用 Matrix 客户端；AgentCore 列出了 AG-UI 接入 | Matrix + AG-UI 双通道，见[与 AG-UI 联合](../with-ag-ui/) |
 | 文件 | MinIO，消息里放引用 | Matrix 媒体仓库（`m.file`） |
 | 凭证与工具 | Higress 网关托管 MCP 和凭证 | 网关与工具侧控制，不由房间决定 |
 
-资料里没有说明 AgentTeams 怎么处理流式输出、自定义事件类型和端到端加密，也没有提到 A2A。
+资料里没有说明 AgentTeams 怎么处理流式输出、自定义事件类型和端到端加密。
 
 ## 待核实
 
 - AgentTeams 与阿里云 AgentCore 的关系；HiClaw 是否就是它开源时用的旧名
 - 实现语言；仓库创建日期（iTech 说 2026-02-21，README 的记录从 2026-03-04 开始）
 - 云产品当前是邀请测试（2026-05 博客）还是公测（产品页，无日期）
-- 是否使用自定义事件类型承载任务状态；AG-UI 接入如何与 Matrix 房间对应
+- 是否使用自定义事件类型承载任务状态
+- 阿里云 AgentCore 的 AG-UI 接入如何与 Matrix 房间对应（开源版没有 AG-UI，已确认）
