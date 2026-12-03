@@ -76,7 +76,7 @@ flowchart LR
 1. [基础](basics/)：homeserver、房间、事件、同步、成员与权限、Spaces、加密
 2. [即时通讯功能](messaging/)：消息类型、回复、线程、编辑、表情回应、提及、输入状态、已读
 3. [Agent 接入](bots/)：Bot 与 AppService、加密、流式输出的现状、交互式消息
-4. [分工与选型](division/)：职责划分规则、四种组合模式、什么场景用哪个、常见误用、演进路径
+4. [分工与选型](division/)：职责划分规则、任务与产物放在哪里、四种组合模式、什么场景用哪个、常见误用、演进路径
 5. [与 AG-UI 联合](with-ag-ui/)：模式 3 的详细设计：架构、入口、字段映射、流式、中断、历史
 6. [三个场景](scenarios/)：人和人、人和 Agent、多人多 Agent 群聊
 7. [阿里 AgentTeams 案例](agentteams/)
