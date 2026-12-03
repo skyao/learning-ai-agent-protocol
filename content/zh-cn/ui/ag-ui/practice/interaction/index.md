@@ -174,6 +174,6 @@ sequenceDiagram
 
 - 两个 Agent 各用一份工作目录的副本，避免同时改同一批文件
 - 某个子 Agent 需要审批时：它以 `SUBAGENT_FINISHED { outcome: { type: "suspended", interruptIds } }` 结束，interrupt 带上 `subagentRunId`。网关等另一个子 Agent 也结束或挂起后，整个 run 以 interrupt 结束
-- resume 后，被挂起的那个子 Agent 以新的 `subagentRunId` 重新开始（`subagentRunId` 标识的是一次调用），`metadata` 里记录它接续的是哪一次
-- `MESSAGES_SNAPSHOT` 不能带 `subagentRunId`，历史里用 AssistantMessage 的 `name` 字段（`"pi"` / `"dsh"`）区分是谁说的
+- resume 后，被挂起的那个子 Agent 用**同一个** `subagentRunId` 重新宣告 `SUBAGENT_STARTED`，表示接续。1.1 草案规定：producer 能对应上时应当（SHOULD）复用该 ID，客户端必须（MUST）把复用当作接续；同一次运行内已结束的 ID 才不能再用
+- `MESSAGES_SNAPSHOT` **事件本身**不带 `subagentRunId`，但快照里的**每条消息**可以带：带归属的事件生成消息时，`subagentRunId` 会转到消息上，跨轮次、跨快照保留。AssistantMessage 的 `name` 字段（`"pi"` / `"dsh"`）可以额外用于显示
 - 状态仍然只有一份：`/agents/pi`、`/agents/dsh` 两个分支各放一个 Agent 的状态

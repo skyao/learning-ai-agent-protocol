@@ -76,7 +76,7 @@ sequenceDiagram
 }
 ```
 
-- `content` 是普通字符串。发图片时才用 `ContentPart` 数组（场景 10）
+- `content` 是普通字符串。发图片时才用 `ContentPart` 数组（场景 11）
 - `state` 省略即可。AG-UI 的约定是"缺省就是缺省"，不要写成 `"state": null` 来表示没有
 - `tools` 只放**前端**工具。Agent 自己有没有后端工具，和这里无关
 
@@ -274,15 +274,16 @@ stateDiagram-v2
 
 | 功能 | 什么时候才需要 |
 |---|---|
-| `STEP_*` | 想显示"Agent 正在执行哪一步"（场景 5） |
-| `REASONING_*` | 模型有思考过程，想折叠展示（场景 3） |
-| `TOOL_CALL_*` | Agent 要调用工具（场景 2、4、6） |
-| `STATE_*`、`RunAgentInput.state` | 前端和 Agent 要共享一份数据（场景 8） |
-| `MESSAGES_SNAPSHOT` | 打开历史会话、断线重连（场景 9） |
-| `RUN_FINISHED.outcome: interrupt`、`resume` | 需要用户审批或回答（场景 7） |
-| `parentRunId` | 重新生成、分叉（场景 11） |
+| `STEP_*` | 想显示"Agent 正在执行哪一步"（场景 6） |
+| `REASONING_*` | 模型有思考过程，想折叠展示（场景 4） |
+| `TOOL_CALL_*` | Agent 要调用工具（场景 2、5、7） |
+| `STATE_*`、`RunAgentInput.state` | 前端和 Agent 要共享一份数据（场景 9） |
+| `MESSAGES_SNAPSHOT` | 打开历史会话、断线重连（场景 10） |
+| `RUN_FINISHED.outcome: interrupt`、`resume` | 需要用户审批或回答（场景 8） |
+| `parentRunId` | 重新生成、分叉（场景 12） |
 | `ACTIVITY_*` | 任务卡片、进度展示（场景 2） |
-| `SUBAGENT_*`、`CUSTOM`、`RAW` | 多 Agent、自定义扩展 |
+| `SUBAGENT_*` | 拆分子任务交给子 Agent（场景 3） |
+| `CUSTOM`、`RAW` | 自定义扩展、透传原始事件 |
 
 ## 小结
 
