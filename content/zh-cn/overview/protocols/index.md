@@ -11,24 +11,24 @@ description: >
 
 ## 一览
 
-| 层 | 协议 | 一句话 |
-|---|---|---|
-| 工具与数据 | [MCP](#mcp) | Agent 调用外部工具和数据的统一接口 |
-| Agent 之间 | [A2A](#a2a) | 把一个任务委托给另一个 Agent，并跟踪状态和产物 |
-| 能力打包 | [Agent Skills](#agent-skills) | 用文件夹（`SKILL.md` 加脚本、资料）给 Agent 装上做事的方法 |
-| 能力打包 | [AGENTS.md](#agentsmd) | 仓库里写给编码 Agent 看的 README |
-| 编辑器 | [ACP](#acpagent-client-protocol) | 编辑器驱动编码 Agent，相当于 Agent 领域的 LSP |
-| 用户界面 | [AG-UI](#ag-ui) | 一次 Agent 运行的过程实时传到前端的事件流 |
-| 用户界面 | [A2UI](#a2ui) | Agent 用 JSON 描述界面，客户端用原生组件渲染（和 AG-UI 的区别见[这里](#ag-ui-与-a2ui-的区别)） |
-| 用户界面 | [MCP Apps](#mcp-apps) | MCP Server 自带一个网页，放进沙箱 iframe |
-| 用户界面 | [Matrix](#matrix) | 开放的 IM 协议，承载人和 Agent 的持久多方会话 |
-| 发现与身份 | [ANS](#ans) | 基于 DNS 和证书给 Agent 可验证的名字和身份 |
-| 发现与身份 | [AGNTCY](#agntcy) | 多 Agent 基础设施：目录、消息、身份、描述格式 |
-| 发现与身份 | [ANP](#anp) | 基于 DID 的去中心化 Agent 网络 |
-| 支付与商业 | [AP2](#ap2) | 证明"这笔付款是用户真实授权的" |
-| 支付与商业 | [UCP](#ucp) | 商家把目录、购物车、结账统一开放给各家 Agent |
-| 支付与商业 | [Agentic Commerce Protocol](#agentic-commerce-protocol) | Agent 平台与商家之间的结账接口 |
-| 支付与商业 | [x402](#x402) | 用 HTTP 402 让 Agent 按次付费 |
+| 层 | 协议 | 全称 | 一句话 |
+|---|---|---|---|
+| 工具与数据 | [MCP](#mcp) | Model Context Protocol | Agent 调用外部工具和数据的统一接口 |
+| Agent 之间 | [A2A](#a2a) | Agent2Agent Protocol | 把一个任务委托给另一个 Agent，并跟踪状态和产物 |
+| 能力打包 | [Agent Skills](#agent-skills) | Agent Skills（不是缩写） | 用文件夹（`SKILL.md` 加脚本、资料）给 Agent 装上做事的方法 |
+| 能力打包 | [AGENTS.md](#agentsmd) | AGENTS.md（文件名，不是缩写） | 仓库里写给编码 Agent 看的 README |
+| 编辑器 | [ACP](#acpagent-client-protocol) | Agent Client Protocol | 编辑器驱动编码 Agent，相当于 Agent 领域的 LSP |
+| 用户界面 | [AG-UI](#ag-ui) | Agent-User Interaction Protocol | 一次 Agent 运行的过程实时传到前端的事件流 |
+| 用户界面 | [A2UI](#a2ui) | Agent-to-User Interface | Agent 用 JSON 描述界面，客户端用原生组件渲染（和 AG-UI 的区别见[这里](#ag-ui-与-a2ui-的区别)） |
+| 用户界面 | [MCP Apps](#mcp-apps) | MCP Apps（Model Context Protocol 的 Apps 扩展） | MCP Server 自带一个网页，放进沙箱 iframe |
+| 用户界面 | [Matrix](#matrix) | Matrix（不是缩写） | 开放的 IM 协议，承载人和 Agent 的持久多方会话 |
+| 发现与身份 | [ANS](#ans) | Agent Name Service | 基于 DNS 和证书给 Agent 可验证的名字和身份 |
+| 发现与身份 | [AGNTCY](#agntcy) | AGNTCY（读作 agency，不是缩写） | 多 Agent 基础设施：目录、消息、身份、描述格式 |
+| 发现与身份 | [ANP](#anp) | Agent Network Protocol | 基于 DID 的去中心化 Agent 网络 |
+| 支付与商业 | [AP2](#ap2) | Agent Payments Protocol（v0.2 规范标题写作 Agentic Payment Protocol） | 证明"这笔付款是用户真实授权的" |
+| 支付与商业 | [UCP](#ucp) | Universal Commerce Protocol | 商家把目录、购物车、结账统一开放给各家 Agent |
+| 支付与商业 | [Agentic Commerce Protocol](#agentic-commerce-protocol) | Agentic Commerce Protocol（也缩写为 ACP） | Agent 平台与商家之间的结账接口 |
+| 支付与商业 | [x402](#x402) | x402（不是缩写，取自 HTTP 402 Payment Required） | 用 HTTP 402 让 Agent 按次付费 |
 
 ## 工具与数据
 
