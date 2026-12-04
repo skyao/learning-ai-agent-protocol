@@ -2,12 +2,12 @@
 title: "ACP 介绍"
 linkTitle: "介绍"
 weight: 10
-date: 2026-12-01
+date: 2026-12-04
 description: >
   ACP 解决什么问题、设计原则和发展历程
 ---
 
-> 资料来源：[Bring Your Own Agent to Zed](https://zed.dev/blog/bring-your-own-agent-to-zed)（2025-08-27）、[ACP Introduction](https://agentclientprotocol.com/get-started/introduction)、[Architecture](https://agentclientprotocol.com/get-started/architecture)、[ACP Updates](https://agentclientprotocol.com/updates)，2026-12 查阅。
+> 资料来源：[Bring Your Own Agent to Zed](https://zed.dev/blog/bring-your-own-agent-to-zed)（2025-08-27）、[ACP Introduction](https://agentclientprotocol.com/get-started/introduction)、[Architecture](https://agentclientprotocol.com/get-started/architecture)、[ACP Updates](https://agentclientprotocol.com/updates)，2026-12-04 用规范仓库 [agentclientprotocol/agent-client-protocol](https://github.com/agentclientprotocol/agent-client-protocol) 的 `docs/` 源文件核对。
 
 ## 为什么需要
 
@@ -72,6 +72,7 @@ timeline
     2026-06 : Rust 与 TypeScript SDK 1.0.0
     2026-07-20 : ACP v2 草案
     2026-11-20 : v2 进入 Preview : 子 Agent 会话、计划操作稳定
+    2026-11-26 : speed 配置分类稳定
 ```
 
 v1 在这期间持续稳定了一批特性：会话列表 / 恢复 / 关闭 / 删除、会话配置项、用量更新、请求取消、elicitation（表单与 URL 两种模式）、终端认证、会话压缩、客户端提供系统提示词等。

@@ -6,7 +6,7 @@ menu:
   main:
     weight: 40
     pre: <i class='fas fa-paper-plane'></i>
-date: 2026-12-01
+date: 2026-12-04
 cascade:
 - type: "docs"
 description: >
@@ -45,10 +45,11 @@ ACP 和 MCP 不是二选一：大多数 ACP Agent 同时也是 MCP 客户端，�
 | 项 | 内容 |
 |---|---|
 | 发起方 | Zed Industries，2025-08-27 发布；Google Gemini CLI 为首个参考实现 |
-| 维护 | Zed 与 JetBrains 合作推进；2026-02 起 JetBrains 的 Sergey Ignatov 加入担任 Lead Maintainer |
-| 版本 | v1 稳定（`protocolVersion: 1`）；v2 于 2026-07 发布草案，2026-11 进入 Preview |
+| 维护 | Zed 与 JetBrains 合作推进。Lead Maintainers：Ben Brandt（Zed）、Sergey Ignatov（JetBrains，2026-02 加入）；Core Maintainers 4 人（`MAINTAINERS.md`，2026-06-01） |
+| 版本 | v1 稳定（`protocolVersion: 1`）；v2 于 2026-07-20 发布 Draft，2026-11-20 进入 Preview，见 [v2](v2/) |
 | 传输 | stdio（本地子进程）；远程的 HTTP / WebSocket 传输由 Transports 工作组制定中 |
-| SDK | Rust、TypeScript（2026-06 发布 1.0.0）等 |
+| SDK | 官方：Rust、TypeScript（2026-06 发布 1.0.0）、Python、Kotlin、Java |
+| 兼容性测试 | `acp-tck`：把 Agent 作为子进程跑一遍协议并报告结果；实验性，通过不代表官方认证 |
 | 许可 | Apache 2.0 |
 | 官网 | [agentclientprotocol.com](https://agentclientprotocol.com/) |
 
@@ -61,5 +62,6 @@ ACP 和 MCP 不是二选一：大多数 ACP Agent 同时也是 MCP 客户端，�
 5. [提示轮次](prompt-turn/)：`session/prompt`、`session/update` 的全部类型、停止原因、取消、内容块
 6. [工具调用](tool-calls/)：工具调用的上报、权限请求、文件系统、终端
 7. [计划、命令与扩展](plan-and-commands/)：Agent 计划、斜杠命令、扩展机制
-8. [生态](ecosystem/)：支持的编辑器与 Agent、ACP Registry、v2
-9. [参考资料](reference/)
+8. [v2](v2/)：提示不再占有整轮、upsert 更新、去掉客户端文件系统和终端、后台工作，以及怎么和 v1 并存
+9. [生态](ecosystem/)：支持的编辑器与 Agent、ACP Registry、远程传输
+10. [参考资料](reference/)

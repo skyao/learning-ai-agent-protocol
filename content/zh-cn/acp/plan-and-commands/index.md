@@ -2,12 +2,14 @@
 title: "ACP 计划、命令与扩展"
 linkTitle: "计划、命令与扩展"
 weight: 70
-date: 2026-12-01
+date: 2026-12-04
 description: >
   Agent 执行计划、斜杠命令和 ACP 的扩展机制
 ---
 
-> 资料来源：[Agent Plan](https://agentclientprotocol.com/protocol/v1/agent-plan)、[Slash Commands](https://agentclientprotocol.com/protocol/v1/slash-commands)、[Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility)，2026-12 查阅。
+> 资料来源：[Agent Plan](https://agentclientprotocol.com/protocol/v1/agent-plan)、[Slash Commands](https://agentclientprotocol.com/protocol/v1/slash-commands)、[Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility)，2026-12-04 用规范仓库 [agentclientprotocol/agent-client-protocol](https://github.com/agentclientprotocol/agent-client-protocol) 的 `docs/` 源文件核对。
+
+> v2 的变化：计划只用带 `planId` 的 `plan_update` / `plan_removed`，不再需要 `plan` 能力；命令和输入带必填的 `type`；几乎所有枚举都接受以 `_` 开头的自定义值。见 [v2](../v2/)。
 
 ## Agent 计划
 

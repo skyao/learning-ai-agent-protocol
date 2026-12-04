@@ -2,12 +2,12 @@
 title: "ACP 生态"
 linkTitle: "生态"
 weight: 80
-date: 2026-12-01
+date: 2026-12-04
 description: >
   支持 ACP 的编辑器与 Agent、ACP Registry、Claude Code 适配器和 v2
 ---
 
-> 资料来源：[Agents](https://agentclientprotocol.com/get-started/agents)、[Clients](https://agentclientprotocol.com/get-started/clients)、[Registry](https://agentclientprotocol.com/get-started/registry)、[The ACP Registry is Live](https://zed.dev/blog/acp-registry)、[Claude Code via ACP](https://zed.dev/blog/claude-code-via-acp)、[ACP Updates](https://agentclientprotocol.com/updates)，2026-12 查阅。官方的 Agent 和客户端列表由社区提交，未经官方验证。
+> 资料来源：[Agents](https://agentclientprotocol.com/get-started/agents)、[Clients](https://agentclientprotocol.com/get-started/clients)、[Registry](https://agentclientprotocol.com/get-started/registry)、[The ACP Registry is Live](https://zed.dev/blog/acp-registry)、[Claude Code via ACP](https://zed.dev/blog/claude-code-via-acp)、[ACP Updates](https://agentclientprotocol.com/updates)，2026-12-04 用规范仓库 [agentclientprotocol/agent-client-protocol](https://github.com/agentclientprotocol/agent-client-protocol) 的 `docs/` 源文件核对。官方的 Agent 和客户端列表由社区提交，未经官方验证。
 
 ## 客户端（编辑器）
 
@@ -53,10 +53,9 @@ flowchart LR
 
 ## v2
 
-- 2026-07-20 发布 v2 草案，2026-11-20 进入 Preview
-- 官网有 v1 → v2 的迁移说明；v1 仍是稳定基线，许多新特性同时在 v1 和 v2 中稳定（如客户端提供的系统提示词）
-
-> 本页尚未阅读 v2 的规范和迁移文档，v2 的具体变化待补充。
+- 2026-07-20 发布 v2 Draft，2026-11-20 进入 Preview
+- v1 仍是稳定基线，许多新特性同时在 v1 和 v2 中稳定（如客户端提供的系统提示词、子 Agent 会话、计划操作）
+- 具体变化见本站 [v2](../v2/) 一页
 
 ## 远程传输
 

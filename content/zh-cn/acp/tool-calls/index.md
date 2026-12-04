@@ -2,12 +2,14 @@
 title: "ACP 工具调用"
 linkTitle: "工具调用"
 weight: 60
-date: 2026-12-01
+date: 2026-12-04
 description: >
   工具调用的上报与状态、diff 与终端内容、权限请求、文件系统与终端方法
 ---
 
-> 资料来源：[Tool Calls](https://agentclientprotocol.com/protocol/v1/tool-calls)、[File System](https://agentclientprotocol.com/protocol/v1/file-system)、[Terminals](https://agentclientprotocol.com/protocol/v1/terminals)，2026-12 查阅。
+> 资料来源：[Tool Calls](https://agentclientprotocol.com/protocol/v1/tool-calls)、[File System](https://agentclientprotocol.com/protocol/v1/file-system)、[Terminals](https://agentclientprotocol.com/protocol/v1/terminals)，2026-12-04 用规范仓库 [agentclientprotocol/agent-client-protocol](https://github.com/agentclientprotocol/agent-client-protocol) 的 `docs/` 源文件核对。
+
+> v2 的变化：没有单独的 `tool_call`，第一条 `tool_call_update` 即创建；客户端的文件系统和终端方法全部删除，改由客户端提供 MCP Server；diff 改为结构化的文件变更；单个工具调用可以用 `tool_call/cancel` 取消。见 [v2](../v2/)。
 
 ACP 中"工具"是 Agent 自己的工具（读文件、改代码、跑命令……），ACP 不定义工具本身，只定义 Agent 如何**向编辑器报告**工具调用，以及如何借用编辑器的能力（文件系统、终端）和请求用户批准。
 

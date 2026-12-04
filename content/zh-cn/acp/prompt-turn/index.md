@@ -2,12 +2,14 @@
 title: "ACP 提示轮次"
 linkTitle: "提示轮次"
 weight: 50
-date: 2026-12-01
+date: 2026-12-04
 description: >
   session/prompt、session/update 的全部更新类型、停止原因、取消和内容块
 ---
 
-> 资料来源：[Prompt Turn](https://agentclientprotocol.com/protocol/v1/prompt-turn)、[Content](https://agentclientprotocol.com/protocol/v1/content)，2026-12 查阅。
+> 资料来源：[Prompt Turn](https://agentclientprotocol.com/protocol/v1/prompt-turn)、[Content](https://agentclientprotocol.com/protocol/v1/content)，2026-12-04 用规范仓库 [agentclientprotocol/agent-client-protocol](https://github.com/agentclientprotocol/agent-client-protocol) 的 `docs/` 源文件核对。
+
+> v2 的变化：`session/prompt` 的响应只确认"消息已插入对话"（返回 `messageId`），一轮的进度和结束改由 `state_update` 通知报告，停止原因也挪到那里。见 [v2](../v2/#最大的变化提示不再占有整轮)。
 
 ## 一轮的样子
 

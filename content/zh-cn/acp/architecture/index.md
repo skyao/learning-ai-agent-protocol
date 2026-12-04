@@ -2,12 +2,12 @@
 title: "ACP 架构"
 linkTitle: "架构"
 weight: 20
-date: 2026-12-01
+date: 2026-12-04
 description: >
   客户端与 Agent 的角色、整体流程、传输方式和约定，以及与 MCP、A2A、LSP 的关系
 ---
 
-> 资料来源：[Architecture](https://agentclientprotocol.com/get-started/architecture)、[Overview](https://agentclientprotocol.com/protocol/v1/overview)、[Transports](https://agentclientprotocol.com/protocol/v1/transports)、[ACP and related protocols](https://agentclientprotocol.com/get-started/related-protocols)，2026-12 查阅。
+> 资料来源：[Architecture](https://agentclientprotocol.com/get-started/architecture)、[Overview](https://agentclientprotocol.com/protocol/v1/overview)、[Transports](https://agentclientprotocol.com/protocol/v1/transports)、[ACP and related protocols](https://agentclientprotocol.com/get-started/related-protocols)，2026-12-04 用规范仓库 [agentclientprotocol/agent-client-protocol](https://github.com/agentclientprotocol/agent-client-protocol) 的 `docs/` 源文件核对。
 
 ## 角色
 

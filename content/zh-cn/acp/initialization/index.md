@@ -2,12 +2,14 @@
 title: "ACP 初始化与认证"
 linkTitle: "初始化与认证"
 weight: 30
-date: 2026-12-01
+date: 2026-12-04
 description: >
   initialize 握手、版本协商、客户端与 Agent 的能力、认证方式与登出
 ---
 
-> 资料来源：[Initialization](https://agentclientprotocol.com/protocol/v1/initialization)、[Authentication](https://agentclientprotocol.com/protocol/v1/authentication)，2026-12 查阅。
+> 资料来源：[Initialization](https://agentclientprotocol.com/protocol/v1/initialization)、[Authentication](https://agentclientprotocol.com/protocol/v1/authentication)，2026-12-04 用规范仓库 [agentclientprotocol/agent-client-protocol](https://github.com/agentclientprotocol/agent-client-protocol) 的 `docs/` 源文件核对。
+
+> v2 的变化：两端统一用 `info` 和 `capabilities`，会话相关能力放在 `capabilities.session` 下，支持标记是对象 `{}` 而不是布尔值；`authenticate` 改名 `auth/login`，`logout` 改名 `auth/logout`。见 [v2](../v2/)。
 
 ## initialize
 
