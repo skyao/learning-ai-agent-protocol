@@ -10,7 +10,7 @@ date: 2026-12-04
 cascade:
 - type: "docs"
 description: >
-  AI Agent 协议的分层、治理归属和命名辨析
+  AI Agent 协议逐个介绍、分层、治理归属和命名辨析
 ---
 
 ## 一句话
@@ -68,7 +68,7 @@ flowchart TB
 | 发现与身份 | **ANP**、**AGNTCY**、**ANS** | 开源社区、Cisco、社区 | W3C 社区组、Linux Foundation、Linux Foundation | [身份](../identity/) |
 | 支付与商业 | **AP2**、**UCP**、**Agentic Commerce Protocol**、**x402** | Google、Google 与零售商、OpenAI 与 Stripe、Coinbase | FIDO Alliance、厂商理事会、OpenAI 与 Stripe、x402 Foundation（Linux Foundation） | [支付](../payment/) |
 
-托管关系的细节和依据见[治理归属](governance/)。
+每个协议的详细介绍见[逐个介绍](protocols/)，托管关系的细节和依据见[治理归属](governance/)。
 
 ## 三个先记住的结论
 
@@ -78,9 +78,10 @@ flowchart TB
 
 ## 阅读顺序
 
-1. [协议分层](layers/)：按交互对象把协议分成七层，每层回答什么问题，一次完整的任务里各协议在哪里出现
-2. [治理归属](governance/)：各协议的发起方、托管组织、时间线，以及选型时怎么看治理
-3. [ACP 辨析](acp-disambiguation/)：Agent Communication Protocol、Agent Client Protocol、Agentic Commerce Protocol、Agent Connect Protocol
+1. [逐个介绍](protocols/)：16 个协议逐个说明：是什么、连接谁、怎么工作、核心概念、当前版本、什么时候用
+2. [协议分层](layers/)：按交互对象把协议分成七层，每层回答什么问题，一次完整的任务里各协议在哪里出现
+3. [治理归属](governance/)：各协议的发起方、托管组织、时间线，以及选型时怎么看治理
+4. [ACP 辨析](acp-disambiguation/)：Agent Communication Protocol、Agent Client Protocol、Agentic Commerce Protocol、Agent Connect Protocol
 
 读完总览，按需要进入各协议的章节。如果只关心一件事：
 
