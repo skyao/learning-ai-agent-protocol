@@ -2,12 +2,12 @@
 title: "MCP Apps 介绍"
 linkTitle: "介绍"
 weight: 10
-date: 2026-12-01
+date: 2026-12-04
 description: >
   MCP Apps 解决什么问题、与 MCP-UI 和 OpenAI Apps SDK 的渊源、核心设计决策
 ---
 
-> 资料来源：[MCP Apps 提案博客](https://blog.modelcontextprotocol.io/posts/2025-11-21-mcp-apps/)（2025-11-21）、[MCP Apps 发布博客](https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/)（2026-01-26）、[SEP-1865](https://modelcontextprotocol.io/seps/1865-mcp-apps-interactive-user-interfaces-for-mcp)、[MCP Apps 文档](https://modelcontextprotocol.io/docs/extensions/apps)，2026-12 查阅。
+> 资料来源：[MCP Apps 提案博客](https://blog.modelcontextprotocol.io/posts/2025-11-21-mcp-apps/)（2025-11-21）、[MCP Apps 发布博客](https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/)（2026-01-26）、[SEP-1865](https://modelcontextprotocol.io/seps/1865-mcp-apps-interactive-user-interfaces-for-mcp)、[MCP Apps 文档](https://modelcontextprotocol.io/docs/extensions/apps)，2026-12-04 核实（ext-apps 仓库 2026-11-25 的 main 分支）。
 
 ## 为什么需要
 

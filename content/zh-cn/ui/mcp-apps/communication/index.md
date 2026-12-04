@@ -2,12 +2,12 @@
 title: "MCP Apps 通信"
 linkTitle: "通信"
 weight: 30
-date: 2026-12-01
+date: 2026-12-04
 description: >
   postMessage 上的 JSON-RPC、沙箱代理、握手与宿主上下文、全部 ui/ 消息、显示模式、主题和生命周期
 ---
 
-> 资料来源：[MCP Apps 规范 2026-01-26](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx)，2026-12 查阅。本页的时序图根据规范中的 mermaid 图翻译整理。
+> 资料来源：[MCP Apps 规范 2026-01-26](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx)，2026-12-04 核实（ext-apps 仓库 2026-11-25 的 main 分支）。本页的时序图根据规范中的 mermaid 图翻译整理。
 
 ## 传输
 
@@ -15,9 +15,28 @@ description: >
 - View 扮演 MCP **客户端**，宿主扮演 MCP **服务端**（代理真正的 MCP Server）
 - 一部分消息就是标准 MCP 消息（`tools/call`、`resources/read`、`notifications/message`、`ping`），MCP Apps 特有的消息用 `ui/` 前缀
 
-## 沙箱代理（Web 宿主）
+## 怎么渲染
 
-桌面 / 原生宿主可以直接把 HTML 放进 iframe。**Web 宿主**（如 claude.ai）则需要"双层 iframe"：
+稳定版（`2026-01-26`）要求 Web 宿主用"双层 iframe"（沙箱代理）。草案放宽了：**不规定具体架构**，只规定必须满足的要求：
+
+- 宿主是网页时，必须把 View 放在 iframe 里
+- 宿主和 iframe 必须**不同源**
+- iframe 必须有 `allow-scripts`、`allow-same-origin` 两个 sandbox 标志
+- 收到 `ui/notifications/initialized` 之前，宿主不得向 View 发任何请求或通知
+- iframe 里的文档必须带 CSP 头：执行 `ui.csp` 声明的域名；`frame-src`、`base-uri` 按声明，否则分别为 `'none'`、`'self'`；`object-src 'none'`；没有声明就用严格的默认值
+- 承载 View 的文档**必须由宿主控制的服务器提供**，这样 CSP 才能通过 HTTP 头可靠地设置
+- 声明了 `permissions` 时，宿主可以据此设置 iframe 的 `allow` 属性
+
+草案给出两类非规范性的做法：
+
+| 做法 | 怎么做 |
+|---|---|
+| **单层沙箱 iframe** | iframe 加载一个通用 shim，宿主用 `postMessage` 把 HTML 发过去，shim 生成 `blob:` URL 并导航过去（类似 Google Gemini 的 SafeContentFrame）；或者宿主服务端为 View 开一个跨源端点、带好 CSP 头，iframe 直接用 `src` 加载，可以流式加载、性能更好 |
+| **双层沙箱 iframe** | 最初规范要求的做法，下面详述 |
+
+### 双层 iframe（沙箱代理）
+
+
 
 - 外层沙箱代理与宿主**不同源**，带 `allow-scripts` 和 `allow-same-origin`
 - 代理就绪后发 `ui/notifications/sandbox-proxy-ready`，宿主再通过 `ui/notifications/sandbox-resource-ready` 把 HTML 发过去

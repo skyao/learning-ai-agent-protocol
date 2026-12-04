@@ -2,12 +2,12 @@
 title: "MCP Apps 资源与工具"
 linkTitle: "资源与工具"
 weight: 20
-date: 2026-12-01
+date: 2026-12-04
 description: >
   ui:// 资源格式、CSP 与权限声明、工具与界面的关联、可见性、能力协商与优雅降级
 ---
 
-> 资料来源：[MCP Apps 规范 2026-01-26](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx)，2026-12 查阅。
+> 资料来源：[MCP Apps 规范 2026-01-26](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx)，2026-12-04 核实（ext-apps 仓库 2026-11-25 的 main 分支）。
 
 ## 整体关系
 
@@ -46,6 +46,17 @@ interface UIResourceMeta {
 - `mimeType` 必须是 `text/html;profile=mcp-app`
 - 内容放在 `text` 或 `blob`（base64）字段，必须是合法的 HTML5 文档
 
+### 元数据放在哪
+
+`UIResourceMeta`（CSP、权限、domain、prefersBorder）可以放在两处，也可以两处都放（草案的写法，稳定版只举了 `resources/read` 的例子）：
+
+| 位置 | 用途 |
+|---|---|
+| `resources/list` 中资源条目的 `_meta.ui` | 静态默认值，宿主在连接时就能审查 |
+| `resources/read` 返回的每个内容项的 `_meta.ui` | 按响应覆盖，或只有读取时才知道的动态元数据 |
+
+两处都有时**以内容项为准**。宿主必须两处都检查，先看内容项，没有再看列表条目。规范建议 Server 优先放在内容项上。
+
 ### CSP 声明
 
 | 字段 | 用途 | 对应 CSP 指令 | 为空时 |
@@ -61,7 +72,7 @@ interface UIResourceMeta {
 
 ```text
 default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';
-img-src 'self' data:; media-src 'self' data:; connect-src 'none';
+img-src 'self' data:; media-src 'self' data:; object-src 'none'; connect-src 'none';
 ```
 
 也就是说，默认情况下界面只能用内联的脚本和样式，不能访问任何外部网络。
@@ -95,7 +106,7 @@ interface McpUiToolMeta {
 }
 ```
 
-旧的扁平写法 `_meta["ui/resourceUri"]` 已废弃，会在 GA 前移除。早期博客中的示例（`text/html+mcp`、扁平键）也已过时。
+旧的扁平写法 `_meta["ui/resourceUri"]` 已废弃，规范说"会在 GA 前移除"，截至 2026-12-04 草案里仍保留这条废弃说明。早期博客中的示例（`text/html+mcp`、扁平键）也已过时。
 
 宿主行为：
 
@@ -133,7 +144,16 @@ interface McpUiToolMeta {
 
 ## 能力协商
 
-宿主在 MCP `initialize` 请求中声明支持：
+MCP Apps 通过 MCP 的扩展机制协商，扩展标识 `io.modelcontextprotocol/ui`，设置里的 `mimeTypes` 必填。在哪里声明取决于 MCP 的协议版本：
+
+| MCP 版本 | 宿主（Client）怎么声明 | Server 怎么声明 |
+|---|---|---|
+| `2025-11-25` 及以前（有握手） | `initialize` 请求的 `capabilities.extensions` | `initialize` 响应的 `capabilities.extensions` |
+| `2026-07-28`（无状态） | **每个请求**的 `_meta["io.modelcontextprotocol/clientCapabilities"].extensions` | `server/discover` 结果的 `capabilities.extensions` |
+
+MCP Apps 规范（稳定版和草案）的示例仍是握手时代的写法；`2026-07-28` 的写法见 MCP 核心规范的[扩展协商](../../../mcp/extensions/#标识和协商)。新写法下，`tools/list` 请求本身就带着客户端能力，Server 可以据此决定返回带 UI 的工具还是纯文本版本。
+
+握手时代的写法：
 
 ```json
 {

@@ -2,7 +2,7 @@
 title: "MCP Apps"
 linkTitle: "MCP Apps"
 weight: 30
-date: 2026-12-01
+date: 2026-12-04
 description: >
   MCP Apps：MCP 的第一个官方扩展，让 MCP Server 提供在宿主沙箱 iframe 中运行的交互式界面
 ---
@@ -28,11 +28,11 @@ MCP Apps 让 MCP Server 除了返回文本和结构化数据，还能提供一�
 |---|---|
 | 规范 | SEP-1865，Extensions Track |
 | 扩展 ID | `io.modelcontextprotocol/ui` |
-| 状态 | Stable（2026-01-26），MCP 的第一个官方扩展 |
-| 历程 | 2025-11-21 提出；2026-01-26 稳定 |
+| 状态 | Stable，规范版本 `2026-01-26`，MCP 的第一个官方扩展；仓库里另有持续更新的草案（draft），见[草案中的新内容](draft/) |
+| 历程 | 2025-11-21 提出；2026-01-26 稳定；SDK 2.0（2026-09-08）改为基于 MCP TypeScript SDK 2.x，当前 2.1.0（2026-11-10） |
 | 来源 | 在 MCP-UI 和 OpenAI Apps SDK 的基础上，由 MCP-UI 作者、Anthropic、OpenAI 共同设计 |
 | 内容类型 | 目前只有 HTML：`text/html;profile=mcp-app` |
-| 宿主支持 | Claude（Web、桌面）、ChatGPT、VS Code（GitHub Copilot）、Microsoft 365 Copilot、Goose、Postman、MCPJam 等 |
+| 宿主支持 | MCP 官方扩展支持矩阵（2026-12）：Claude（网页版、桌面版）、ChatGPT、VS Code GitHub Copilot、Microsoft 365 Copilot、Cursor、Goose、Kiro Crew、Glean；另有 Postman、MCPJam 等工具 |
 | 仓库 | [modelcontextprotocol/ext-apps](https://github.com/modelcontextprotocol/ext-apps)（规范 + SDK），Apache 2.0 |
 | 文档 | [MCP Apps 文档](https://modelcontextprotocol.io/docs/extensions/apps)、[SDK 文档](https://apps.extensions.modelcontextprotocol.io/) |
 
@@ -42,5 +42,6 @@ MCP Apps 让 MCP Server 除了返回文本和结构化数据，还能提供一�
 2. [资源与工具](resources-and-tools/)：`ui://` 资源、CSP 与权限、工具关联、可见性、能力协商
 3. [通信](communication/)：握手、宿主上下文、全部消息、显示模式、主题、生命周期
 4. [安全](security/)：威胁模型与四层防护
-5. [开发](development/)：SDK、示例、宿主支持
-6. [参考资料](reference/)
+5. [草案中的新内容](draft/)：App 提供的工具、WebMCP 互通、下载文件、主动请求关闭、渲染方式放宽，以及和 MCP `2026-07-28` 的关系
+6. [开发](development/)：SDK、示例、宿主支持
+7. [参考资料](reference/)

@@ -2,12 +2,12 @@
 title: "MCP Apps 安全"
 linkTitle: "安全"
 weight: 40
-date: 2026-12-01
+date: 2026-12-04
 description: >
   MCP Apps 的威胁模型与四层防护：沙箱、可审计通信、预声明资源审查、CSP
 ---
 
-> 资料来源：[MCP Apps 规范 2026-01-26](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx) 的 Security Implications 一节，2026-12 查阅。
+> 资料来源：[MCP Apps 规范 2026-01-26](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx) 的 Security Implications 一节，2026-12-04 核实（ext-apps 仓库 2026-11-25 的 main 分支）。
 
 运行第三方 MCP Server 提供的 HTML 和 JavaScript，安全是 MCP Apps 设计的核心。
 
@@ -86,6 +86,10 @@ const cspValue = `
 
 - **社会工程**：沙箱挡不住误导性的内容。宿主应清晰标出沙箱界面的边界，让用户知道这部分内容来自第三方
 - **资源消耗**：恶意 View 可能占用大量 CPU 或内存，宿主应设置资源上限
+
+## App 提供的工具（草案）
+
+草案允许 View 自己注册工具给宿主和模型调用（见[草案中的新内容](../draft/#app-提供的工具)）。这些工具运行在不可信的沙箱里，规范列出的考虑：描述可能误导；要有命名空间，避免和 Server 的工具冲突；限制工具数量和执行时间；记录调用；有副作用的工具让用户确认。
 
 ## 与工具可见性的配合
 

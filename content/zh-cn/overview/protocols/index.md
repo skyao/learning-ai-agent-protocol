@@ -240,7 +240,7 @@ AG-UI 负责整个过程：实时、可中断、有状态。A2UI 负责其中那
 | 发起 / 托管 | 在 MCP-UI 和 OpenAI Apps SDK 基础上，由 MCP-UI 作者、Anthropic、OpenAI 共同设计；MCP 的第一个官方扩展 |
 | 形态 | 工具元数据指向 `ui://` 资源（`text/html;profile=mcp-app`）；界面和宿主用 MCP JSON-RPC over postMessage 通信 |
 | 核心概念 | 预声明的 UI 资源；CSP 与权限声明；沙箱 iframe 隔离；宿主上下文（主题、显示模式） |
-| 当前版本 | Stable（2026-01-26） |
+| 当前版本 | Stable（规范 `2026-01-26`）；草案新增"App 提供的工具"（界面注册工具给模型调用，并与 WebMCP 互通）等；SDK 2.1.0 |
 | 什么时候用 | MCP Server 需要给用户一个完整的交互界面 |
 | 官网 | [MCP Apps 文档](https://modelcontextprotocol.io/docs/extensions/apps) |
 | 本站 | [MCP Apps](../../ui/mcp-apps/) |

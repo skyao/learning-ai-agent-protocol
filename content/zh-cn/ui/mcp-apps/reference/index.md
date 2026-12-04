@@ -2,7 +2,7 @@
 title: "MCP Apps 参考资料"
 linkTitle: "参考资料"
 weight: 100
-date: 2026-12-01
+date: 2026-12-04
 description: >
   MCP Apps 规范、SEP、仓库、文档和博客
 ---
@@ -10,7 +10,8 @@ description: >
 ## 规范
 
 - [MCP Apps 规范 2026-01-26（Stable）](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx)
-- [规范草案（draft）](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/draft/apps.mdx)：包含完整的修改历史
+- [规范草案（draft）](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/draft/apps.mdx)：在稳定版基础上持续修改，新增内容见本站[草案中的新内容](../draft/)
+- [Release notes](https://github.com/modelcontextprotocol/ext-apps/releases)、[迁移到 2.x](https://github.com/modelcontextprotocol/ext-apps/blob/main/docs/migrate-to-2.md)
 - [SEP-1865: MCP Apps: Interactive User Interfaces for MCP](https://modelcontextprotocol.io/seps/1865-mcp-apps-interactive-user-interfaces-for-mcp)，讨论见 [PR #1865](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/1865)
 
 ## 文档与代码
