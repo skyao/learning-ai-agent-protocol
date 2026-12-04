@@ -11,24 +11,24 @@ description: >
 
 ## 一览
 
-| 层 | 协议 | 全称 | 一句话 |
-|---|---|---|---|
-| 工具与数据 | [MCP](#mcp) | Model Context Protocol | Agent 调用外部工具和数据的统一接口 |
-| Agent 之间 | [A2A](#a2a) | Agent2Agent Protocol | 把一个任务委托给另一个 Agent，并跟踪状态和产物 |
-| 能力打包 | [Agent Skills](#agent-skills) | Agent Skills（不是缩写） | 用文件夹（`SKILL.md` 加脚本、资料）给 Agent 装上做事的方法 |
-| 能力打包 | [AGENTS.md](#agentsmd) | AGENTS.md（文件名，不是缩写） | 仓库里写给编码 Agent 看的 README |
-| 编辑器 | [ACP](#acpagent-client-protocol) | Agent Client Protocol | 编辑器驱动编码 Agent，相当于 Agent 领域的 LSP |
-| 用户界面 | [AG-UI](#ag-ui) | Agent-User Interaction Protocol | 一次 Agent 运行的过程实时传到前端的事件流 |
-| 用户界面 | [A2UI](#a2ui) | Agent-to-User Interface | Agent 用 JSON 描述界面，客户端用原生组件渲染（和 AG-UI 的区别见[这里](#ag-ui-与-a2ui-的区别)） |
-| 用户界面 | [MCP Apps](#mcp-apps) | MCP Apps（Model Context Protocol 的 Apps 扩展） | MCP Server 自带一个网页，放进沙箱 iframe |
-| 用户界面 | [Matrix](#matrix) | Matrix（不是缩写） | 开放的 IM 协议，承载人和 Agent 的持久多方会话 |
-| 发现与身份 | [ANS](#ans) | Agent Name Service | 基于 DNS 和证书给 Agent 可验证的名字和身份 |
-| 发现与身份 | [AGNTCY](#agntcy) | AGNTCY（读作 agency，不是缩写） | 多 Agent 基础设施：目录、消息、身份、描述格式 |
-| 发现与身份 | [ANP](#anp) | Agent Network Protocol | 基于 DID 的去中心化 Agent 网络 |
-| 支付与商业 | [AP2](#ap2) | Agent Payments Protocol（v0.2 规范标题写作 Agentic Payment Protocol） | 证明"这笔付款是用户真实授权的" |
-| 支付与商业 | [UCP](#ucp) | Universal Commerce Protocol | 商家把目录、购物车、结账统一开放给各家 Agent |
-| 支付与商业 | [Agentic Commerce Protocol](#agentic-commerce-protocol) | Agentic Commerce Protocol（也缩写为 ACP） | Agent 平台与商家之间的结账接口 |
-| 支付与商业 | [x402](#x402) | x402（不是缩写，取自 HTTP 402 Payment Required） | 用 HTTP 402 让 Agent 按次付费 |
+| 层 | 协议 | 全称 | 协议两端 | 一句话 |
+|---|---|---|---|---|
+| 工具与数据 | [MCP](#mcp) | Model Context Protocol | Agent ↔ 工具、数据源 | Agent 调用外部工具和数据的统一接口 |
+| Agent 之间 | [A2A](#a2a) | Agent2Agent Protocol | Agent ↔ Agent | 把一个任务委托给另一个 Agent，并跟踪状态和产物 |
+| 能力打包 | [Agent Skills](#agent-skills) | Agent Skills（不是缩写） | 文件 → Agent | 用文件夹（`SKILL.md` 加脚本、资料）给 Agent 装上做事的方法 |
+| 能力打包 | [AGENTS.md](#agentsmd) | AGENTS.md（文件名，不是缩写） | 代码仓库 → 编码 Agent | 仓库里写给编码 Agent 看的 README |
+| 编辑器 | [ACP](#acpagent-client-protocol) | Agent Client Protocol | 编辑器 ↔ 编码 Agent | 编辑器驱动编码 Agent，相当于 Agent 领域的 LSP |
+| 用户界面 | [AG-UI](#ag-ui) | Agent-User Interaction Protocol | 应用前端 ↔ Agent | 一次 Agent 运行的过程实时传到前端的事件流 |
+| 用户界面 | [A2UI](#a2ui) | Agent-to-User Interface | Agent ↔ 渲染器（客户端） | Agent 用 JSON 描述界面，客户端用原生组件渲染（和 AG-UI 的区别见[这里](#ag-ui-与-a2ui-的区别)） |
+| 用户界面 | [MCP Apps](#mcp-apps) | MCP Apps（Model Context Protocol 的 Apps 扩展） | MCP Server（网页）→ 宿主 | MCP Server 自带一个网页，放进沙箱 iframe |
+| 用户界面 | [Matrix](#matrix) | Matrix（不是缩写） | 客户端（人或 Agent）↔ homeserver ↔ 其他 homeserver | 开放的 IM 协议，承载人和 Agent 的持久多方会话 |
+| 发现与身份 | [ANS](#ans) | Agent Name Service | Agent ↔ 注册机构、DNS | 基于 DNS 和证书给 Agent 可验证的名字和身份 |
+| 发现与身份 | [AGNTCY](#agntcy) | AGNTCY（读作 agency，不是缩写） | Agent ↔ 目录服务；Agent ↔ Agent | 多 Agent 基础设施：目录、消息、身份、描述格式 |
+| 发现与身份 | [ANP](#anp) | Agent Network Protocol | Agent ↔ Agent（点对点） | 基于 DID 的去中心化 Agent 网络 |
+| 支付与商业 | [AP2](#ap2) | Agent Payments Protocol（v0.2 规范标题写作 Agentic Payment Protocol） | 购物 Agent ↔ 凭证提供方、商家、支付方 | 证明"这笔付款是用户真实授权的" |
+| 支付与商业 | [UCP](#ucp) | Universal Commerce Protocol | Agent ↔ 商家 | 商家把目录、购物车、结账统一开放给各家 Agent |
+| 支付与商业 | [Agentic Commerce Protocol](#agentic-commerce-protocol) | Agentic Commerce Protocol（也缩写为 ACP） | Agent 平台 ↔ 商家、支付服务商 | Agent 平台与商家之间的结账接口 |
+| 支付与商业 | [x402](#x402) | x402（不是缩写，取自 HTTP 402 Payment Required） | Agent ↔ 资源服务器（↔ 结算服务） | 用 HTTP 402 让 Agent 按次付费 |
 
 ## 工具与数据
 
@@ -137,7 +137,7 @@ description: >
 
 | 项 | 内容 |
 |---|---|
-| 两端 | Agent → 渲染器（Web、Flutter、SwiftUI、Compose） |
+| 两端 | Agent ↔ 渲染器（Web、Flutter、SwiftUI、Compose）：Agent 下发界面，渲染器回传用户操作 |
 | 发起 / 托管 | Google，2025-12 公开；Google 主导 |
 | 形态 | JSON 消息：扁平的组件列表 + 数据模型 + 用户动作；可以跑在 AG-UI（标准绑定）、A2A、MCP、WebSocket 上 |
 | 核心概念 | **目录**（catalog，客户端允许使用的组件清单）；JSON Pointer 数据绑定与双向绑定；客户端函数与校验 |
