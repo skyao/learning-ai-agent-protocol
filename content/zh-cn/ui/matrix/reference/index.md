@@ -44,6 +44,10 @@ description: >
 - [matrix-chatgpt-bot](https://github.com/matrixgpt/matrix-chatgpt-bot)：已归档（2024-09），推荐迁移到 baibot
 - [mautrix-go PR #473](https://github.com/mautrix/go/pull/473)：Beeper 基于 to-device 事件的流式框架
 
+## 采纳情况
+
+见[采纳情况](../adoption/)页末的来源汇总。
+
 ## 阿里 AgentTeams
 
 - [agentscope-ai/AgentTeams](https://github.com/agentscope-ai/AgentTeams)
