@@ -7,7 +7,7 @@ description: >
   阿里 AgentScope 团队开源的多 Agent 协作系统：人和 Agent 在 Matrix 房间里协作，任务、权限、凭证、文件放在 Matrix 之外
 ---
 
-> 依据：[agentscope-ai/AgentTeams](https://github.com/agentscope-ai/AgentTeams) README 与发布记录、[阿里云 AgentTeams 产品页](https://www.aliyun.com/product/agentteams)、[What Does Alibaba Cloud's Agent Infra Look Like](https://www.alibabacloud.com/blog/what-does-alibaba-clouds-agent-infra-look-like_603177)（2026-05-26）、[AgentTeams 深度解析](https://www.cnblogs.com/itech/p/23206961)（博客园 iTech，2026-10-06）、[阿里云 AgentCore 多 Agent 协作架构及实践](https://www.cnblogs.com/alisystemsoftware/p/23577216)（阿里云云原生，2026-11-06），2026-12 查阅；另在仓库源码（提交 `74de68f`，2026-12-02）中检索了 AG-UI、A2A 的使用情况。
+> 依据：[agentscope-ai/AgentTeams](https://github.com/agentscope-ai/AgentTeams) README 与发布记录、[阿里云 AgentTeams 产品页](https://www.aliyun.com/product/agentteams)、[What Does Alibaba Cloud's Agent Infra Look Like](https://www.alibabacloud.com/blog/what-does-alibaba-clouds-agent-infra-look-like_603177)（2026-05-26）、[AgentTeams 深度解析](https://www.cnblogs.com/itech/p/23206961)（博客园 iTech，2026-10-06）、[阿里云 AgentCore 多 Agent 协作架构及实践](https://www.cnblogs.com/alisystemsoftware/p/23577216)（阿里云云原生，2026-11-06），2026-12 查阅；另在仓库源码（提交 `74de68f`，2026-12-02）中检索了 AG-UI、A2A 的使用情况，并阅读了仓库内的设计文档和发布博客。
 
 ## 是什么
 
@@ -17,11 +17,11 @@ description: >
 | 出品 | AgentScope 团队（`agentscope-ai`，阿里） |
 | 开源 | [agentscope-ai/AgentTeams](https://github.com/agentscope-ai/AgentTeams)，Apache-2.0 |
 | 定位 | "An open-source Collaborative Multi-Agent OS for transparent, human-in-the-loop task coordination via Matrix rooms" |
-| 时间 | 2026-03 开源；截至 2026-11-30 最新版本 v1.2.9 |
+| 时间 | 2026-02-27 以 HiClaw 之名发布（仓库内发布博客）；v1.2.0-beta.1（2026-07）完成更名为 AgentTeams；截至 2026-11-30 最新版本 v1.2.9 |
 | 云产品 | 阿里云"多智能体治理与协作平台 AgentTeams"，公测 |
-| 实现语言 | Go（据 iTech 文章，未在仓库页面确认） |
+| 实现语言 | 控制器 `agentteams-controller` 用 Go；Manager 和 Worker 侧的库、运行时用 Python（据源码，约 670 个 Go 文件、340 个 Python 文件） |
 
-阿里云博客说 AgentTeams 的管理层基于开源项目 HiClaw 实现。另外，阿里云 AgentCore 的协作功能和 AgentTeams 的设计高度一致（Matrix 房间、Leader/Worker、Team/Task），但没有资料说明两者是同一个产品。
+HiClaw 是它的旧名：仓库里的发布博客标题就是"HiClaw：OpenClaw 超进化……"，README 也说 v1.2.0-beta.1 "完成了从已停用的前代产品的公开更名"。阿里云博客说 AgentTeams 的管理层基于 HiClaw 实现，指的就是这一点。另外，阿里云 AgentCore 的协作功能和 AgentTeams 的设计高度一致（Matrix 房间、Leader/Worker、Team/Task），但没有资料说明两者是同一个产品。
 
 **它没有发明新协议**，用的是标准 Matrix：自托管的 Tuwunel 做 homeserver，Element Web 做浏览器客户端，手机上可以用任何 Matrix 客户端。
 
@@ -82,15 +82,58 @@ flowchart TB
 | 开源 AgentTeams | 用（核心） | 没用 | 没用 |
 | 阿里云 AgentCore | 用 | 列出了"AG-UI 协议接入"，细节未公开 | 资料里没提 |
 
-## 为什么选 Matrix
+## 为什么选 Matrix：官方说明
 
-README 给出的理由：
+官方说明有三处，都在仓库里。
 
-- **零配置 IM**："Built-in Matrix server means no bot applications, no API approvals, no waiting"
-- **私有、不锁定**："Matrix is a decentralized, open protocol... No vendor lock-in, no data harvesting"
-- **默认人在回路**："Every Matrix room includes you... Jump in anytime. No black boxes"
+### 设计文档：不用自研 RPC 总线
 
-iTech 文章还引用了一句"No hidden agent-to-agent calls"，并分析 IM 天然提供了可见性、人工介入和现成的客户端生态。
+[`docs/zh-cn/design/k8s-native-orchestration.md`](https://github.com/agentscope-ai/AgentTeams/blob/main/docs/zh-cn/design/k8s-native-orchestration.md) 第 3.4 节"通信层：Matrix 协议"（英文版在 `docs/design/` 下的同名文件）。原文："AgentTeams 用 Matrix，而不是自研 RPC 总线"，并给出下表：
+
+| 关注点 | 为什么选 Matrix（原文） |
+|---|---|
+| 透明性 | Agent 流量在房间里可见；人类可实时旁观 |
+| 人类介入 | 同一 IM 客户端；随时 @mention 任意 Agent |
+| 开放协议 | 联邦设计；更少锁定 |
+| 审计 | 持久历史 |
+| 客户端 | Element、FluffyChat、移动端 |
+
+注意比较对象：不是"Matrix 还是钉钉、飞书"，而是"Matrix 还是 Agent 之间自建一条 RPC 总线"。选 Matrix 的核心是**让 Agent 之间的通信本身就是人能看、能插话的群聊**。
+
+### README：面向用户的说法
+
+[README](https://github.com/agentscope-ai/AgentTeams/blob/main/README.md)（[中文版](https://github.com/agentscope-ai/AgentTeams/blob/main/README.zh-CN.md)）：
+
+- **零配置 IM**："Built-in Matrix server means no bot applications, no API approvals, no waiting"；中文版："不需要申请飞书/钉钉机器人，不需要等待审批"
+- **私有、不锁定**："Matrix is a decentralized, open protocol. Host it yourself, federate with others if you want. No vendor lock-in, no data harvesting"
+- **默认人在回路**："Every Matrix room includes you, the Manager, and the relevant Workers. Watch everything. Jump in anytime. No black boxes"
+- **没有隐藏调用**："No hidden agent-to-agent calls. Everything is visible and intervenable."
+- **多运行时同房协作**：OpenClaw、QwenPaw、Hermes 等不同运行时的 Worker "所有运行时都通过 Matrix 房间通信——完全可见、随时可干预"
+
+### 发布博客：协作架构
+
+[`blog/zh-cn/agentteams-announcement.md`](https://github.com/agentscope-ai/AgentTeams/blob/main/blog/zh-cn/agentteams-announcement.md)（2026-02-27，当时名为 HiClaw）：
+
+- **Supervisor 加 Swarm**：Manager 居中协调是 Supervisor 架构，"但因为基于 Matrix 群聊房间协作，它同时也具备了 Swarm（蜂群）架构的特点"
+- **共享上下文**："每个 Agent 都能看到群聊房间里的完整上下文"，不需要重复沟通
+- **防惊群**："Agent 只有被 @ 的时候才会触发 LLM 调用"，成本可控
+- **中间产物不进房间**：文件、代码片段走 MinIO 共享文件系统，"不会发到群聊里导致上下文膨胀"
+- 体验上"就像在微信群里和一群同事协作"
+
+### 归纳
+
+| 好处 | 对应的 Matrix 能力 |
+|---|---|
+| 协作过程可见、可审计 | 房间时间线，持久历史 |
+| 人随时介入、纠正某个 Agent | 人和 Agent 是平等的房间成员；`m.mentions` |
+| 不用自己做 IM 和客户端，省掉钉钉、飞书的接入和审批 | 现成的 homeserver（Tuwunel）和客户端（Element、FluffyChat） |
+| 开放、可自托管、可联邦 | 开放协议，联邦 |
+| 不同运行时的 Agent 在一起协作 | 房间不关心成员是什么实现 |
+| 共享上下文、按需唤醒 | 群聊上下文 + 只响应 @ |
+
+同时它也清楚 Matrix 的边界：文件放 MinIO，凭证放 Higress 网关，任务状态放任务服务，见下一节。
+
+iTech 文章的分析与此一致：IM 天然提供可见性、人工介入和现成的客户端生态。
 
 ## Matrix 只管通信
 
@@ -120,8 +163,8 @@ AgentCore 文章的分工说得很清楚：
 
 ## 待核实
 
-- AgentTeams 与阿里云 AgentCore 的关系；HiClaw 是否就是它开源时用的旧名
-- 实现语言；仓库创建日期（iTech 说 2026-02-21，README 的记录从 2026-03-04 开始）
+- AgentTeams 与阿里云 AgentCore 的关系
+- 仓库创建日期（iTech 说 2026-02-21，README 的记录从 2026-03-04 开始，发布博客日期是 2026-02-27）
 - 云产品当前是邀请测试（2026-05 博客）还是公测（产品页，无日期）
 - 是否使用自定义事件类型承载任务状态
 - 阿里云 AgentCore 的 AG-UI 接入如何与 Matrix 房间对应（开源版没有 AG-UI，已确认）
