@@ -2,7 +2,7 @@
 title: "A2UI 参考资料"
 linkTitle: "参考资料"
 weight: 100
-date: 2026-12-01
+date: 2026-12-04
 description: >
   A2UI 官方文档、规范、仓库和发布文章
 ---

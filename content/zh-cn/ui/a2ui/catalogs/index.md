@@ -2,12 +2,12 @@
 title: "A2UI 目录"
 linkTitle: "目录"
 weight: 40
-date: 2026-12-01
+date: 2026-12-04
 description: >
   catalog 是 Agent 与渲染器之间的契约：基础目录的 18 个组件与 14 个函数、自定义目录、目录协商
 ---
 
-> 资料来源：[Catalogs](https://a2ui.org/concepts/catalogs/)、[A2UI v1.0 Specification](https://a2ui.org/specification/v1.0-a2ui/)，2026-12 查阅。
+> 资料来源：[Catalogs](https://a2ui.org/concepts/catalogs/)、[A2UI v1.0 Specification](https://a2ui.org/specification/v1.0-a2ui/)，2026-12-04 用 [a2ui-project/a2ui](https://github.com/a2ui-project/a2ui) 仓库的规范源文件（2026-12-04 的 main 分支）核对。
 
 ## 目录是什么
 
@@ -52,7 +52,16 @@ description: >
 | 逻辑 | `and` `or` `not` |
 | 动作 | `openUrl` |
 
-官方还有实验性的领域目录，比如加入 `GoogleMap`、`PlaceDetailsCompact` 的地图目录；仓库里有 `@a2ui/catalog-mcp`、`@a2ui/catalog-vegachart`（图表，尚未发布）。
+官方还有实验性的领域目录，比如加入 `GoogleMap`、`PlaceDetailsCompact` 的地图目录。仓库 `catalogs/` 下由 A2UI 团队维护的目录：
+
+| 目录 | 说明 |
+|---|---|
+| `basic` | 基础目录，`v1` 面向协议 v1.0；`v0_9`、`v0_9_1` 是旧协议的快照 |
+| `mcp` | MCP 目录：调用 MCP 工具，渲染工具结果和 UI 资源里返回的 A2UI 消息；npm 包 `@a2ui/catalog-mcp` |
+| `vegachart` | 用 Vega / Vega-Lite 规格画图表；npm 包 `@a2ui/catalog-vegachart`，尚未发布 |
+| `minimal` | 最小的起步目录（v0.9） |
+
+**目录的版本号独立于协议**：从 `v1` 起，目录按自己的大版本编号，在定义里声明面向哪个协议版本，所以一个目录可以在之后兼容的协议版本上继续用。目录以文件里的 `$id` 标识，不以仓库路径标识。
 
 ## 目录协商
 

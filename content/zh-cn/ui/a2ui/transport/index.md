@@ -2,12 +2,12 @@
 title: "A2UI 传输与集成"
 linkTitle: "传输与集成"
 weight: 60
-date: 2026-12-01
+date: 2026-12-04
 description: >
   A2UI 的传输要求，在 AG-UI、A2A、MCP 上的绑定，以及与 MCP Apps 的三种组合方式
 ---
 
-> 资料来源：[A2UI v1.0 Specification](https://a2ui.org/specification/v1.0-a2ui/)、[A2UI + MCP Apps](https://developers.googleblog.com/en/a2ui-and-mcp-apps/)（2026-06-17）、[A2UI v0.9](https://developers.googleblog.com/a2ui-v0-9-generative-ui/)，2026-12 查阅。
+> 资料来源：[A2UI v1.0 Specification](https://a2ui.org/specification/v1.0-a2ui/)、[A2UI + MCP Apps](https://developers.googleblog.com/en/a2ui-and-mcp-apps/)（2026-06-17）、[A2UI v0.9](https://developers.googleblog.com/a2ui-v0-9-generative-ui/)，2026-12-04 用 [a2ui-project/a2ui](https://github.com/a2ui-project/a2ui) 仓库的规范源文件（2026-12-04 的 main 分支）核对。
 
 ## 传输无关
 

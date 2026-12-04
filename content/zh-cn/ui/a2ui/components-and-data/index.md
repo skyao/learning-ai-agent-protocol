@@ -2,12 +2,12 @@
 title: "A2UI 组件与数据绑定"
 linkTitle: "组件与数据绑定"
 weight: 30
-date: 2026-12-01
+date: 2026-12-04
 description: >
   扁平组件列表、root 组件、组件公共字段、JSON Pointer 数据绑定、模板与双向绑定
 ---
 
-> 资料来源：[A2UI v1.0 Specification](https://a2ui.org/specification/v1.0-a2ui/)、[Catalogs](https://a2ui.org/concepts/catalogs/)，2026-12 查阅。
+> 资料来源：[A2UI v1.0 Specification](https://a2ui.org/specification/v1.0-a2ui/)、[Catalogs](https://a2ui.org/concepts/catalogs/)，2026-12-04 用 [a2ui-project/a2ui](https://github.com/a2ui-project/a2ui) 仓库的规范源文件（2026-12-04 的 main 分支）核对。
 
 ## 扁平列表 + ID 引用
 

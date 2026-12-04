@@ -2,7 +2,7 @@
 title: "A2UI"
 linkTitle: "A2UI"
 weight: 20
-date: 2026-12-01
+date: 2026-12-04
 description: >
   A2UI（Agent-to-User Interface）：声明式生成 UI 协议，Agent 以 JSON 消息流描述界面，客户端用自己的原生组件渲染
 ---
@@ -31,8 +31,9 @@ A2UI v1.0 规范把 AG-UI 列为 Agent ↔ 用户交互的**标准传输绑定**
 | 许可 | Apache 2.0 |
 | 仓库 | [a2ui-project/a2ui](https://github.com/a2ui-project/a2ui)（最初在 google/A2UI） |
 | 文档 | [a2ui.org](https://a2ui.org/) |
-| 渲染器 | Web：React、Angular、Lit；Flutter；iOS：SwiftUI；Android：Jetpack Compose（1.0 支持即将推出） |
-| Agent SDK | Python、TypeScript、Dart |
+| 渲染器 | Web：React、Angular、Lit（支持 v0.8、v0.9.1、v1.0）；Flutter、SwiftUI（v0.9.1、v1.0）；Jetpack Compose（AndroidX 发布，目前只到 v0.9.1） |
+| Agent SDK | Python、TypeScript、Dart；Swift 和 Kotlin 只做客户端渲染 |
+| 版本状态 | v1.0 current；v0.9.1、v0.9 previous；v0.8 deprecated（仓库 `specification/versions.json`） |
 
 ## 阅读顺序
 
@@ -41,6 +42,7 @@ A2UI v1.0 规范把 AG-UI 列为 Agent ↔ 用户交互的**标准传输绑定**
 3. [组件与数据绑定](components-and-data/)：扁平组件列表、root、JSON Pointer 绑定、双向绑定
 4. [目录](catalogs/)：catalog 契约、基础目录的 18 个组件、目录协商
 5. [函数与校验](functions/)：客户端函数、双向函数调用、`@checks`
-6. [传输与集成](transport/)：AG-UI、A2A、MCP 绑定，与 MCP Apps 的三种组合
-7. [版本演进](versions/)：v0.8 → v0.9 → v0.9.1 → v1.0
-8. [参考资料](reference/)
+6. [推理格式](inference-formats/)：模型写 A2UI Express，SDK 编译成线上 JSON；推理、传输、渲染三层架构
+7. [传输与集成](transport/)：AG-UI、A2A、MCP 绑定，与 MCP Apps 的三种组合
+8. [版本演进](versions/)：v0.8 → v0.9 → v0.9.1 → v1.0
+9. [参考资料](reference/)

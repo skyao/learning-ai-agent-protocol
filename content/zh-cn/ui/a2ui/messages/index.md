@@ -2,14 +2,12 @@
 title: "A2UI 消息"
 linkTitle: "消息"
 weight: 20
-date: 2026-12-01
+date: 2026-12-04
 description: >
   A2UI v1.0 的消息信封、Agent → 渲染器的 6 种消息和渲染器 → Agent 的 4 种消息
 ---
 
-> 资料来源：[A2UI v1.0 Specification](https://a2ui.org/specification/v1.0-a2ui/)（Status: Current，Last Updated 2026-06-08），2026-12 查阅。
->
-> 规范后半部分（渲染器错误码细节等）资料抓取时只拿到了摘要，相关处已注明。
+> 资料来源：[A2UI v1.0 Specification](https://a2ui.org/specification/v1.0-a2ui/)（Status: Current，Last Updated 2026-06-08），2026-12-04 用 [a2ui-project/a2ui](https://github.com/a2ui-project/a2ui) 仓库的规范源文件（2026-12-04 的 main 分支）核对。
 
 ## 信封
 
@@ -54,7 +52,7 @@ sequenceDiagram
 
 | 字段 | 类型 | 说明 |
 |---|---|---|
-| `surfaceId` | string，必填 | 在渲染器生命周期内全局唯一；未删除就重用会报 `INTEGRITY_ERROR` |
+| `surfaceId` | string，必填 | 在一个渲染器会话内全局唯一；没删除就用同一个 ID 再创建是错误 |
 | `catalogId` | string，可选 | 该 surface 的默认目录，习惯上是 URI，不要求真能访问 |
 | `sendDataModel` | boolean，默认 false | 为 true 时，渲染器给 Agent 发消息时会在 metadata 里附上完整数据模型 |
 | `components` | array，可选 | 初始组件（v1.0 起可以在创建时一起带上） |

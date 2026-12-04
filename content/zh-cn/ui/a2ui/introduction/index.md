@@ -2,12 +2,12 @@
 title: "A2UI 介绍"
 linkTitle: "介绍"
 weight: 10
-date: 2026-12-01
+date: 2026-12-04
 description: >
   A2UI 解决什么问题、设计原则、工作方式和采用情况
 ---
 
-> 资料来源：[Introducing A2UI](https://developers.googleblog.com/en/introducing-a2ui-an-open-project-for-agent-driven-interfaces/)（2025-12-15）、[A2UI 1.0](https://developers.googleblog.com/en/a2ui-10-build-delightful-fast-reliable-agentic-experiences/)（2026-11-11）、[A2UI Overview](https://a2ui.org/concepts/overview/)，2026-12 查阅。
+> 资料来源：[Introducing A2UI](https://developers.googleblog.com/en/introducing-a2ui-an-open-project-for-agent-driven-interfaces/)（2025-12-15）、[A2UI 1.0](https://developers.googleblog.com/en/a2ui-10-build-delightful-fast-reliable-agentic-experiences/)（2026-11-11）、[A2UI Overview](https://a2ui.org/concepts/overview/)，2026-12-04 用 [a2ui-project/a2ui](https://github.com/a2ui-project/a2ui) 仓库的规范源文件（2026-12-04 的 main 分支）核对。
 
 ## 为什么需要
 
@@ -62,4 +62,16 @@ flowchart LR
 | 外部公司 | Atlassian（Jira Agent 跟进卡片）、Alation、Bloomberg、ByteDance（2026-06 发布了 Lynx 渲染器） |
 | 生态 | CopilotKit / AG-UI（首日兼容）、AG2（`A2UIAgent`）、Oracle Agent Spec、Vercel json-renderer（概念验证） |
 
-GitHub 仓库约 1.9 万 star（2026-12）。官方还提供 A2UI Composer（可视化编辑）和 A2UI Theater（示例展示）。
+GitHub 仓库约 1.9 万 star（2026-12-04）。
+
+## 三层架构
+
+仓库 README 把 A2UI 分成三层：
+
+| 层 | 做什么 |
+|---|---|
+| **推理** | 模型（语言模型或决策模型）按 A2UI skill 的指示，用某种推理格式生成 UI 描述，默认是紧凑的 A2UI Express，见[推理格式](../inference-formats/) |
+| **传输** | Agent SDK 解析、校验模型输出，展开宏，转成稳定的线上协议消息 |
+| **渲染** | 核心库（如 `@a2ui/web_core`、`a2ui_core`）解析消息、维护与框架无关的界面表示；框架适配器（如 `@a2ui/react`、`a2ui_flutter`）加组件目录画成原生界面 |
+
+README 给出的适用场景：界面部分由 Agent 或服务端驱动；希望按用户当下的需要动态组合界面；要最高的性能和视觉一致性（不需要 WebView）；同一个 Agent 要给 Flutter、React、SwiftUI、Compose 多个平台出界面；Agent 是远程的、第三方的，需要严格的信任边界。官方还提供 A2UI Composer（可视化编辑）和 A2UI Theater（示例展示）。
