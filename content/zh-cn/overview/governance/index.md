@@ -36,7 +36,7 @@ description: >
 | ANP（Agent Network Protocol） | 开源社区（常高伟） | 2024 | W3C AI Agent Protocol 社区组（孵化） | 社区组 2025-05-08 提议成立 |
 | AP2 | Google | 2025-09 | FIDO Alliance | 2026-04-28 |
 | UCP | Google 与 Shopify、零售商 | 2026-01 | 多家公司组成的 Tech Council，未进入基金会 | — |
-| Agentic Commerce Protocol | OpenAI 与 Stripe | 2025-09-29 | OpenAI 与 Stripe 维护，Apache 2.0 | — |
+| Agentic Commerce Protocol | OpenAI 与 Stripe | 2025-09-29 | OpenAI、Stripe 维护，Meta 加入 TSC；Apache 2.0 | — |
 | x402 | Coinbase | 2025-05 | x402 Foundation（Linux Foundation） | 2026-04-02 |
 | Agent Communication Protocol | IBM | 2025-03 | 已并入 A2A，停止独立开发 | 2025-08 |
 
@@ -110,8 +110,8 @@ A2A 在 2025-06-23 进入 Linux Foundation 时的创始组织是 AWS、Cisco、G
 | AG-UI | CopilotKit 发起和主导，很多框架适配包也由它维护；规范 1.0 已冻结，见 [AG-UI 采用情况](../../ui/ag-ui/adoption/) |
 | A2UI | Google 主导 |
 | ACP（Agent Client Protocol） | Zed 发起，2026-02 起 JetBrains 的成员担任 Lead Maintainer |
-| Agentic Commerce Protocol | OpenAI 与 Stripe 维护，Apache 2.0；官网没有提到基金会或新的治理机构 |
-| UCP | Google 与 Shopify、Etsy、Target、Wayfair 等组成 Tech Council；据二手资料，Amazon、Meta、Microsoft、Salesforce、Stripe 在 2026-04 加入（未在一手资料中核实） |
+| Agentic Commerce Protocol | OpenAI 与 Stripe 为创始维护者，TSC 最多 7 席、由两家任命，Meta 已加入（仓库 `docs/governance.md`）；Apache 2.0；没有进入基金会 |
+| UCP | 治理委员会 5 席（Google、Shopify 常任，现有 Stripe 一席，2 席待选，2028-12 前空缺席位由 Google 代理投票）；按领域分购物、外卖、住宿、支付四个技术委员会，购物委员会有 Google、Shopify、Etsy、Meta、Amazon、Target、Stripe、Salesforce、Wayfair、Microsoft（UCP 组织的 `MAINTAINERS.md`，2026-12） |
 
 ## 时间线
 

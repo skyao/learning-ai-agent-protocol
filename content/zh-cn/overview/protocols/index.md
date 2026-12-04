@@ -322,7 +322,7 @@ AG-UI 负责整个过程：实时、可中断、有状态。A2UI 负责其中那
 | 当前版本 | v0.2（2026-04）。早期版本里的 Intent Mandate、Cart Mandate 在 v0.2 规范中已不再出现 |
 | 和 UCP 的关系 | AP2 明确设计为与 UCP 兼容，作为商业协议里的安全部分 |
 | 官网 | [ap2-protocol.org](https://ap2-protocol.org/) |
-| 本站 | [支付](../../payment/) |
+| 本站 | [AP2](../../payment/ap2/) |
 
 ### UCP
 
@@ -333,9 +333,10 @@ AG-UI 负责整个过程：实时、可中断、有状态。A2UI 负责其中那
 | 两端 | Agent / 平台 ↔ 商家 ↔ 支付方 |
 | 发起 / 托管 | Google 与 Shopify 等，2026-01 发布；由多家公司组成的 Tech Council 治理 |
 | 形态 | REST 和 JSON-RPC 传输，内置 MCP、A2A 绑定；支付授权用 AP2 |
+| 当前版本 | `2026-08-25`（版本号是日期） |
 | 核心能力 | 目录（Catalog）、购物车（Cart）、结账（Checkout）、身份关联（OAuth 2.0）、订单（Order）；酒店预订、外卖等在草案中 |
 | 官网 | [ucp.dev](https://ucp.dev/) |
-| 本站 | [支付](../../payment/) |
+| 本站 | [UCP](../../payment/ucp/) |
 
 ### Agentic Commerce Protocol
 
@@ -344,13 +345,13 @@ AG-UI 负责整个过程：实时、可中断、有状态。A2UI 负责其中那
 | 项 | 内容 |
 |---|---|
 | 两端 | Agent 平台（如 ChatGPT）↔ 商家；Agent 平台 ↔ 支付服务商（如 Stripe） |
-| 发起 / 托管 | OpenAI 与 Stripe，2025-09-29 发布；两家维护，Apache 2.0 |
-| 形态 | REST：`POST /checkout_sessions` 创建，`POST /checkout_sessions/{id}` 更新，`.../complete` 完成，`.../cancel` 取消；请求头带 `API-Version`（日期格式） |
+| 发起 / 托管 | OpenAI 与 Stripe，2025-09-29 发布；两家为创始维护者，Meta 已加入技术指导委员会；Apache 2.0 |
+| 形态 | REST 和 MCP：`POST /checkout_sessions` 创建，`POST /checkout_sessions/{id}` 更新，`.../complete` 完成，`.../cancel` 取消；请求头带 `API-Version`（日期格式） |
 | 核心概念 | **结账会话**；**委托支付**（`delegate_payment`）：支付服务商发一个有额度、有效期、可限单次使用的令牌，商家拿它扣款，Agent 平台接触不到卡号 |
-| 当前版本 | API 版本 `2026-01-30` |
+| 当前版本 | API 版本 `2026-04-17`（beta）；新增购物车、商品 Feed、订单、MCP 绑定、`/.well-known/acp.json` 发现文档 |
 | 和 UCP 的关系 | 定位重叠、互为竞争；Stripe 同时参与两边 |
 | 官网 | [agenticcommerce.dev](https://agenticcommerce.dev/) |
-| 本站 | [支付](../../payment/)；注意它也缩写为 ACP，见 [ACP 辨析](../acp-disambiguation/) |
+| 本站 | [Agentic Commerce Protocol](../../payment/agentic-commerce/)；注意它也缩写为 ACP，见 [ACP 辨析](../acp-disambiguation/) |
 
 ### x402
 
@@ -365,7 +366,7 @@ AG-UI 负责整个过程：实时、可中断、有状态。A2UI 负责其中那
 | 资产 | EVM 链和 Solana 上的代币，最常用 USDC |
 | 什么时候用 | Agent 按次购买 API、数据，不需要预先注册账号和绑卡 |
 | 官网 | [x402.org](https://x402.org/) |
-| 本站 | [支付](../../payment/) |
+| 本站 | [x402](../../payment/x402/) |
 
 ## 其他值得知道的
 
