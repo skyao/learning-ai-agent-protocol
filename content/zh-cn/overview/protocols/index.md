@@ -19,7 +19,7 @@ description: >
 | 能力打包 | [AGENTS.md](#agentsmd) | 仓库里写给编码 Agent 看的 README |
 | 编辑器 | [ACP](#acpagent-client-protocol) | 编辑器驱动编码 Agent，相当于 Agent 领域的 LSP |
 | 用户界面 | [AG-UI](#ag-ui) | 一次 Agent 运行的过程实时传到前端的事件流 |
-| 用户界面 | [A2UI](#a2ui) | Agent 用 JSON 描述界面，客户端用原生组件渲染 |
+| 用户界面 | [A2UI](#a2ui) | Agent 用 JSON 描述界面，客户端用原生组件渲染（和 AG-UI 的区别见[这里](#ag-ui-与-a2ui-的区别)） |
 | 用户界面 | [MCP Apps](#mcp-apps) | MCP Server 自带一个网页，放进沙箱 iframe |
 | 用户界面 | [Matrix](#matrix) | 开放的 IM 协议，承载人和 Agent 的持久多方会话 |
 | 发现与身份 | [ANS](#ans) | 基于 DNS 和证书给 Agent 可验证的名字和身份 |
@@ -129,7 +129,7 @@ description: >
 | 当前版本 | 1.0 稳定（JSON Schema 定义，前后兼容），1.1 草案 |
 | 什么时候用 | 给 Agent 做 Web 前端：逐字输出、工具卡片、审批按钮、和页面联动 |
 | 官网 | [docs.ag-ui.com](https://docs.ag-ui.com/) |
-| 本站 | [AG-UI](../../ui/ag-ui/)，[采用情况](../../ui/ag-ui/adoption/)，[场景用法](../../ui/ag-ui/scenarios/) |
+| 本站 | [AG-UI](../../ui/ag-ui/)，[采用情况](../../ui/ag-ui/adoption/)，[场景用法](../../ui/ag-ui/scenarios/)；和 A2UI 的区别见[AG-UI 与 A2UI 的区别](#ag-ui-与-a2ui-的区别) |
 
 ### A2UI
 
@@ -144,7 +144,91 @@ description: >
 | 当前版本 | v1.0（2026-11） |
 | 什么时候用 | 需要 Agent 动态生成表单、卡片、列表，又要和宿主视觉一致、不执行外来代码 |
 | 官网 | [a2ui.org](https://a2ui.org/) |
-| 本站 | [A2UI](../../ui/a2ui/) |
+| 本站 | [A2UI](../../ui/a2ui/)；和 AG-UI 的区别见[下一节](#ag-ui-与-a2ui-的区别) |
+
+### AG-UI 与 A2UI 的区别
+
+这两个最容易混：名字都是"A + UI"，都号称"Agent 与用户界面之间的协议"，又经常一起出现（A2UI v1.0 把 AG-UI 列为标准传输，CopilotKit 两个都推）。
+
+**一句话：AG-UI 规定"怎么传"，A2UI 规定"画什么"。** AG-UI 是 Agent 和前端之间的一条实时管道；A2UI 是可以放进这条管道里的一种界面描述。两者不在同一层，不是二选一。
+
+| | AG-UI | A2UI |
+|---|---|---|
+| 回答的问题 | Agent **正在做什么**，怎么实时让前端知道 | 要给用户看**一个什么样的界面** |
+| 类比 | 物流的实时追踪：已揽件、运输中、派送中、签收 | 包裹里的组装说明书：家具用你自家的零件拼 |
+| 基本单位 | 一次**运行**（run）：一个请求，一条事件流 | 一块**界面**（surface）：一棵组件树加一份数据 |
+| 传什么 | 31 种事件：逐字文本、工具调用、推理、状态增量、中断与恢复、子 Agent…… | 10 种消息：`createSurface`、`updateComponents`、`updateDataModel`、`deleteSurface`；用户操作回传 `action`…… |
+| 界面谁来写 | 前端开发者**预先写好**，Agent 只决定什么时候显示、传什么参数 | Agent **临时组合**，客户端用自己的原生组件渲染，只能用目录（catalog）里允许的组件 |
+| 有没有"过程" | 有：运行开始和结束、出错、中断、恢复 | 没有，只有界面的创建、更新、删除 |
+| 有没有"界面结构" | 没有 | 有：组件、布局、数据绑定、校验 |
+| 传输 | 它本身就是传输层：HTTP + SSE，或二进制 | 不规定传输：可以跑在 AG-UI、A2A、MCP、WebSocket 上 |
+| 发起方 | CopilotKit（2025-05） | Google（2025-12） |
+
+#### 同一个例子：帮我订一家餐厅
+
+**只用 AG-UI**：前端事先写好一个 `BookingForm` 组件，注册成前端工具。
+
+```text
+RUN_STARTED
+TEXT_MESSAGE_CONTENT  "我找到三家符合条件的餐厅……"   ← 逐字输出
+TOOL_CALL_START       show_booking_form                ← 前端工具
+TOOL_CALL_ARGS        {"restaurant":"...", "time":"19:00"}
+TOOL_CALL_END
+                     （前端渲染自己写好的 BookingForm，用户填表）
+→ 用户提交后，表单结果作为工具结果，开始下一次运行
+```
+
+表单长什么样完全由前端决定。Agent 想临时加一个"儿童座椅"选项做不到，除非前端开发者先把这个字段写进组件。
+
+**只用 A2UI**：前端只有一个通用的 A2UI 渲染器，没有任何业务组件。
+
+```text
+createSurface     { surfaceId:"booking", components:[root, 人数输入框, 时间选择器, 儿童座椅开关, 确认按钮] }
+updateDataModel   { path:"/restaurant", value:"..." }
+                  （渲染器用宿主自己的输入框、开关、按钮画出表单）
+← action          { name:"confirm_booking", context:{partySize:4, childSeat:true} }
+updateComponents  （把表单换成"预订成功"卡片）
+```
+
+Agent 可以自由组合界面，加一个"儿童座椅"开关不用改前端代码。但这里没有逐字输出、工具进度、"正在思考"，也没有中断和审批，这些都不归 A2UI 管。
+
+**两者叠加**（推荐的组合）：
+
+```mermaid
+sequenceDiagram
+    participant F as 前端（AG-UI 客户端 + A2UI 渲染器）
+    participant A as Agent
+    F->>A: AG-UI：POST RunAgentInput（"帮我订餐厅"）
+    A-->>F: AG-UI：RUN_STARTED
+    A-->>F: AG-UI：逐字文本、工具调用进度
+    A-->>F: AG-UI 事件流里夹带 A2UI 消息（createSurface …）
+    Note over F: A2UI 渲染器画出订餐表单
+    F->>A: 用户点击确认 → A2UI action，作为新一轮 AG-UI 输入
+    A-->>F: AG-UI：文本"已预订" + A2UI updateComponents
+    A-->>F: AG-UI：RUN_FINISHED
+```
+
+AG-UI 负责整个过程：实时、可中断、有状态。A2UI 负责其中那块动态生成的界面。A2UI 消息具体装在 AG-UI 的哪种事件里，由 AG-UI 的 A2UI 中间件实现，本站还没有核对细节。
+
+#### 判断方法
+
+遇到一个具体的东西，问一句：**它在描述过程，还是在描述界面？**
+
+| 东西 | 归谁 |
+|---|---|
+| "正在搜索……"、逐字出现的回答、工具调用卡片的进度 | AG-UI |
+| 审批时暂停运行、用户批准后继续 | AG-UI（中断与恢复） |
+| 页面和 Agent 共享一份数据，随时同步 | AG-UI（共享状态） |
+| Agent 临时决定显示的表单、卡片、列表 | A2UI |
+| 用户在这个表单里点的按钮、填的值 | A2UI（`action`、数据模型） |
+| 按钮用宿主的设计系统画，而不是 Agent 给的 HTML | A2UI（目录 + 原生组件） |
+
+#### 常见误解
+
+1. **"AG-UI 是生成式 UI 协议"**：不是。它的生成式 UI 只是"Agent 调用前端预置的组件"，界面仍是前端写的
+2. **"用 A2UI 就不需要 AG-UI"**：只有界面、不需要展示过程时可以不用（例如 A2UI 跑在 A2A、MCP 上）；一旦要逐字输出、工具进度、中断审批，就还需要 AG-UI 这样的运行时通道
+3. **"用 AG-UI 就必须用 A2UI"**：大多数 AG-UI 应用只用前端预置组件；需要 Agent 动态组合界面时才加 A2UI
+4. **"二者是 CopilotKit 和 Google 的竞争"**：方向相反，A2UI 把 AG-UI 当标准传输，CopilotKit 首日支持 A2UI。真正和 A2UI 有取舍关系的是 [MCP Apps](#mcp-apps)：MCP Apps 让 Server 自带网页，A2UI 让宿主用原生组件画。三者的对比见 [UI 总览](../../ui/)，更多细节见 [AG-UI 与生成式 UI](../../ui/ag-ui/generative-ui/)
 
 ### MCP Apps
 
