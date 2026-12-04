@@ -4,7 +4,7 @@ linkTitle: "事件"
 weight: 30
 date: 2026-12-01
 description: >
-  AG-UI 1.0 的 8 个事件家族、31 种事件类型及其字段
+  AG-UI 1.0 的 8 个事件家族、31 种事件类型及其字段，以及怎么用现有事件通知任务产物
 ---
 
 > 资料来源：[Events](https://docs.ag-ui.com/concepts/events)、[Spec draft: basic](https://docs.ag-ui.com/spec/draft/basic)、[Subagents](https://docs.ag-ui.com/concepts/subagents)，2026-12 查阅。
@@ -188,3 +188,66 @@ sequenceDiagram
 ## 草案中的事件
 
 - `META_EVENT`（草案）：`metaType`（如 `thumbs_up`、`tag`）、`payload`，可以出现在流的任何位置，作为旁路注解，例如用户反馈
+
+## 任务完成后的产物：没有专门事件，用现有事件组合
+
+AG-UI 没有"产物生成"这类事件，也不负责保存任务元数据。它只规定事件怎么传，持久化由后端自己做。所以要分成三件事来看：
+
+| 要做的事 | AG-UI 能不能做 | 由谁负责 |
+|---|---|---|
+| 保存产物文件和任务元数据（taskId、状态、发起人、产物列表） | 不能 | 后端的任务服务、对象存储，或 A2A |
+| 运行过程中告诉前端"产物生成了" | 能，用现有事件组合 | AG-UI |
+| 发起人不在线时也能收到通知 | 不能，事件只发给当前连着这次运行的前端 | Matrix 或其他通知渠道 |
+
+这和 [分工与选型](../../matrix/division/#任务与产物放在哪里) 里的原则一致：**任务和产物的权威记录放在任务服务（或 A2A）里，AG-UI 和 Matrix 只放副本和通知。** A2A 有现成的 Task 状态和 `TaskArtifactUpdateEvent`，语义上正好对应"任务完成并生成产物"。
+
+### 可以用的事件
+
+| 事件 | 怎么用 | 局限 |
+|---|---|---|
+| `RUN_FINISHED.result` | 运行结束时附上产物清单，可以是任意 JSON | 只在这次运行的事件流里出现，发出去就没了 |
+| `STATE_SNAPSHOT` / `STATE_DELTA` | 把产物引用写进共享状态，如 `state.artifacts[]`，前端可以一直显示 | 状态是会话级的"当前值"，没有历史，也不保证持久化 |
+| `ACTIVITY_SNAPSHOT` | 在消息列表里插一张"已生成 竞品分析.pdf"卡片，`activityType` 自定，如 `ARTIFACT` | 只在前端显示，不回传给 Agent，不是存储 |
+| `TOOL_CALL_RESULT` | 产物由某个工具生成（如 `generate_report`）时，结果里带上产物引用，会进入消息历史，Agent 后续能看到 | 语义是"工具结果"，不是"任务产物" |
+| `SUBAGENT_FINISHED.result` | 产物由子 Agent 生成时，在子 Agent 结束时带上 | 同 `RUN_FINISHED.result`，不持久 |
+| `CUSTOM` | 自定义 `artifact.created` 之类的事件 | 不是标准，前端要自己约定、自己处理 |
+
+断线重连后能不能看到产物，取决于后端有没有把状态和消息存下来，再用 `STATE_SNAPSHOT`、`MESSAGES_SNAPSHOT` 发回去。
+
+### 推荐做法：先保存，再推送引用，必要时兜底通知
+
+```mermaid
+sequenceDiagram
+    participant U as 发起人（前端）
+    participant A as Agent 后端
+    participant S as 任务服务 / 对象存储
+    participant M as Matrix 等通知渠道
+    A->>S: 1. 保存产物文件，写入任务元数据
+    S-->>A: artifactId、uri
+    A-->>U: 2. STATE_DELTA：artifacts 里加一条引用
+    A-->>U: ACTIVITY_SNAPSHOT：产物卡片（可选）
+    A-->>U: RUN_FINISHED：result 带 taskId 和产物 ID
+    A->>M: 3. 发起人可能不在线时，发消息带上 taskId 和链接
+```
+
+事件里只带引用，不带文件本身：
+
+```json
+{"type": "STATE_DELTA", "delta": [
+  {"op": "add", "path": "/artifacts/-", "value": {
+    "artifactId": "art_123", "taskId": "task_42",
+    "name": "竞品分析.pdf", "mimeType": "application/pdf",
+    "uri": "https://files.example.com/art_123", "size": 482113
+  }}
+]}
+{"type": "ACTIVITY_SNAPSHOT", "messageId": "act_7", "activityType": "ARTIFACT",
+ "content": {"artifactId": "art_123", "name": "竞品分析.pdf", "uri": "https://files.example.com/art_123"}}
+{"type": "RUN_FINISHED", "threadId": "t1", "runId": "r9", "outcome": {"type": "success"},
+ "result": {"taskId": "task_42", "status": "completed", "artifacts": ["art_123"]}}
+```
+
+要点：
+
+- **顺序**：先写进任务服务，再发事件。否则前端拿到的引用可能指向还不存在的记录
+- **状态和结果各管一头**：`STATE_DELTA` 让产物在会话里一直可见，`RUN_FINISHED.result` 告诉调用方"这次运行产出了什么"，程序化的调用方只看后者就够了
+- **字段自定**：`artifacts` 的结构不是 AG-UI 规定的，团队应当文档化；可以参考 A2A Artifact 的字段（`artifactId`、`name`、`parts`），以后接 A2A 时少一层转换
