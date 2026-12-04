@@ -2,7 +2,7 @@
 title: "Matrix"
 linkTitle: "Matrix"
 weight: 40
-date: 2026-12-03
+date: 2026-12-04
 description: >
   Matrix：开放、去中心化的即时通讯协议。用它承载人与人、人与 Agent、多人与多 Agent 在同一个房间里的交流，并和 AG-UI 配合使用
 ---
@@ -64,7 +64,7 @@ flowchart LR
 | 项 | 内容 |
 |---|---|
 | 维护方 | Matrix.org Foundation（非营利） |
-| 规范 | [spec.matrix.org](https://spec.matrix.org/)，最新 **v1.19**（2026-07-08） |
+| 规范 | [spec.matrix.org](https://spec.matrix.org/)，最新发布 **v1.19**（2026-07-08）；主分支上已合入、标为 v1.20 新增的有粘性事件（MSC4354）、可取消的延迟事件（MSC4140）等 |
 | 主要 API | Client-Server API、Server-Server API（联邦）、Application Service API |
 | 默认房间版本 | 12 |
 | 服务端实现 | Synapse（Element 维护，主力）、Tuwunel（conduwuit 的官方继任者）、Continuwuity（社区）、Dendrite（仅安全维护） |

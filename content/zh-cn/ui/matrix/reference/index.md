@@ -21,7 +21,10 @@ description: >
 | MSC | 内容 | 状态（2026-12） |
 |---|---|---|
 | [MSC4471](https://github.com/matrix-org/matrix-spec-proposals/pull/4471) | 房间事件的流式临时更新，主要面向 AI / LLM | 开放，需要实现 |
-| [MSC2477](https://github.com/matrix-org/matrix-spec-proposals/pull/2477) | 用户自定义临时事件 | 开放，停滞 |
+| [MSC2477](https://github.com/matrix-org/matrix-spec-proposals/pull/2477) | 用户自定义临时事件 | 开放，停滞；2026-11 有评审建议以 MSC4354 代替并关闭 |
+| [MSC4354](https://github.com/matrix-org/matrix-spec-proposals/pull/4354) | 粘性事件：有效期内保证送达的普通事件 | 已通过（2026-10-20），规范正文已合入主分支，标记为 v1.20 新增 |
+| [MSC4140](https://github.com/matrix-org/matrix-spec-proposals/pull/4140) | 可取消的延迟事件：让服务器在指定延迟后代发事件，可取消、可重置 | 已通过（2026-09-08），规范正文已合入主分支，标记为 v1.20 新增 |
+| [MSC4186](https://github.com/matrix-org/matrix-spec-proposals/pull/4186) | 简化滑动同步 | 已通过（2026-06-29），规范正文未写 |
 | [MSC2409](https://github.com/matrix-org/matrix-spec-proposals/pull/2409) | 临时事件推送给 AppService | 已合并（v1.13） |
 | [MSC3202](https://github.com/matrix-org/matrix-spec-proposals/pull/3202) | 加密 AppService | 开放 |
 | [MSC4203](https://github.com/matrix-org/matrix-spec-proposals/pull/4203) | to-device 事件推送给 AppService | 开放 |
