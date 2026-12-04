@@ -81,7 +81,7 @@ description: >
 | 采用 | AAIF 称 70 多个 Agent 平台支持 |
 | 什么时候用 | 把团队的流程、规范、领域知识沉淀成 Agent 可复用的能力 |
 | 官网 | [agentskills.io](https://agentskills.io/specification) |
-| 本站 | [Skills](../../skills/) |
+| 本站 | [Agent Skills](../../skills/agent-skills/) |
 
 ### AGENTS.md
 

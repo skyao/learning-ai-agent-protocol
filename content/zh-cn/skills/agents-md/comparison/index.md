@@ -7,7 +7,7 @@ description: >
   同样是"用文件给 Agent 提供指令"，AGENTS.md、CLAUDE.md 和 Agent Skills 有什么区别、怎么配合
 ---
 
-> 资料来源：[agents.md](https://agents.md/)、[Claude Code: Memory](https://code.claude.com/docs/en/memory)、本站 [为智能体配备 Agent Skills](../../posts/equipping-agents-for-the-real-world-with-agent-skills/)，2026-12 查阅。
+> 资料来源：[agents.md](https://agents.md/)、[Claude Code: Memory](https://code.claude.com/docs/en/memory)、[Agent Skills 规范](https://agentskills.io/specification)、本站 [Agent Skills](../../agent-skills/)，2026-12 查阅。
 
 ## 三者对比
 
