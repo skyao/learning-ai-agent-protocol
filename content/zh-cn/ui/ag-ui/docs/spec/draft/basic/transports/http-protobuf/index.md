@@ -16,7 +16,7 @@ description: >
 [SSE 绑定](../http-sse/)的请求部分——
 运行输入是同样的 JSON POST——仅在响应上不同。
 
-## 协商
+## 协商 {#negotiation}
 
 * 想要此绑定的客户端在其 `Accept` 头中包含
   `application/vnd.ag-ui.event+proto`，与
@@ -32,7 +32,7 @@ description: >
 * 响应的 `Content-Type` 恰好是 `application/vnd.ag-ui.event+proto`；
   消费者根据此头选择解析器。
 
-## 分帧
+## 分帧 {#framing}
 
 响应体是一系列帧，每帧一个协议事件：
 
@@ -43,7 +43,7 @@ description: >
 * 在帧中途结束的主体是
   [被截断的运行](../#truncation)。
 
-## 线路模式
+## 线路模式 {#the-wire-schema}
 
 protobuf 消息定义由 SDK 生成时所用的同一份
 [JSON Schema](../../../schema-files/)生成；线路
@@ -76,7 +76,7 @@ protobuf 消息定义由 SDK 生成时所用的同一份
   材料，对流出致命。仅仅在帧中途结束的主体不是：
   那是[被截断的运行](../#truncation)。
 
-## 错误
+## 错误 {#errors}
 
 与 [SSE 绑定](../http-sse/#errors)相同：
 流开始前的拒绝是 HTTP 错误状态；流内的失败

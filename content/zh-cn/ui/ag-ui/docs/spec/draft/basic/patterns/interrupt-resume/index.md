@@ -17,7 +17,7 @@ description: >
 因此运行不会等待：它结束，说明自己在等待什么，而
 从中继续的运行携带答案。
 
-## 中断
+## 中断 {#interrupting}
 
 需要外部输入的运行以 `RUN_FINISHED` 结束，其 `outcome` 是
 中断结果，携带一个或多个 `Interrupt` 对象——至少一个，
@@ -50,7 +50,7 @@ description: >
 包括它允许的一次迟到到达，即一个报告关闭后浮现的失败的 `RUN_ERROR`——
 而继续意味着一次新的运行。
 
-## 恢复
+## 恢复 {#resuming}
 
 继续的运行在输入的 `resume` 列表中携带答案，每个
 已答复的中断对应一个 `ResumeEntry`：
@@ -115,7 +115,7 @@ description: >
   运行就不得以成功结束。无法判断的生产者——上述无状态情况——
   在此没有义务，因为它没有可注意的东西。
 
-## 消息流
+## 消息流 {#message-flow}
 
 ```mermaid
 sequenceDiagram
@@ -133,14 +133,14 @@ sequenceDiagram
     Agent->>Application: RUN_STARTED … RUN_FINISHED
 ```
 
-## 数据类型
+## 数据类型 {#data-types}
 
 [`RunFinishedInterruptOutcome`](../../../schema/#runfinishedinterruptoutcome)、[`Interrupt`](../../../schema/#interrupt) 和 [`ResumeEntry`](../../../schema/#resumeentry) 由
 [模式参考](../../../schema/)定义。`expiresAt` 存在时，按惯例
 携带 ISO 8601 时间戳；模式有意不约束其
 格式。
 
-## 错误处理
+## 错误处理 {#error-handling}
 
 携带中断的成功结果是模式已经拒绝的矛盾——
 成功结果是封闭的。在不继续已中断运行的运行上提供恢复列表

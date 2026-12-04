@@ -9,13 +9,13 @@ description: >
 
 > 把 IChatClient 托管为 AG-UI 端点
 
-## 端点
+## 端点 {#endpoints}
 
 AG-UI 端点就是一个普通的 ASP.NET Core POST 端点。它接收
 `RunAgentInput`，调用 `IChatClient`，把流式响应转换为 AG-UI
 事件，并返回 Server-Sent Events。
 
-## 注册 AG-UI 服务
+## 注册 AG-UI 服务 {#register-ag-ui-services}
 
 在启动时调用 `AddAGUI()`。它会使用 AG-UI 源生成的序列化器上下文
 配置 ASP.NET Core JSON 选项，并注册 `IChatClient` 管道所使用的
@@ -34,7 +34,7 @@ app.MapAGUI("/");
 app.Run();
 ```
 
-## 端点模式
+## 端点模式 {#endpoint-pattern}
 
 每个 AG-UI 端点都遵循相同的五个步骤。
 
@@ -61,7 +61,7 @@ app.Run();
 
 返回 `TypedResults.ServerSentEvents(WrapAsSseItems(events, ct))`。
 
-## 最小端点
+## 最小端点 {#minimal-endpoint}
 
 这是 .NET 示例使用的标准端点形态。
 
@@ -122,7 +122,7 @@ internal static class AGUIEndpoint
 }
 ```
 
-## 关键 API
+## 关键 API {#key-apis}
 
 ### ToChatRequestContext
 
@@ -172,7 +172,7 @@ return TypedResults.ServerSentEvents(
     WrapAsSseItems(events, cancellationToken));
 ```
 
-## 添加流选项
+## 添加流选项 {#adding-stream-options}
 
 当端点需要自定义流转换时，传入 `AGUIStreamOptions`。
 

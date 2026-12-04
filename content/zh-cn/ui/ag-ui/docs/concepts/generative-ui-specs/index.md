@@ -7,7 +7,7 @@ description: >
   理解 AG-UI 与生成式 UI 规范之间的关系。
 ---
 
-## **AG-UI 与生成式 UI 规范**
+## **AG-UI 与生成式 UI 规范** {#ag-ui-and-generative-ui-specs}
 
 最近发布的若干规范使 Agent 能够返回生成式 UI，从而提升了 Agent 与用户之间对话的能力和灵活性。
 

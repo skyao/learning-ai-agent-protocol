@@ -45,7 +45,7 @@ HTTP+SSE 端点，并同时暴露 `IChatClient` 的 `GetStreamingResponseAsync` 
 >
 > 通过 Microsoft.Extensions.AI 的 IChatClient API 消费 AG-UI 端点
 
-## 传输
+## 传输 {#transport}
 
 客户端包包含一个小的传输抽象，用于发送
 `RunAgentInput` 请求并接收 AG-UI 事件流。默认路径
@@ -63,7 +63,7 @@ HTTP+SSE 端点，并同时暴露 `IChatClient` 的 `GetStreamingResponseAsync` 
 >
 > 理解 AG-UI 客户端传输契约与 HTTP 事件流
 
-## 设计上无状态
+## 设计上无状态 {#stateless-by-design}
 
 从 .NET 客户端的角度看，AG-UI 端点是无状态的。每个请求
 都会发送完整的消息历史，返回的 `ChatResponseUpdate` 对象不会
@@ -74,7 +74,7 @@ HTTP+SSE 端点，并同时暴露 `IChatClient` 的 `GetStreamingResponseAsync` 
 关于线上传输的协议类型，请参阅
 [.NET 事件参考](../../abstractions/events/)。
 
-## 客户端验证
+## 客户端验证 {#client-verification}
 
 客户端测试保护 `Microsoft.Extensions.AI` 与
 AG-UI 之间的转换。它们验证 `ChatMessage` 历史会变成 AG-UI 消息，

@@ -21,7 +21,7 @@ description: >
 [推理](../../../events/reasoning/)）只补充各自
 事件族特有的内容。
 
-## 开启、内容、关闭
+## 开启、内容、关闭 {#open-content-close}
 
 一个流式项由它的 `*_START` 事件开启，由零个或多个
 内容事件扩展，并由它的 `*_END` 事件关闭，全部通过该项的
@@ -46,7 +46,7 @@ sequenceDiagram
     Producer->>Consumer: TEXT_MESSAGE_END (messageId: "msg-1")
 ```
 
-## 交错
+## 交错 {#interleaving}
 
 消息、工具调用、推理消息和步骤彼此独立。生产者
 可以自由交错它们——一个工具调用可以在一条消息仍在
@@ -59,7 +59,7 @@ sequenceDiagram
 一个打开的分块流——它们的到达告诉消费者该简写
 无法再继续——如[关闭分块流](#closing-a-chunk-stream)所列。
 
-## 分块形式
+## 分块形式 {#the-chunked-form}
 
 `TEXT_MESSAGE_CHUNK`、`TOOL_CALL_CHUNK` 和 `REASONING_MESSAGE_CHUNK` 是
 三元组的一种紧凑写法。消费者必须在验证之前、在应用代码之前
@@ -94,7 +94,7 @@ sequenceDiagram
 按三元组规则评判——这使得在同一个项内混用两种形式成为一种
 生产者不得发出的畸形序列。
 
-### 第一个分块
+### 第一个分块 {#the-first-chunk}
 
 一个项的第一个分块携带开启它所需的全部内容；后续分块可以
 省略这些字段，继续已经打开的内容。
@@ -109,7 +109,7 @@ sequenceDiagram
 消费者必须把缺少必需字段的第一个分块视为协议
 违规，而不是编造一个标识符。
 
-### 延续分块
+### 延续分块 {#continuation-chunks}
 
 * 后续分块如果携带标识符，必须携带它正在
   延续的同一个标识符。命名了不同标识符的分块会开启一个新项，
@@ -128,7 +128,7 @@ sequenceDiagram
 > 生产者对同一个项说了两件互不兼容的事，而
 > 在它们之间做出选择没有正确的方式。
 
-### 关闭分块流
+### 关闭分块流 {#closing-a-chunk-stream}
 
 分块形式没有显式的结束事件，因此消费者在流
 无法继续时合成 `*_END`：
@@ -154,7 +154,7 @@ sequenceDiagram
 流不得比其所有者活得更久：由子代理开启的项最迟在该子代理的
 终止事件时关闭。
 
-### 分块元数据
+### 分块元数据 {#chunk-metadata}
 
 分块的 `metadata` 适用于由该分块合成的事件，并
 按照[元数据规则](../../metadata/)合并进该项。一个

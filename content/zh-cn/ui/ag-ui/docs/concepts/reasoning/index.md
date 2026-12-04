@@ -9,7 +9,7 @@ description: >
 
 AG-UI 为 LLM 推理提供一等支持，在实现思维链可见性的同时，兼顾隐私以及跨对话轮次的状态连续性。
 
-## 概述
+## 概述 {#overview}
 
 现代 LLM 越来越多地使用思维链推理来提升响应质量。AG-UI 的推理支持解决三个关键挑战：
 
@@ -47,11 +47,11 @@ interface ReasoningMessage {
 * **可流式传输**：内容通过流式事件到达
 * **可选加密**：当存在 `encryptedValue` 时，它代表加密的思维链，客户端以不透明方式存储并转发
 
-## 推理事件
+## 推理事件 {#reasoning-events}
 
 推理事件管理推理消息的生命周期。完整的事件参考见[事件](../events/#reasoning-events)。
 
-### 事件流
+### 事件流 {#event-flow}
 
 典型的推理流遵循以下模式：
 
@@ -76,7 +76,7 @@ sequenceDiagram
     Agent->>Client: ReasoningEnd
 ```
 
-### 事件类型
+### 事件类型 {#event-types}
 
 | 事件 | 用途 |
 | - | - |
@@ -88,11 +88,11 @@ sequenceDiagram
 | `ReasoningEnd` | 标记推理完成 |
 | `ReasoningEncryptedValue` | 将加密思维链附加到消息或工具调用 |
 
-## 隐私与合规
+## 隐私与合规 {#privacy-and-compliance}
 
 AG-UI 推理以隐私优先为设计原则：
 
-### 零数据保留（ZDR）
+### 零数据保留（ZDR） {#zero-data-retention-zdr}
 
 对于要求零数据保留的部署：
 
@@ -100,7 +100,7 @@ AG-UI 推理以隐私优先为设计原则：
 2. 客户端通过 `ReasoningEncryptedValue` 事件以不透明方式接收并转发 `encryptedValue` 数据块
 3. 只有 Agent（或获得授权的后端）能够解密推理内容
 
-### 可见性控制
+### 可见性控制 {#visibility-control}
 
 Agent 控制哪些推理对用户可见：
 
@@ -108,7 +108,7 @@ Agent 控制哪些推理对用户可见：
 * **仅摘要**：发出精简摘要，同时将详细推理作为加密值附加
 * **隐藏**：仅使用 `ReasoningEncryptedValue` 事件，不进行可见的流式传输
 
-### 合规考量
+### 合规考量 {#compliance-considerations}
 
 | 要求 | 解决方案 |
 | - | - |
@@ -117,9 +117,9 @@ Agent 控制哪些推理对用户可见：
 | HIPAA 最小必要原则 | 仅暴露摘要；详细推理保持加密 |
 | 审计日志 | `ReasoningStart`/`ReasoningEnd` 事件提供审计轨迹而无需暴露内容 |
 
-## 示例实现
+## 示例实现 {#example-implementations}
 
-### 基本推理流
+### 基本推理流 {#basic-reasoning-flow}
 
 一个展示可见推理的简单实现：
 
@@ -173,7 +173,7 @@ yield {
 }
 ```
 
-### 用于状态连续性的加密内容
+### 用于状态连续性的加密内容 {#encrypted-content-for-state-continuity}
 
 当需要跨轮次保持推理状态而不暴露内容时，使用 `ReasoningEncryptedValue` 事件将加密思维链附加到消息或工具调用：
 
@@ -219,7 +219,7 @@ yield {
 // which the agent can decrypt to restore reasoning context
 ```
 
-### 将加密推理附加到工具调用
+### 将加密推理附加到工具调用 {#attaching-encrypted-reasoning-to-tool-calls}
 
 你也可以把加密推理附加到工具调用上，以记录 Agent 为何选择特定参数或如何解读结果：
 
@@ -252,7 +252,7 @@ yield {
 }
 ```
 
-### 符合 ZDR 的实现
+### 符合 ZDR 的实现 {#zdr-compliant-implementation}
 
 针对零数据保留场景：
 
@@ -297,7 +297,7 @@ yield {
 // Full reasoning is never persisted in plaintext
 ```
 
-### 使用便捷分块事件
+### 使用便捷分块事件 {#using-the-convenience-chunk-event}
 
 `ReasoningMessageChunk` 事件通过自动管理消息生命周期简化实现：
 
@@ -324,9 +324,9 @@ yield {
 }
 ```
 
-## 客户端集成
+## 客户端集成 {#client-integration}
 
-### 处理推理事件
+### 处理推理事件 {#handling-reasoning-events}
 
 ```typescript
 import { EventType, type BaseEvent } from "@ag-ui/core"
@@ -360,7 +360,7 @@ function handleEvent(event: BaseEvent) {
 }
 ```
 
-### 回传加密推理
+### 回传加密推理 {#passing-encrypted-reasoning-back}
 
 发起后续请求时，将已存储的加密值一并包含：
 
@@ -384,13 +384,13 @@ const response = await agent.run({
 })
 ```
 
-## 从 Thinking 事件迁移
+## 从 Thinking 事件迁移 {#migration-from-thinking-events}
 
 > [!WARNING]
 >
 > `THINKING_*` 事件已废弃，将在 1.0.0 版本中移除。新的实现应使用 `REASONING_*` 事件。
 
-### 已废弃事件
+### 已废弃事件 {#deprecated-events}
 
 以下事件已废弃：
 
@@ -402,14 +402,14 @@ const response = await agent.run({
 | `THINKING_TEXT_MESSAGE_CONTENT` | `REASONING_MESSAGE_CONTENT` |
 | `THINKING_TEXT_MESSAGE_END` | `REASONING_MESSAGE_END` |
 
-### 迁移步骤
+### 迁移步骤 {#migration-steps}
 
 1. **更新事件类型**：将所有 `THINKING_*` 事件类型替换为对应的 `REASONING_*` 事件
 2. **更新消息类型**：使用带 `role: "reasoning"` 的 `ReasoningMessage`，而不是任何 thinking 专用的消息类型
 3. **添加加密值支持**：考虑使用 `ReasoningEncryptedValue` 事件以提升隐私合规性
 4. **充分测试**：确保现有功能在新事件类型下正常工作
 
-### 迁移示例
+### 迁移示例 {#example-migration}
 
 迁移前（已废弃）：
 
@@ -433,7 +433,7 @@ yield { type: "REASONING_MESSAGE_END", messageId: "msg-001" }
 yield { type: "REASONING_END", messageId: "reasoning-001" }
 ```
 
-## 最佳实践
+## 最佳实践 {#best-practices}
 
 1. **始终成对使用开始/结束事件**：每个 `ReasoningStart` 都应有对应的 `ReasoningEnd`
 2. **对敏感推理使用加密值**：当思维链包含敏感信息时，使用 `ReasoningEncryptedValue` 将加密内容附加到消息或工具调用
@@ -441,7 +441,7 @@ yield { type: "REASONING_END", messageId: "reasoning-001" }
 4. **优雅处理缺失事件**：客户端应能容忍不完整的事件流
 5. **考虑带宽**：对于非常长的推理链，考虑只发出摘要以减少数据传输
 
-## 相关文档
+## 相关文档 {#related-documentation}
 
 * [事件](../events/#reasoning-events) - 完整的事件类型参考
 * [消息](../messages/#reasoning-messages) - 消息类型文档

@@ -12,7 +12,7 @@ description: >
 
 Agent 用户交互协议 Python SDK 采用基于流的、以事件驱动的架构。事件是 Agent 与前端之间通信的基本单位。本节记录事件类型及其属性。
 
-## EventType 枚举
+## EventType 枚举 {#eventtype-enum}
 
 `from ag_ui.core import EventType`
 
@@ -74,7 +74,7 @@ class BaseEvent(ConfiguredBaseModel):
 
 `metadata` 按键开放：任意 JSON 值都允许出现在某个键下，包括 `None`。对象可以缺失，但存在的对象绝不为 `None`——显式的 `null` 会被读回为缺失，因此简单的 `model_dump_json()` 可以往返保持一致。`EventEncoder` 使用 `exclude_none=True`，因此缺失的对象会从传输中省略，而不是输出为 `null`。`ag-ui` 键保留给 AG-UI 自用。
 
-## 生命周期事件
+## 生命周期事件 {#lifecycle-events}
 
 这些事件表示 Agent 运行的生命周期。
 
@@ -203,7 +203,7 @@ class StepFinishedEvent(BaseEvent):
 | - | - | - |
 | `step_name` | `str` | 步骤名称 |
 
-## 文本消息事件
+## 文本消息事件 {#text-message-events}
 
 这些事件表示会话中文本消息的生命周期。
 
@@ -263,7 +263,7 @@ class TextMessageEndEvent(BaseEvent):
 | - | - | - |
 | `message_id` | `str` | 与 TextMessageStartEvent 中的 ID 匹配 |
 
-## 工具调用事件
+## 工具调用事件 {#tool-call-events}
 
 这些事件表示 Agent 所发起工具调用的生命周期。
 
@@ -343,7 +343,7 @@ class ToolCallResultEvent(BaseEvent):
 | `content` | `str` | 工具执行的实际结果/输出内容 |
 | `role` | `Optional[Literal["tool"]]` | 可选的角色标识符，工具结果通常为 "tool" |
 
-## 状态管理事件
+## 状态管理事件 {#state-management-events}
 
 这些事件用于管理 Agent 状态。
 
@@ -437,7 +437,7 @@ class ActivityDeltaEvent(BaseEvent):
 | `activity_type` | `str` | 与最近一次快照对应的活动鉴别符 |
 | `patch` | `List[Any]` | 应用于结构化活动内容的 JSON Patch 操作 |
 
-## 特殊事件
+## 特殊事件 {#special-events}
 
 ### RawEvent
 
@@ -475,7 +475,7 @@ class CustomEvent(BaseEvent):
 | `name` | `str` | 自定义事件的名称 |
 | `value` | `Any` | 与该事件关联的值 |
 
-## 推理事件
+## 推理事件 {#reasoning-events}
 
 这些事件表示 Agent 内推理/思考过程的生命周期。推理事件允许 Agent 将内部思考过程暴露给前端，创建以 `"reasoning"` 角色持久保存在消息历史中的 `ReasoningMessage` 对象。
 
@@ -604,7 +604,7 @@ class ReasoningEncryptedValueEvent(BaseEvent):
 | `entity_id` | `str` | 要附加该值的工具调用或消息 ID |
 | `encrypted_value` | `str` | 要附加到实体的加密值 |
 
-## 子代理事件
+## 子代理事件 {#subagent-events}
 
 这些事件报告 Agent 将工作委派给子代理，因此前端可以把输出归因到产生它的子代理。归因本身通过大多数其他事件类型上的可选 `subagent_run_id` 传递。
 
@@ -678,7 +678,7 @@ class SubagentErrorEvent(BaseEvent):
 | `message` | `str` | 人类可读的错误消息 |
 | `code` | `str` | 可选的错误代码 |
 
-### 其他事件上的归因
+### 其他事件上的归因 {#attribution-on-other-events}
 
 大多数事件类型都接受可选的 `subagent_run_id`。不带该字段的事件属于父 Agent，因此从不设置该字段的流的行为与子代理出现之前完全一致。
 
@@ -686,14 +686,14 @@ class SubagentErrorEvent(BaseEvent):
 
 `StateSnapshotEvent` 和 `StateDeltaEvent` 可以归因，但它们的归因是来源信息而非所有权——它记录是哪个子代理产生了更新。状态仍以运行为作用域，因此带归因的快照或增量与不带归因的一样，都会应用到该运行唯一的状态文档上。
 
-## 已弃用的事件
+## 已弃用的事件 {#deprecated-events}
 
 > [!WARNING]
 >
 > `THINKING_*` 事件已弃用，并将在 1.0.0 版本中移除。新实现应改用
 > `REASONING_*` 事件。
 
-### 思考事件（已弃用）
+### 思考事件（已弃用） {#thinking-events-deprecated}
 
 以下事件类型已弃用：
 
@@ -707,7 +707,7 @@ class SubagentErrorEvent(BaseEvent):
 
 详细的迁移指导参见[推理迁移](../../../../concepts/reasoning/#migration-from-thinking-events)。
 
-## 事件鉴别
+## 事件鉴别 {#event-discrimination}
 
 `from ag_ui.core import Event`
 

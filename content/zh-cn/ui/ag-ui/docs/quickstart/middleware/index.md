@@ -9,11 +9,11 @@ description: >
 
 > 通过 AG-UI 连接现有协议、进程内 Agent 或自定义解决方案
 
-## 简介
+## 简介 {#introduction}
 
 中间件实现允许你**把现有协议和应用转换为 AG-UI 事件**。这种方式在你的现有系统与 AG-UI 之间建立桥梁，非常适合为当前应用添加 Agent 能力。
 
-## 何时使用中间件实现
+## 何时使用中间件实现 {#when-to-use-a-middleware-implementation}
 
 中间件是更灵活的选择。它允许你把现有协议和应用转换为 AG-UI 事件，从而在现有系统与 AG-UI 之间建立桥梁。
 
@@ -23,7 +23,7 @@ description: >
 * 在**现有系统或框架**的范围内工作
 * **当你无法直接控制** Agent 框架或系统时
 
-## 你将构建什么
+## 你将构建什么 {#what-youll-build}
 
 在本指南中，我们将创建一个中间件 Agent，它会：
 
@@ -36,14 +36,14 @@ description: >
 
 让我们开始吧！
 
-## 前置条件
+## 前置条件 {#prerequisites}
 
 在开始之前，请确保你已具备：
 
 * [Node.js](https://nodejs.org/) **v16 或更高版本**
 * 一个 **OpenAI API key**
 
-### 1. 提供你的 OpenAI API key
+### 1. 提供你的 OpenAI API key {#1-provide-your-openai-api-key}
 
 首先，我们设置你的 API key：
 
@@ -52,7 +52,7 @@ description: >
 export OPENAI_API_KEY=your-api-key-here
 ```
 
-### 2. 安装构建工具
+### 2. 安装构建工具 {#2-install-build-utilities}
 
 安装以下工具：
 
@@ -68,7 +68,7 @@ npm i nx
 curl -fsSL https://get.pnpm.io/install.sh | sh -
 ```
 
-## 第 1 步 – 搭建集成骨架
+## 第 1 步 – 搭建集成骨架 {#step-1-scaffold-your-integration}
 
 首先克隆仓库
 
@@ -83,7 +83,7 @@ cd ag-ui/
 cp -r integrations/middleware-starter integrations/openai
 ```
 
-### 更新元数据
+### 更新元数据 {#update-metadata}
 
 打开 `integrations/openai/package.json`，更新字段以匹配你的新文件夹：
 
@@ -139,7 +139,7 @@ export const agentsIntegrations: AgentIntegrationConfig[] = [
 ]
 ```
 
-## 第 2 步 – 将包添加到 dojo 依赖
+## 第 2 步 – 将包添加到 dojo 依赖 {#step-2-add-package-to-dojo-dependencies}
 
 打开 `apps/dojo/package.json`，添加包 `@ag-ui/openai`：
 
@@ -168,7 +168,7 @@ export const agentsIntegrations: AgentIntegrationConfig[] = [
 }
 ```
 
-## 第 3 步 – 启动 dojo
+## 第 3 步 – 启动 dojo {#step-3-start-the-dojo}
 
 现在让我们看看你的成果：
 
@@ -232,11 +232,11 @@ export class OpenAIAgent extends AbstractAgent {
 }
 ```
 
-## 第 4 步 – 打通 OpenAI 与 AG-UI
+## 第 4 步 – 打通 OpenAI 与 AG-UI {#step-4-bridge-openai-with-ag-ui}
 
 让我们把存根改造成一个真正的 Agent，从 OpenAI 流式获取补全结果。
 
-### 安装 OpenAI SDK
+### 安装 OpenAI SDK {#install-the-openai-sdk}
 
 首先，我们需要 OpenAI SDK：
 
@@ -245,14 +245,14 @@ cd integrations/openai
 pnpm install openai
 ```
 
-### AG-UI 回顾
+### AG-UI 回顾 {#ag-ui-recap}
 
 AG-UI Agent 扩展 `AbstractAgent`，并发出事件序列来表明：
 
 * 生命周期事件（`RUN_STARTED`、`RUN_FINISHED`、`RUN_ERROR`）
 * 内容事件（`TEXT_MESSAGE_*`、`TOOL_CALL_*` 等）
 
-### 实现流式 Agent
+### 实现流式 Agent {#implement-the-streaming-agent}
 
 现在我们将把存根 Agent 改造成真正的 OpenAI 集成。关键区别在于，我们不再发送硬编码的 "Hello world!" 消息，而是连接 OpenAI API，并让响应通过 AG-UI 事件流式返回。
 
@@ -368,7 +368,7 @@ export class OpenAIAgent extends AbstractAgent {
 }
 ```
 
-### 底层发生了什么？
+### 底层发生了什么？ {#what-happens-under-the-hood}
 
 让我们拆解一下你的 Agent 在做什么：
 
@@ -377,11 +377,11 @@ export class OpenAIAgent extends AbstractAgent {
 3. **流式传输** – 我们把每个分块转发为 `TEXT_MESSAGE_CHUNK` 或 `TOOL_CALL_CHUNK`
 4. **结束** – 我们发出 `RUN_FINISHED`（如果出错则发出 `RUN_ERROR`）并完成 observable
 
-## 第 5 步 – 与你的 Agent 聊天
+## 第 5 步 – 与你的 Agent 聊天 {#step-5-chat-with-your-agent}
 
 重新加载 dojo 页面并开始输入。你会看到 GPT-4o 实时地逐词流式返回答案。
 
-## 将 AG-UI 桥接到任何协议
+## 将 AG-UI 桥接到任何协议 {#bridging-ag-ui-to-any-protocol}
 
 你刚刚实现的模式——转换输入、转发流式分块、发出 AG-UI 事件——几乎适用于任何后端：
 
@@ -389,11 +389,11 @@ export class OpenAIAgent extends AbstractAgent {
 * WebSocket
 * 诸如 MQTT 的 IoT 协议
 
-## 将你的 Agent 连接到前端
+## 将你的 Agent 连接到前端 {#connect-your-agent-to-a-frontend}
 
 像 [CopilotKit](https://docs.copilotkit.ai) 这样的工具已经理解 AG-UI，并提供了即插即用的 React 组件。将它们指向你的 Agent 端点，即可开箱获得功能完整的聊天 UI。
 
-## 分享你的集成
+## 分享你的集成 {#share-your-integration}
 
 你构建了可供他人复用的自定义适配器吗？我们欢迎社区贡献！
 
@@ -405,7 +405,7 @@ export class OpenAIAgent extends AbstractAgent {
 
 你的集成可能会随下一个版本发布，并帮助整个 AG-UI 生态成长。
 
-## 结论
+## 结论 {#conclusion}
 
 你现在拥有一个功能完整的 OpenAI AG-UI 适配器，以及一个用于测试它的本地演练场。接下来你可以：
 

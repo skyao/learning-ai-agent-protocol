@@ -15,11 +15,11 @@ description: >
 
 文本消息就是对话本身：用户读到的文字。生产者每生成一条消息就流式发送它，这样 UI 可以在文本到达时即渲染，而不必等消息完成。
 
-## 用户交互模型
+## 用户交互模型 {#user-interaction-model}
 
 文本消息通常渲染为聊天记录，每条消息随其内容流式到达而逐步出现。协议不强制任何特定的呈现方式——消费者 MAY 缓冲整条消息后再显示，也可以逐 token 渲染。
 
-## 事件
+## 事件 {#events}
 
 文本消息遵循[流式模式](../../basic/patterns/streaming/)，通过 `messageId` 匹配。该模式的规则——内容之前先开启、运行结束之前关闭、不得重新开启已开启的 id——按其原文适用。
 
@@ -62,7 +62,7 @@ description: >
 
 紧凑写法。消费者 MUST 按[流式模式](../../basic/patterns/streaming/#the-chunked-form)的规定将分块展开为上述三种事件，包括首分块要求和冲突重复规则。
 
-## 消息流
+## 消息流 {#message-flow}
 
 ```mermaid
 sequenceDiagram
@@ -80,7 +80,7 @@ sequenceDiagram
     Client->>UI: 消息完成
 ```
 
-## 数据类型
+## 数据类型 {#data-types}
 
 事件形状由[模式参考](../../schema/)定义：
 [`TextMessageStartEvent`](../../schema/#textmessagestartevent)、[`TextMessageContentEvent`](../../schema/#textmessagecontentevent)、[`TextMessageEndEvent`](../../schema/#textmessageendevent)、
@@ -88,7 +88,7 @@ sequenceDiagram
 
 一条消息的任意事件上的元数据，按[元数据规则](../../basic/metadata/)合并进该消息：逐 key 进行，最后写入者胜出。
 
-## 错误处理
+## 错误处理 {#error-handling}
 
 对未开启的 `messageId` 发送 `TEXT_MESSAGE_CONTENT` 或 `TEXT_MESSAGE_END`，或对已开启的 `messageId` 发送 `TEXT_MESSAGE_START`，都是格式错误的序列，对运行是致命的。运行结束时仍处于打开状态的消息同样是违规。这些是[流式模式](../../basic/patterns/streaming/)的规则；文本消息的任何内容都不会使其放宽。
 

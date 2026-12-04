@@ -9,7 +9,7 @@ description: >
 
 AG-UI 协议中的 Agent 可以在运行时通过**能力发现**声明它们支持什么。这让客户端可以查询 Agent，并根据可用功能调整自身行为——而无需猜测或硬编码假设。
 
-## 工作原理
+## 工作原理 {#how-it-works}
 
 `AbstractAgent` 声明了一个可选的 `getCapabilities()` 方法，返回 Agent 当前支持的所有内容的类型化快照。它由了解自身能力的 Agent 子类实现——LangGraph 和 ADK 集成，或你自己的集成——而不是由裸的 `HttpAgent` 实现，后者只是一个传输层，没有可询问的发现端点。对于未实现该方法的 Agent，下面的可选调用会返回 `undefined`：
 
@@ -29,14 +29,14 @@ if (capabilities?.reasoning?.supported) {
 }
 ```
 
-### 关键原则
+### 关键原则 {#key-principles}
 
 * **仅发现** — Agent 声明它能做什么，不存在协商
 * **动态** — 返回调用时刻的当前状态（例如，如果添加了工具，下一次调用会反映出来）
 * **可选** — 未实现它的 Agent 返回 `undefined`
 * **缺失 = 未知** — 只声明你支持的内容，省略的字段意味着该能力未被声明
 
-## AgentCapabilities 接口
+## AgentCapabilities 接口 {#the-agentcapabilities-interface}
 
 能力被组织为类型化类别，每个类别代表 Agent 功能的不同方面：
 
@@ -69,9 +69,9 @@ interface AgentCapabilities {
 
 `custom` 字段是集成特定能力的逃生舱，这些能力不适合归入标准类别。
 
-## 能力类别
+## 能力类别 {#capability-categories}
 
-### 身份
+### 身份 {#identity}
 
 关于 Agent 的基本元数据。可用于发现类 UI、Agent 市场和调试。当你希望客户端显示 Agent 信息，或在有多个 Agent 可用且用户需要选择其中一个时，请设置这些内容。
 
@@ -94,7 +94,7 @@ interface IdentityCapabilities {
 }
 ```
 
-### 传输
+### 传输 {#transport}
 
 声明 Agent 支持哪些传输机制。客户端据此选择最佳的连接策略。仅对你 Agent 实际处理的传输将标志设为 `true`——对不支持的类型请省略或设为 `false`。
 
@@ -113,7 +113,7 @@ interface TransportCapabilities {
 }
 ```
 
-### 工具
+### 工具 {#tools}
 
 工具调用能力。区分 Agent 自身提供的工具（列在 `items` 中）与客户端通过 `RunAgentInput.tools` 在运行时传入的工具。当你的 Agent 能调用函数、搜索网络、执行代码等时，请启用此项。
 
@@ -132,7 +132,7 @@ interface ToolsCapabilities {
 }
 ```
 
-### 输出
+### 输出 {#output}
 
 输出格式支持。当你的 Agent 能返回符合 JSON schema 的响应时，请启用 `structuredOutput`，这对程序化消费很有用。
 
@@ -146,7 +146,7 @@ interface OutputCapabilities {
 }
 ```
 
-### 状态
+### 状态 {#state}
 
 状态与记忆管理能力。它们告诉客户端 Agent 如何处理共享状态，以及对话上下文是否跨运行持久存在。
 
@@ -165,7 +165,7 @@ interface StateCapabilities {
 }
 ```
 
-### 多 Agent
+### 多 Agent {#multi-agent}
 
 多 Agent 协调能力。当你的 Agent 能编排工作或将工作移交给其他 Agent 时，请启用这些。
 
@@ -182,7 +182,7 @@ interface MultiAgentCapabilities {
 }
 ```
 
-### 推理
+### 推理 {#reasoning}
 
 推理与思考能力。当你的 Agent 暴露其内部思考过程（例如思维链、扩展思考）时，请启用这些。
 
@@ -198,7 +198,7 @@ interface ReasoningCapabilities {
 }
 ```
 
-### 多模态
+### 多模态 {#multimodal}
 
 多模态输入与输出支持，组织为 `input` 和 `output` 两个子对象，以便客户端可以独立查询 Agent 接受什么与产生什么。客户端据此显示/隐藏文件上传按钮、录音器、图片选择器等。
 
@@ -231,7 +231,7 @@ interface MultimodalCapabilities {
 }
 ```
 
-### 执行
+### 执行 {#execution}
 
 执行控制与限制。声明这些，以便客户端可以对 Agent 运行可能持续多久或需要多少步骤建立预期。
 
@@ -250,7 +250,7 @@ interface ExecutionCapabilities {
 }
 ```
 
-### 人在回路
+### 人在回路 {#human-in-the-loop}
 
 人在回路交互支持。当你的 Agent 能暂停执行以请求人工输入、批准或反馈后再继续时，请启用这些。
 
@@ -280,9 +280,9 @@ interface HumanInTheLoopCapabilities {
 >
 > 完整的协议规范参见 [中断](../interrupts/)。
 
-## 实现 getCapabilities()
+## 实现 getCapabilities() {#implementing-getcapabilities}
 
-### 自定义 Agent
+### 自定义 Agent {#custom-agents}
 
 在你的 Agent 子类上实现 `getCapabilities()`，仅返回你实际支持的能力：
 
@@ -316,7 +316,7 @@ class MyAgent extends AbstractAgent {
 }
 ```
 
-### 动态能力
+### 动态能力 {#dynamic-capabilities}
 
 由于 `getCapabilities()` 返回的是实时快照，它会反映 Agent 的当前状态：
 
@@ -333,9 +333,9 @@ caps = await agent.getCapabilities()
 console.log(caps.tools?.items?.length) // 6
 ```
 
-## 客户端使用模式
+## 客户端使用模式 {#client-usage-patterns}
 
-### 自适应 UI
+### 自适应 UI {#adaptive-ui}
 
 根据 Agent 支持的内容渲染 UI 组件：
 
@@ -358,7 +358,7 @@ if (capabilities?.humanInTheLoop?.approvals) {
 }
 ```
 
-### 功能门控
+### 功能门控 {#feature-gating}
 
 禁用 Agent 不支持的功能，而不是在运行时失败：
 
@@ -370,7 +370,7 @@ const canUseStructuredOutput = capabilities?.output?.structuredOutput === true
 const canStream = capabilities?.transport?.streaming === true
 ```
 
-### 自定义能力
+### 自定义能力 {#custom-capabilities}
 
 通过 `custom` 字段访问集成特定的能力：
 

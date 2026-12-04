@@ -9,7 +9,7 @@ description: >
 
 AG-UI 通过一个通道把 Agent 连接到面向用户的应用：一条有序的类型化事件流，作为对单一请求的应答。用户所能看到的 Agent 的一切——文本、工具调用、推理、状态、进度——都在流中；没有旁路通道。
 
-## 核心组件
+## 核心组件 {#core-components}
 
 ```mermaid
 graph LR
@@ -29,23 +29,23 @@ graph LR
     E -- "事件流" --> C
 ```
 
-### 应用
+### 应用 {#the-application}
 
 拥有用户。它渲染流，执行它所宣告的[工具调用](../events/tool-calls/)，保存 Agent 与它共享的[状态](../events/state/)，并决定什么需要用户同意。
 
-### 客户端
+### 客户端 {#the-client}
 
 消费者一方的协议机制，通常是一个 SDK。它发送[运行输入](../basic/run-input/)，对返回的内容运行[处理管线](../basic/processing/)——兼容性转换、中间件、强制执行、分块展开、验证——并把一条它可信任的流交给应用。
 
-### Agent 端点及其桥接层
+### Agent 端点及其桥接层 {#the-agent-endpoint-and-its-bridge}
 
 生产者。桥接层把框架的原生事件转换为协议事件；端点使用某种[传输绑定](../basic/transports/)。协议不携带任何框架概念，这正是让一个客户端能够面对任意框架的原因。
 
-### 中间件
+### 中间件 {#middleware}
 
 任一方安装到客户端管线中的代码。它会在强制执行剥离任何内容**之前**看到每个事件，因此兼容性垫片可以转换[被弃用的形态](../basic/versioning/#retired-shapes)，扩展也可以作用于当前版本未定义的材料。
 
-## 运行
+## 运行 {#the-run}
 
 交互的单元。消费者用一条 `RunAgentInput` 开启一次交换；生产者以由[运行生命周期](../events/lifecycle/)括起来的事件作答——即所请求的运行，可能前面还有重放的历史；对话是由此类运行组成的线程，累积消息和状态。
 
@@ -62,7 +62,7 @@ sequenceDiagram
     Application->>Agent: 下一次 RunAgentInput（相同 threadId）
 ```
 
-## 设计原则
+## 设计原则 {#design-principles}
 
 1. **Agent 应极其易于暴露。** 桥接层是一种转换，而不是一种实现：框架发出的任何内容都会映射到一小组事件家族，而所有可选内容都是可选的。强制性的表面只有运行生命周期，别无其他。
 

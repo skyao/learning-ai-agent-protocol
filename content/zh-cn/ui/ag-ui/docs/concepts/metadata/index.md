@@ -11,7 +11,7 @@ description: >
 
 在它出现之前，生产者会把未声明的属性挂在事件上，并期望消费者把它们透传下去。这正是 1.0 中移除“未知属性到达订阅者”的原因：元数据用一个已声明且有类型、消费者必须携带的对象取代了这种做法。
 
-## 位置
+## 位置 {#where-it-lives}
 
 共有四处，全部可选：
 
@@ -22,7 +22,7 @@ description: >
 | 每次工具调用 | 工具调用不是消息——见[工具调用](#tool-calls) |
 | 每个恢复条目 | 属于请求字段，因此没有内容会合并进去——见[恢复条目](#resume-entries) |
 
-## 结构
+## 结构 {#shape}
 
 该对象**按 key 开放**。任意 key 下允许任意 JSON 值，包括 `null`。你放入的内容没有模式约束。
 
@@ -46,13 +46,13 @@ description: >
 >
 > 生产者从不发出 `"metadata": null`：在所有官方 SDK 中，没有值的可选字段会完全从 JSON 中省略。TypeScript 客户端强制执行这一点，并拒绝 `null` 元数据对象——与一些较旧的可选字段不同，元数据没有需要兼容的历史生产者。注意这种不对称性：**某个 key 下的 `null` 值**是有意义的数据，始终会被保留。只有代表整个对象的 `null` 才是无效的。
 
-## 保留 key
+## 保留 key {#the-reserved-key}
 
 `ag-ui` 这个 key 保留给 AG-UI 自用。其他所有 key 都属于你。
 
 运行时没有任何东西会拒绝写入 `ag-ui`——强制拒绝会违背按 key 开放的规则——但请将其视为禁区，因为 AG-UI 可能在未来的版本中在那里放置自己的值。
 
-## 合并到消息
+## 合并到消息 {#merging-into-messages}
 
 一条消息由一系列事件组装而成，而有意义的值往往要到结束时才知道：提供商在生成完成之前并不知道自己的 token 用量。因此消费者会在事件序列到达时，**把每个事件的元数据合并到该事件所构建的消息中**。
 
@@ -71,7 +71,7 @@ message.metadata
 
 `source` 得以保留，因为后面没有设置它。`stage` 最终停留在最后写入的值上。`usage` 只在结束时到达，这正是关键所在。
 
-### 值被替换，从不混合
+### 值被替换，从不混合 {#values-are-replaced-never-blended}
 
 合并从不递归。持有数组或对象的 key 会被整体替换：
 
@@ -83,7 +83,7 @@ message.metadata
 
 这条规则对 `ag-ui` 同样适用。如果需要向嵌套结构追加内容，请发送完整的新值。
 
-### 什么不会合并
+### 什么不会合并 {#what-does-not-merge}
 
 不构建消息的事件上的元数据留在该事件上，永远不会到达消息：
 
@@ -99,7 +99,7 @@ message.metadata
 >
 > 把运行级总计放在 `RUN_FINISHED` 上是可行的，而且常常是正确的——只需从事件中读取它们，而不是期望它们出现在消息上。如果希望它们出现在某条特定消息上，请在该消息的 `*_END` 事件中发送。
 
-## 工具调用
+## 工具调用 {#tool-calls}
 
 工具调用事件——`TOOL_CALL_START`、`TOOL_CALL_ARGS`、`TOOL_CALL_END`——合并到**工具调用**中，而不是合并到拥有它的助手消息中。
 
@@ -112,13 +112,13 @@ assistantMessage.toolCalls[0].metadata
 
 `TOOL_CALL_RESULT` 不同：它会创建一条工具消息，因此其元数据会像其他任何构建消息的事件一样合并到该消息中。
 
-## 恢复条目
+## 恢复条目 {#resume-entries}
 
 `RunAgentInput.resume` 中的每个条目——即运行以中断结果结束后，客户端回传的针对每个中断的响应——都携带自己的元数据。它保存关于该响应的信封数据，例如证明人类决策未被篡改的签名，或路由 key；Agent 所请求的答案应放在 `payload` 中。
 
 恢复条目是请求字段，而不是从流中组装出来的内容，因此**没有合并语义**——没有任何内容会累积到其中。完整的恢复约定见[中断](../interrupts/#resuming-a-run)。
 
-## 传输
+## 传输 {#transports}
 
 在 JSON 上——SSE 所承载的、也是每个 SDK 读写的内容——元数据就是一个普通对象，每种值形态都能精确往返：null、数组、嵌套对象、字符串和数字。
 
@@ -129,7 +129,7 @@ assistantMessage.toolCalls[0].metadata
 
 不同编码器之间不保证字节级一致的输出：`Struct` 是 `map<string, Value>`，而 protobuf map 条目的顺序不是规范化的。可以保证的是双方解码出相同的值。实践中，TypeScript 与 .NET 编码器在跨语言测试套件的每个 fixture 上确实会输出完全相同的字节（测试中对此有断言），但不要依赖这一点。
 
-## SDK 参考
+## SDK 参考 {#sdk-reference}
 
 > [!NOTE]
 >
@@ -145,7 +145,7 @@ assistantMessage.toolCalls[0].metadata
 
 如果你通过 `AGUIChatClient` 消费流，请注意这在实践中意味着什么：`EventStreamConverter` 不会为 `TEXT_MESSAGE_START`、`TEXT_MESSAGE_END`、`TOOL_CALL_START` 或 `TOOL_CALL_ARGS` 发出任何 `ChatResponseUpdate`，因此这些事件上的元数据——包括按上文建议放在 `TEXT_MESSAGE_END` 上的用量——也不会到达 `RawRepresentation`。请从原始事件流中读取，而不是从高层聊天客户端读取。
 
-## 压缩
+## 压缩 {#compaction}
 
 TypeScript 客户端中的 `compactEvents` 会把一段流式事件压缩为更少的事件，以便存储或回放，并有意重新排序，使每个流的事件保持在一起。
 

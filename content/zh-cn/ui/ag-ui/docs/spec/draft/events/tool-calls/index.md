@@ -15,11 +15,11 @@ description: >
 
 工具调用是 Agent 请求完成某件事。当该工具是应用在其[运行输入](../../basic/run-input/)中声明过的工具时，由应用执行它——这使工具调用成为协议的人机协同核心：Agent 提议，应用处置。
 
-## 用户交互模型
+## 用户交互模型 {#user-interaction-model}
 
 应用通常会在工具调用流式到达时将其呈现出来——一张标明工具、参数逐步填入的卡片——并且对于有副作用的工具，在执行前询问用户。协议不强制任何特定的交互模型，但请参见下文[安全考虑](#security-considerations)。
 
-## 事件
+## 事件 {#events}
 
 工具调用遵循[流式模式](../../basic/patterns/streaming/)，通过 `toolCallId` 匹配。
 
@@ -70,7 +70,7 @@ description: >
 
 结果 MAY 与其调用在同一次运行中到达——由 Agent 执行的工具——也可能根本不在流中出现：由客户端执行的工具，其结果以下一次运行输入中的工具消息形式返回给生产者。
 
-#### 结果内容
+#### 结果内容 {#result-content}
 
 `content` MUST 是字符串或 [`ContentPart`](../../schema/#contentpart) 的有序列表——与[用户消息](../../basic/run-input/#messages)携带的是同样的部分：`text`、`image`、`audio`、`video` 和 `document`，每个媒体部分都有一个 `source`，其为内联数据、URL 或[提供商文件句柄](../../basic/run-input/#provider-file-handles)。该事件创建的工具消息具有完全相同的形状，因此结果可以原样进入下一次运行的 `messages`。
 
@@ -121,7 +121,7 @@ description: >
 * 重述该工具消息的生产者——比如在 `MESSAGES_SNAPSHOT` 中——MUST 携带它在事件上发送的 `error`，除非它是在更正该结果。更正后的结果以新内容以及当前适用的 `error`（或没有）重述该消息。无论哪种方式，快照都会替换消费者对该消息的副本，正如 [`MESSAGES_SNAPSHOT`](../state/#messages_snapshot) 一贯所做的那样，因此较早的 `error` 不会比一次丢弃它的更正活得更久。
 * 遵循其处理模型的 1.0 消费者会剥离 `error`，运行继续。在 JSON 线路上，该模型建议在剥离时发出警告；protobuf 解码会静默跳过其构建版本早于该字段的字段（[HTTP protobuf](../../basic/transports/http-protobuf/)）。宽松解析的消费者则可能保留该字段，也可能一声不响地丢弃它，因此生产者不能指望那条警告。知道对端较旧的生产者 MAY 不在事件上发送 `error`；该降级是有损的，并且 MUST 按[版本管理规则](../../basic/versioning/)发出警告。这样的生产者 SHOULD 在它重述的任何工具消息上设置 `error`，那是该对端仍能看到失败的地方。
 
-## 前端工具
+## 前端工具 {#frontend-tools}
 
 [运行输入](../../basic/run-input/#tools)中的 `tools` 列表属于应用：Agent 提议调用，应用执行它。协议没有从消费者到运行中途的通道，因此应答只能跨越运行边界——这赋予了往返以形状：
 
@@ -138,7 +138,7 @@ description: >
 
 生产者 SHOULD 只调用所声明列表中的前端工具；调用一个输入未声明的工具本身并不构成协议违规——如何处理它是消费者的决定。生产者自己的工具由 Agent 一侧执行，从不需要声明，并通过 `TOOL_CALL_RESULT` 在流内应答。
 
-## 消息流
+## 消息流 {#message-flow}
 
 由客户端执行的工具跨越两次运行：
 
@@ -155,7 +155,7 @@ sequenceDiagram
     Application->>Agent: 下一次 RunAgentInput（messages 包含工具结果）
 ```
 
-## 数据类型
+## 数据类型 {#data-types}
 
 事件形状由[模式参考](../../schema/)定义：
 [`ToolCallStartEvent`](../../schema/#toolcallstartevent)、[`ToolCallArgsEvent`](../../schema/#toolcallargsevent)、[`ToolCallEndEvent`](../../schema/#toolcallendevent)、
@@ -163,11 +163,11 @@ sequenceDiagram
 
 这些部分的命名依据是它们是什么——`TextPart`、`ImagePart`——而不是它们传播的方向，因为同一个部分既会在用户消息内进入模型，也会在工具结果内从流中出来。`ReasoningPart`、`ToolCallPart` 和 `AssistantPart` 这些名称保留给后续次版本，届时助手消息也携带部分；目前没有任何东西定义它们，生产者 MUST NOT 发出它们。
 
-## 错误处理
+## 错误处理 {#error-handling}
 
 [流式模式](../../basic/patterns/streaming/)的序列规则原样适用：继续或关闭一个未开启的调用，或重新开启一个已开启的调用，都是致命的。运行结束时仍处于打开状态的调用是违规。
 
-## 安全考虑
+## 安全考虑 {#security-considerations}
 
 工具调用是协议中最大的攻击面，因为它们把模型输出变成行动。
 

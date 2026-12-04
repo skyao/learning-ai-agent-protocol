@@ -11,7 +11,7 @@ description: >
 
 [模式](../../schema/#runagentinput)定义了它的形态；本页说明每个字段所承载的义务。生产者 MAY 在 `RUN_STARTED.input` 上回显输入，这样没有发起请求的消费者仍然能看到 Agent 被要求了什么。
 
-## 身份
+## 身份 {#identity}
 
 `threadId` 命名对话，`runId` 命名此输入所请求的运行；两者都是 REQUIRED。流上的每次运行都会在其边界事件上携带输入的 `threadId`——即携带身份的 `RUN_STARTED` 和 `RUN_FINISHED`——并且每次运行的两个边界事件 MUST 在 `runId` 上保持一致。所请求的运行回显此输入的 `runId`；重放的运行携带自己的 `runId`。`parentRunId` 是 OPTIONAL 的，命名催生此运行的那次运行，适用于 Agent 把另一个 Agent 作为独立运行启动的情况。
 
@@ -28,7 +28,7 @@ REQUIRED。到目前为止的对话，按顺序排列。生产者 MUST 把它视
 * 无法使用某个内容部件的生产者——例如没有视觉能力的模型收到了图像——MUST NOT 因此让运行失败。跳过它无法使用的内容并继续，才是符合规范的行为；在降级的*出站*路径上丢失内容则不同，会触发警告（[版本管理](../versioning/)）。
 * 活动消息绝不会回到生产者：消费者 MUST 在发送前把它们从 `messages` 中剥离。它们是消费者的渲染材料，而不是 Agent 从中恢复的对话。
 
-### 提供商文件句柄
+### 提供商文件句柄 {#provider-file-handles}
 
 媒体部件的 `source` 说明其字节在哪里：内联携带（`data`）、可通过 URL 获取（`url`），或已经在模型提供商处以提供商签发的句柄存在（`file`）——一个 OpenAI 或 Anthropic 文件 id、一个 Gemini 文件 URI、一个只有该提供商能读取的存储 URL。[`file` 源](../../schema/#filesource)之所以存在，是因为句柄既不是另外两者之一：它不携带字节，而且除了铸造它的提供商之外，任何人都无法获取它，因此把它放进 `url` 会诱使其他每个对端去尝试。
 
@@ -61,7 +61,7 @@ OPTIONAL。一个应用特定的通道，原样传递给 Agent。除整个 `null
 
 OPTIONAL。当本次运行从某次运行继续时，对结束上一次运行的那些中断的应答。条目及其义务在[中断与恢复](../patterns/interrupt-resume/)中规定。
 
-## 错误处理
+## 错误处理 {#error-handling}
 
 生产者无法解析的输入，或者格式错误的输入——某个已知字段携带了模式拒绝的值——会在 `RUN_STARTED` 之前被拒绝，通过传输的错误路径进行：运行从未开始，也不存在可供 `RUN_ERROR` 传输的流。拒绝如何送达是每个[传输绑定](../transports/)的事务。
 

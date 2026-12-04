@@ -9,7 +9,7 @@ description: >
 
 > 使用 AGUIStreamOptions 自定义 AG-UI 流转换
 
-## 可扩展性
+## 可扩展性 {#extensibility}
 
 `AGUIStreamOptions` 自定义 `ChatResponseUpdate` 流转换为
 AG-UI 事件的方式。它采用流式、纯方法式 API：创建一个实例，注册
@@ -25,7 +25,7 @@ var ctx = input.ToChatRequestContext(jsonSerializerOptions, streamOptions);
 当服务端需要呈现框架特定的内容
 类型、自定义中断、状态更新或流式工具参数预览时，请使用流选项。
 
-## 内置转换
+## 内置转换 {#built-in-conversion}
 
 常见路径不需要流选项。托管层已经
 映射了：
@@ -186,7 +186,7 @@ var streamOptions = new AGUIStreamOptions()
 当服务端工具结果还应该更新状态、活动或
 应用特定的 UI 时，使用这种方式。
 
-## 状态映射辅助方法
+## 状态映射辅助方法 {#state-mapping-helpers}
 
 两个便捷方法覆盖常见的状态管理场景：
 
@@ -202,7 +202,7 @@ var streamOptions = new AGUIStreamOptions()
 两个辅助方法都要求 `FunctionResultContent.Result` 是 `JsonElement`。如果
 你的工具返回其他类型，请使用 `MapResult` 并自行序列化该值。
 
-## RawRepresentation 透传
+## RawRepresentation 透传 {#rawrepresentation-pass-through}
 
 对于自定义 `IChatClient` 包装器，把 `RawRepresentation` 设为 AG-UI
 事件通常比定义新的 `AIContent` 类型更简单。
@@ -229,7 +229,7 @@ yield return new ChatResponseUpdate
 转换器会直接发出 `StateSnapshotEvent`。如果原始事件出现在
 运行开始之前，托管层会先发出 `RUN_STARTED`。
 
-## 链式注册
+## 链式注册 {#chaining}
 
 你可以注册多个 `MapContent` 或 `MapInterrupt` 回调。它们会按
 注册顺序尝试，第一个非空结果生效。

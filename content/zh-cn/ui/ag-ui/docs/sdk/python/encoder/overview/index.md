@@ -13,7 +13,7 @@ description: >
 pip install ag-ui-protocol
 ```
 
-## 事件编码器
+## 事件编码器 {#event-encoder}
 
 Agent 用户交互协议使用流式方式将事件从 Agent 发送到客户端。`EventEncoder` 类提供将事件编码为可通过 HTTP 发送的格式的功能。
 
@@ -34,11 +34,11 @@ encoder = EventEncoder()
 encoded_event = encoder.encode(event)
 ```
 
-### 用法
+### 用法 {#usage}
 
 `EventEncoder` 通常用于 HTTP 处理器中，将事件对象转换为数据流。当前实现将事件编码为 Server-Sent Events（SSE），客户端可以使用 EventSource API 消费。
 
-### 方法
+### 方法 {#methods}
 
 #### `__init__(accept: str = None)`
 
@@ -58,7 +58,7 @@ encoded_event = encoder.encode(event)
 
 **返回**：以 SSE 格式表示事件的字符串。
 
-### 示例
+### 示例 {#example}
 
 ```python
 from ag_ui.core import TextMessageContentEvent, EventType
@@ -80,7 +80,7 @@ print(encoded_event)
 # Output: data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"msg_123","delta":"Hello, world!"}\n\n
 ```
 
-### 实现细节
+### 实现细节 {#implementation-details}
 
 在内部，编码器将事件转换为 JSON，并按以下结构将其格式化为 Server-Sent Events：
 

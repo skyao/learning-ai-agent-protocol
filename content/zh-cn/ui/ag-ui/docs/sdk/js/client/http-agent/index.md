@@ -17,7 +17,7 @@ description: >
 import { HttpAgent } from "@ag-ui/client"
 ```
 
-## 配置
+## 配置 {#configuration}
 
 创建 HTTP Agent 时，需要提供一个 `HttpAgentConfig` 对象：
 
@@ -28,7 +28,7 @@ interface HttpAgentConfig extends AgentConfig {
 }
 ```
 
-## 创建 HttpAgent
+## 创建 HttpAgent {#creating-an-httpagent}
 
 ```typescript
 const agent = new HttpAgent({
@@ -39,7 +39,7 @@ const agent = new HttpAgent({
 })
 ```
 
-## 方法
+## 方法 {#methods}
 
 ### runAgent()
 
@@ -49,13 +49,13 @@ const agent = new HttpAgent({
 runAgent(parameters?: RunAgentParameters, subscriber?: AgentSubscriber): Promise<RunAgentResult>
 ```
 
-#### 参数
+#### 参数 {#parameters}
 
 `parameters` 参数遵循标准的 `RunAgentParameters` 接口。
 可选的 `subscriber` 参数允许你提供一个
 [AgentSubscriber](../subscriber/)，用于在本次特定运行期间处理事件。
 
-#### 返回值
+#### 返回值 {#return-value}
 
 ```typescript
 interface RunAgentResult {
@@ -82,7 +82,7 @@ subscribe(subscriber: AgentSubscriber): { unsubscribe: () => void }
 abortRun(): void
 ```
 
-## 受保护方法
+## 受保护方法 {#protected-methods}
 
 ### requestInit()
 
@@ -115,7 +115,7 @@ protected requestInit(input: RunAgentInput): RequestInit
 run(input: RunAgentInput): RunAgent
 ```
 
-## 属性
+## 属性 {#properties}
 
 * `url`：Agent 服务的端点 URL
 * `headers`：随请求一起发送的 HTTP 请求头

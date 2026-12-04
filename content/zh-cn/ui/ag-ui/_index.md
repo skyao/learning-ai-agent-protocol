@@ -2,7 +2,7 @@
 title: "AG-UI"
 linkTitle: "AG-UI"
 weight: 10
-date: 2026-12-01
+date: 2026-12-04
 description: >
   AG-UI（Agent–User Interaction Protocol）：把 Agent 运行过程以类型化事件流推送给前端的开放协议
 ---
@@ -26,13 +26,17 @@ AG-UI 官方文档自己就是这样定位的。A2UI、MCP Apps 这类生成式 
 | 项 | 内容 |
 |---|---|
 | 起源 | CopilotKit 与 LangChain、CrewAI 的合作，2025-05 发布 |
-| 当前版本 | 1.0（稳定，由 JSON Schema 定义）；1.1 处于草案阶段 |
+| 当前版本 | **1.0**（2026-09-17 发布，稳定，由 JSON Schema 定义）；1.1 处于草案阶段 |
+| 向后兼容 | TypeScript 客户端带兼容层，能接收 0.x 的旧事件（如 `THINKING_*` 自动转成 `REASONING_*`）；这些兼容层统一在 **2027-09-17** 到期，之后可能移除，见仓库 `DEPRECATIONS.md` |
+| 社区 SDK | Kotlin、Go、Java、Dart、Rust、Ruby、C++、Swift |
 | 事件 | 8 个家族共 31 种事件类型 |
 | 传输 | 不强制；官方客户端支持 HTTP + SSE、HTTP + Protobuf 二进制 |
 | 一方 SDK | TypeScript、Python、.NET |
 | 许可 | MIT |
 | 仓库 | [ag-ui-protocol/ag-ui](https://github.com/ag-ui-protocol/ag-ui) |
 | 文档 | [docs.ag-ui.com](https://docs.ag-ui.com/) |
+
+> 2026-12-04 复查：对照仓库 `ag-ui-protocol/ag-ui`（2026-12-04 的 main 分支）。官方文档和规范最后一次修改在 2026-11-17，早于本站 2026-12-02 的译文，译文无需更新；1.0 和 1.1 草案的 Schema 都是 31 种事件，和本站一致。
 
 ## 阅读顺序
 

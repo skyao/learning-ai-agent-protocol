@@ -15,7 +15,7 @@ description: >
 
 本页先列出草案相对于 [1.0](../../1.0/) 的改动，然后列出 1.0 相对于协议 0.x 系列所做的行为变更，面向熟悉更早版本、只想要差异而非通读全文的审阅者。它是信息性的：所链接的页面才是规范。
 
-## 1.1 中的变更
+## 1.1 中的变更 {#changes-in-11}
 
 自 1.0 以来的变更在此累积。每个条目都会链接做出该变更的 pull request 及其所改变的章节；该章节本身带有“1.1 新增”徽标，因此可以从两端找到一项变更。
 
@@ -24,11 +24,11 @@ description: >
 若要查看完整的文本差异，请在[仓库](https://github.com/ag-ui-protocol/ag-ui)的检出目录中运行
 `git diff --no-index docs/spec/1.0 docs/spec/draft`。
 
-### 主要变更
+### 主要变更 {#major-changes}
 
 暂无。
 
-### 次要变更
+### 次要变更 {#minor-changes}
 
 1. **`encryptedValueType`。** 每个携带 `encryptedValue` 的地方——
    `REASONING_ENCRYPTED_VALUE` 事件、消息和工具调用——也都可以携带生产者对该值属于何种产物的命名，这样重放历史的生产者就能恢复正确的提供商块（比如 Anthropic 的 thinking 签名或 `redacted_thinking` 块）。值由生产者定义；消费者随值一起存储并返回该类型，且从不读取它。它是可选的，因此 1.0 对端会带着警告将其剥离，运行继续
@@ -39,7 +39,7 @@ description: >
    （[工具调用](../events/tool-calls/#error)，
    [#3232](https://github.com/ag-ui-protocol/ag-ui/pull/3232)）。
 
-### 模式变更
+### 模式变更 {#schema-changes}
 
 1. 可选的 `encryptedValueType`（字符串）出现在 `ReasoningEncryptedValueEvent`
    上、每个携带 `encryptedValue` 的消息类型上，以及 `ToolCall` 上。
@@ -52,9 +52,9 @@ description: >
    `ToolMessage.error` 保持不变
    （[#3232](https://github.com/ag-ui-protocol/ag-ui/pull/3232)）。
 
-## 1.0 中的变更
+## 1.0 中的变更 {#changes-in-10}
 
-### 主要变更
+### 主要变更 {#major-changes-1}
 
 1. **规范本身已经存在。** 0.x 定义了形态；行为则存在于
    TypeScript 客户端中。这些页面上的规则——顺序、未知与格式错误的区分、
@@ -119,7 +119,7 @@ description: >
     `ReasoningPart`、`ToolCallPart` 和 `AssistantPart` 保留给助手消息也
     携带部件的那个版本。
 
-### 次要变更
+### 次要变更 {#minor-changes-1}
 
 1. 运行输入上的 `tools` 和 `context` 是可选的：缺失与空表示相同含义
    （[运行输入](../basic/run-input/)）。

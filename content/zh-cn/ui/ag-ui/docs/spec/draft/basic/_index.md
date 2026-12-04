@@ -26,7 +26,7 @@ description: >
 
 所有实现 MUST 支持事件模型和事件模式。运行生命周期之外的[事件家族](../events/)是特性：生产者有内容要表达时才发出它们。
 
-## 事件
+## 事件 {#events}
 
 每个事件都是一个共享同一信封的 JSON 对象，由模式定义为 `BaseEvent`：
 
@@ -37,13 +37,13 @@ description: >
 
 可以属于子代理工作的事件还会携带一个可选的 `subagentRunId`（模式中的 `Attributable`）；[子代理规则](../events/subagents/)管辖它。运行范围的事件——`RUN_STARTED`、`RUN_FINISHED`、`RUN_ERROR`、`MESSAGES_SNAPSHOT`——描述整个运行或对话，不携带归属信息。
 
-## 通用字段
+## 通用字段 {#general-fields}
 
 ### `metadata`
 
 一切之上的开放通道：按 key 开放，任意 key 下可放任意 JSON 值，在构建某个条目的多个事件之间累积——逐 key、最后写入胜出、不递归——并具有按家族的合并目标和一个保留的 `ag-ui` key。它有独立的页面：[元数据](./metadata/)。
 
-### 缺失就是缺失
+### 缺失就是缺失 {#absent-means-absent}
 
 没有值的可选字段 MUST 被省略，而不是作为 `null` 发送。
 
@@ -57,7 +57,7 @@ description: >
 
 当协议已经对可选位置中的 `null` 发布了宽容处理时，由兼容性垫片而不是本规则来处理。参见[版本管理与兼容性](./versioning/)。
 
-## 标识符
+## 标识符 {#identifiers}
 
 * `threadId` 标识一段对话。它由应用铸造，并在多次运行之间保持稳定。
 * `runId` 标识一次运行。它 MUST NOT 在同一线程的另一次运行中复用。
@@ -67,7 +67,7 @@ description: >
 
 所有标识符都是不透明字符串：消费者 MUST NOT 从中解析结构。
 
-## 事件
+## 事件 {#the-events}
 
 三十一种事件类型，分为八个家族：
 
@@ -82,7 +82,7 @@ description: >
 | [子代理](../events/subagents/) | `SUBAGENT_STARTED` `SUBAGENT_FINISHED` `SUBAGENT_ERROR` | lifecycle |
 | [透传](../events/passthrough/) | `RAW` `CUSTOM` | standalone |
 
-## 模式
+## 模式 {#schema}
 
 协议的完整结构由 [`/spec/draft/schema.json`](https://docs.ag-ui.com/spec/draft/schema.json) 处的 JSON Schema 定义。它是真相之源：TypeScript、Python 和 .NET 模型都由它生成，而本文档提到某个字段时，只是在命名模式所定义的东西，绝不是重述其形态。
 

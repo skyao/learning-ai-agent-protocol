@@ -15,7 +15,7 @@ description: >
 
 状态是 Agent 与应用保持同步的值——一份计划、一张表单、一份撰写中的文档。它通过[快照–增量模式](../../basic/patterns/snapshots/)传递；本页补充状态以及对话自身快照所特有的内容。
 
-## 事件
+## 事件 {#events}
 
 ### `STATE_SNAPSHOT`
 
@@ -37,11 +37,11 @@ description: >
 
 由于是对话范围的，该快照不携带自己的 `subagentRunId`；它通过所包含的消息确立每条消息的归属。
 
-## 跨运行行为
+## 跨运行行为 {#cross-run-behaviour}
 
 状态在线程上跨运行持续存在，直到某个事件替换它，而下一次运行的输入会将其作为起始值带回——这一循环使双方保持一致。消息以同样方式累积；`MESSAGES_SNAPSHOT` 是生产者直接重述该累积内容的方式。
 
-## 消息流
+## 消息流 {#message-flow}
 
 ```mermaid
 sequenceDiagram
@@ -55,15 +55,15 @@ sequenceDiagram
     Application->>Agent: 下一次 RunAgentInput（state：当前值）
 ```
 
-## 数据类型
+## 数据类型 {#data-types}
 
 [`StateSnapshotEvent`](../../schema/#statesnapshotevent)、[`StateDeltaEvent`](../../schema/#statedeltaevent) 和 [`MessagesSnapshotEvent`](../../schema/#messagessnapshotevent) 由[模式参考](../../schema/)定义，其中 [`State`](../../schema/#state) 有意不加约束——可以是任意 JSON 值，而不只是对象——增量则为 [`JsonPatch`](../../schema/#jsonpatch)。
 
-## 错误处理
+## 错误处理 {#error-handling}
 
 结构上格式错误的补丁是致命的；格式良好但应用失败的补丁会伴随警告被跳过，依据[模式](../../basic/patterns/snapshots/#when-a-patch-does-not-apply)。
 
-## 安全考虑
+## 安全考虑 {#security-considerations}
 
 状态事件是对应用状态的远程写入。应用在依据状态行动之前（渲染它、执行它、因它而授予任何权限），MUST 校验它从状态中读到的内容，正如它会校验任何其他跨越信任边界的输入一样。反过来，生产者 SHOULD NOT 把秘密放进状态：它在每一次运行时都会通过消费者往返。
 

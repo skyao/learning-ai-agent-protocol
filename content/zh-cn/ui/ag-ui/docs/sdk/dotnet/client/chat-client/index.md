@@ -26,7 +26,7 @@ using Microsoft.Extensions.AI;
 > .NET 客户端没有定义与 `AbstractAgent` 等价的类型。集成
 > 点是 `Microsoft.Extensions.AI.IChatClient`。
 
-## 构造
+## 构造 {#construction}
 
 从 `AGUIChatClientOptions` 创建客户端。最简单的方式使用
 `HttpClient` 和 AG-UI 端点 URL 构建内置的 HTTP 传输：
@@ -62,7 +62,7 @@ public sealed class AGUIChatClientOptions
 配置的 `JsonSerializerOptions` 也会在转换 MEAI 消息
 内容时使用，包括 `AIContent.AdditionalProperties` 中的自定义 CLR 值。
 
-## 流式响应
+## 流式响应 {#streaming-responses}
 
 `GetStreamingResponseAsync` 把 AG-UI 输出作为 MEAI
 `ChatResponseUpdate` 对象流式返回：
@@ -96,7 +96,7 @@ await foreach (ChatResponseUpdate update in client.GetStreamingResponseAsync(
 变成 MEAI 工具调用内容，生命周期事件仍可通过
 `RawRepresentation` 获取。
 
-## 非流式响应
+## 非流式响应 {#non-streaming-responses}
 
 `GetResponseAsync` 也已实现。它消费流式响应并
 返回最终的 `ChatResponse`：
@@ -109,7 +109,7 @@ ChatResponse response = await client.GetResponseAsync(
 Console.WriteLine(response.Text);
 ```
 
-## 无状态与 ConversationId
+## 无状态与 ConversationId {#statelessness-and-conversationid}
 
 `AGUIChatClient` 是无状态的。它在每一轮发送完整的消息历史，
 并且从不在返回的更新上暴露 `ConversationId`。
@@ -147,7 +147,7 @@ static (string? ThreadId, string? RunId) GetAGUIIds(
 > 不要把 `ConversationId` 当作 AG-UI 的对话状态。每一轮都传递完整的消息
 > 历史，并使用 AG-UI 的线程/运行 id 进行线上层级的关联。
 
-## 线程连续性
+## 线程连续性 {#thread-continuity}
 
 要维持稳定的 AG-UI 线程，请在多轮之间复用同一个 `ChatOptions` 实例。
 客户端会把解析后的线程 id 固定到该 options 实例上，而不会
@@ -198,7 +198,7 @@ await foreach (ChatResponseUpdate update in client.GetStreamingResponseAsync(
 > 当你希望下一个请求从之前的运行分支出时，使用 `ParentRunId`。
 > 如果只需要在同一线程上继续，可以省略它。
 
-## 中断与审批
+## 中断与审批 {#interrupts-and-approvals}
 
 当 AG-UI 服务端以中断结果结束一次运行时，客户端
 会把该暂停呈现为 MEAI 内容：
@@ -282,7 +282,7 @@ new InterruptResponseContent(request.RequestId)
 }
 ```
 
-## 相关参考
+## 相关参考 {#related-references}
 
 * [传输](../transport/)
 * [事件](../../abstractions/events/)

@@ -9,38 +9,38 @@ description: >
 
 > 无需自定义工具渲染器的 AI 生成界面
 
-## 摘要
+## 摘要 {#summary}
 
-### 问题陈述
+### 问题陈述 {#problem-statement}
 
 目前，为 Agent 交互创建自定义用户界面需要程序员定义特定的工具渲染器。这限制了 Agent 驱动应用的灵活性和适应性。
 
-### 动机
+### 动机 {#motivation}
 
 本草案描述了一项 AG-UI 扩展，用于解决**生成式用户界面**问题——即由人工智能直接生成、无需程序员定义自定义工具渲染器的界面。其核心思想是利用我们向 Agent 发送客户端工具的能力，从而在 AG-UI 支持的所有 Agent 框架中启用这一能力。
 
-## 状态
+## 状态 {#status}
 
 * **状态**：草案
 * **作者**：Markus Ecker ([mail@mme.xyz](mailto:mail@mme.xyz))
 
-## 挑战与限制
+## 挑战与限制 {#challenges-and-limitations}
 
-### 工具描述长度
+### 工具描述长度 {#tool-description-length}
 
 OpenAI 对工具描述强制限制为 1024 个字符。Gemini 和 Anthropic 则没有此类限制。
 
-### 参数 JSON Schema 约束
+### 参数 JSON Schema 约束 {#arguments-json-schema-constraints}
 
 类、嵌套、`$ref` 和 `oneOf` 在各 LLM 提供商之间并未得到可靠支持。
 
-### 上下文窗口考量
+### 上下文窗口考量 {#context-window-considerations}
 
 将庞大的 UI 描述语言注入 Agent 可能会降低其性能。专门用于 UI 生成的 Agent 比同时承担 UI 生成与其他任务的 Agent 表现更好。
 
-## 详细规范
+## 详细规范 {#detailed-specification}
 
-### 两步生成流程
+### 两步生成流程 {#two-step-generation-process}
 
 ```mermaid
 flowchart TD
@@ -50,7 +50,7 @@ flowchart TD
     D --> E[校验后的用户输入返回给 Agent]
 ```
 
-### 第 1 步：要生成什么？
+### 第 1 步：要生成什么？ {#step-1-what-to-generate}
 
 向 Agent 注入一个轻量级工具：
 
@@ -101,7 +101,7 @@ flowchart TD
 }
 ```
 
-### 第 2 步：如何生成？
+### 第 2 步：如何生成？ {#step-2-how-to-generate}
 
 将 UI 生成委托给次级 LLM 或 Agent：
 
@@ -111,9 +111,9 @@ flowchart TD
 * 生成方式可以按需替换（例如 JSON、HTML 或其他可渲染格式）
 * UI 格式描述不受结构或长度约束，允许任意复杂的规范
 
-## 实现示例
+## 实现示例 {#implementation-examples}
 
-### 示例输出：UISchemaGenerator
+### 示例输出：UISchemaGenerator {#example-output-uischemagenerator}
 
 ```json
 {
@@ -173,7 +173,7 @@ flowchart TD
 }
 ```
 
-### 示例输出：ReactFormHookGenerator
+### 示例输出：ReactFormHookGenerator {#example-output-reactformhookgenerator}
 
 ```tsx
 import React from "react"
@@ -295,9 +295,9 @@ export default function AddressForm({ initialData, meta, respond }: Props) {
 }
 ```
 
-## 实现考量
+## 实现考量 {#implementation-considerations}
 
-### 客户端 SDK 变更
+### 客户端 SDK 变更 {#client-sdk-changes}
 
 TypeScript SDK 新增内容：
 
@@ -312,31 +312,31 @@ Python SDK 新增内容：
 * 模式验证工具
 * UI 定义的序列化
 
-### 集成影响
+### 集成影响 {#integration-impact}
 
 * 所有 AG-UI 集成都无需修改即可利用此能力
 * 框架发出标准工具调用；客户端处理 UI 生成
 * 与现有基于工具的 UI 方案向后兼容
 
-## 用例
+## 用例 {#use-cases}
 
-### 动态表单
+### 动态表单 {#dynamic-forms}
 
 Agent 可以根据对话上下文即时生成表单，而无需预定义模式。
 
-### 数据可视化
+### 数据可视化 {#data-visualization}
 
 生成适合所讨论数据的图表、图形或表格。
 
-### 交互式工作流
+### 交互式工作流 {#interactive-workflows}
 
 创建针对用户需求量身定制的多步骤向导或引导流程。
 
-### 自适应界面
+### 自适应界面 {#adaptive-interfaces}
 
 根据用户偏好或设备能力生成不同的 UI 布局。
 
-## 测试策略
+## 测试策略 {#testing-strategy}
 
 * 工具注入与调用的单元测试
 * 与多个 UI 生成器的集成测试
@@ -344,7 +344,7 @@ Agent 可以根据对话上下文即时生成表单，而无需预定义模式�
 * 比较单步与两步生成的性能基准测试
 * 跨提供商兼容性测试
 
-## 参考资料
+## 参考资料 {#references}
 
 * [AG-UI 工具文档](../../concepts/tools/)
 * [JSON Schema](https://json-schema.org/)

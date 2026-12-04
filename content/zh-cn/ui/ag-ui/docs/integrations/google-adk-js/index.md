@@ -9,13 +9,13 @@ description: >
 
 `@ag-ui/adk-js` 将服务端的 Google ADK JavaScript `Runner` 适配为 AG-UI 的 `AbstractAgent`。当 Agent 与 Web 运行时都运行在 Node.js 中时使用它。现有的 `@ag-ui/adk` 包仍然是 Python ADK 中间件的 HTTP 客户端。
 
-## 前置条件
+## 前置条件 {#prerequisites}
 
 * Node.js 20.19 或更新版本
 * `@ag-ui/client` 和 `@ag-ui/core` 1.x（使用能解析到 1.x 系列的 CopilotKit 版本）
 * 来自 [Google AI Studio](https://aistudio.google.com/apikey) 的 Gemini API 密钥
 
-## 将 ADK JavaScript 添加到应用
+## 将 ADK JavaScript 添加到应用 {#add-adk-javascript-to-an-application}
 
 安装服务端依赖：
 
@@ -74,11 +74,11 @@ export const POST = handle(endpoint)
 
 现在，前端可以通过任意 AG-UI 客户端选择 `assistant` Agent。CopilotKit React 应用在其 `CopilotKit` provider 上使用 `runtimeUrl="/api/copilotkit"` 和 `agent="assistant"`。
 
-## 运行与并发
+## 运行与并发 {#runs-and-concurrency}
 
 不同的线程会在一个共享的 Agent 实例上并发运行；对同一用户和线程的第二次运行会被拒绝并返回 `THREAD_BUSY`。ADK 会在每次运行后关闭每个工具集，因此对于共享可关闭工具集（或保留每次运行状态）的根，请通过工厂为每次运行提供独立实例（`agent: () => new Workflow(...)`），或者传入 `runner:` 以提供一个完全配置好的 Runner。客户端断开连接后的失败会发送给 `logger`（默认为 `console`）。
 
-## 支持的集成行为
+## 支持的集成行为 {#supported-integration-behavior}
 
 * 流式助手消息和生命周期事件
 * 后端和前端工具调用
@@ -91,7 +91,7 @@ export const POST = handle(endpoint)
 
 该集成仅限服务端。绝不要从浏览器组件中导入 `@ag-ui/adk-js` 或 `@google/adk`。有关工具、共享状态、生成式 UI 和中断，请参见[在线 Dojo 示例](https://dojo.ag-ui.com/adk-js/feature/agentic_chat?openCopilot=true)。
 
-## 子代理
+## 子代理 {#sub-agents}
 
 `subagents: "steps"` 会在 ADK 子代理工作周围发出 `STEP_STARTED` / `STEP_FINISHED`（`agent:<name>`）和 `CUSTOM` `MultiAgentHandoff` 事件——对所有客户端都安全，也是 Dojo 多 Agent 页面所读取的内容。`subagents: "attributed"` 增加了 AG-UI 子代理协议（`SUBAGENT_STARTED/FINISHED/ERROR`、事件/消息/中断上的 `subagentRunId`、恢复时在同一 id 下继续被挂起的子代理）；消费方客户端需要 `@ag-ui/client` 1.x，因为旧客户端会在任何应用代码运行之前拒绝这些事件类型。默认值为 `off`。
 

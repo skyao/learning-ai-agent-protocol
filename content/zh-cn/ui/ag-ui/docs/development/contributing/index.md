@@ -9,7 +9,7 @@ description: >
 
 > 如何参与 Agent User Interaction Protocol 开发
 
-## 命名约定
+## 命名约定 {#naming-conventions}
 
 将你的包添加到 `integrations/` 下，并附带文档和测试。
 

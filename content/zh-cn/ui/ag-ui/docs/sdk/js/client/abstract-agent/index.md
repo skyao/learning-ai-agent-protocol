@@ -17,7 +17,7 @@ description: >
 import { AbstractAgent } from "@ag-ui/client"
 ```
 
-## 配置
+## 配置 {#configuration}
 
 默认情况下，所有 Agent 都通过在构造函数中提供可选的 `AgentConfig` 对象进行配置。
 
@@ -32,7 +32,7 @@ interface AgentConfig {
 }
 ```
 
-### 在子类中添加配置选项
+### 在子类中添加配置选项 {#adding-configuration-options-in-your-subclass}
 
 要添加额外的配置选项，建议扩展 `AgentConfig` 接口，并在子类的构造函数中把扩展后的配置传给 super 构造函数，如下所示：
 
@@ -51,7 +51,7 @@ class MyAgent extends AbstractAgent {
 }
 ```
 
-## 核心方法
+## 核心方法 {#core-methods}
 
 ### runAgent()
 
@@ -61,7 +61,7 @@ class MyAgent extends AbstractAgent {
 runAgent(parameters?: RunAgentParameters, subscriber?: AgentSubscriber): Promise<RunAgentResult>
 ```
 
-#### 参数
+#### 参数 {#parameters}
 
 ```typescript
 interface RunAgentParameters {
@@ -75,7 +75,7 @@ interface RunAgentParameters {
 可选的 `subscriber` 参数允许你提供一个
 [AgentSubscriber](../subscriber/)，用于在本次特定运行期间处理事件。
 
-#### 返回值
+#### 返回值 {#return-value}
 
 ```typescript
 interface RunAgentResult {
@@ -162,7 +162,7 @@ connectAgent(parameters?: RunAgentParameters, subscriber?: AgentSubscriber): Pro
 与 `runAgent()` 类似，但内部使用 `connect()` 方法。Agent 必须实现 `connect()`，或者该功能必须由
 [CopilotKit](https://copilotkit.ai) 之类的框架提供。
 
-## 可观察属性
+## 可观察属性 {#observable-properties}
 
 ### events\$
 
@@ -175,7 +175,7 @@ events$: Observable<BaseEvent>
 该属性提供对 Agent 事件流的直接访问。事件使用 `ReplaySubject` 存储，因此后加入的订阅者也能收到所有
 历史事件。
 
-## 属性
+## 属性 {#properties}
 
 * `agentId`：Agent 实例的唯一标识符
 * `description`：人类可读的描述
@@ -185,7 +185,7 @@ events$: Observable<BaseEvent>
 * `events$`：Agent 执行期间发出的所有 `BaseEvent` 对象的可观察流
   （会为后加入的订阅者重放）
 
-## 受保护方法
+## 受保护方法 {#protected-methods}
 
 这些方法供子类实现或扩展：
 
@@ -224,7 +224,7 @@ protected apply(input: RunAgentInput): ApplyEvents
 protected prepareRunAgentInput(parameters?: RunAgentParameters): RunAgentInput
 ```
 
-### onError() 与 onFinalize()
+### onError() 与 onFinalize() {#onerror-and-onfinalize}
 
 用于错误处理和清理操作的生命周期钩子。
 

@@ -9,11 +9,11 @@ description: >
 
 工具调用是 Agent 请求完成某件事。当该工具是应用在其[运行输入](../../basic/run-input/)中声明过的工具时，由应用执行它——这使工具调用成为协议人类参与循环（human-in-the-loop）的核心：Agent 提出，应用处置。
 
-## 用户交互模型
+## 用户交互模型 {#user-interaction-model}
 
 应用通常会在工具调用流式传输时将其呈现出来——一张标明工具名称、参数逐渐填充的卡片——并且对于有副作用的工具，在执行前询问用户。协议不强制任何特定的交互模型，但请参见下文的[安全考量](#security-considerations)。
 
-## 事件
+## 事件 {#events}
 
 工具调用遵循[流式模式](../../basic/patterns/streaming/)，通过 `toolCallId` 匹配。
 
@@ -64,7 +64,7 @@ description: >
 
 结果 MAY 在其调用所在的同一次运行中到达——即由 Agent 执行的工具——也可能根本不在流中出现：由客户端执行的工具，其结果会作为下一次运行输入中的一条工具消息返回给生产者。
 
-#### 结果内容
+#### 结果内容 {#result-content}
 
 `content` MUST 是字符串，或 [`ContentPart`](../../schema/#contentpart) 的有序列表——与[用户消息](../../basic/run-input/#messages)携带的部件相同：`text`、`image`、`audio`、`video` 和 `document`，每个媒体部件都带有一个 `source`，可以是内联数据、URL 或[提供商文件句柄](../../basic/run-input/#provider-file-handles)。该事件生成的工具消息具有完全相同的形状，因此结果可以原样进入下一次运行的 `messages`。
 
@@ -91,7 +91,7 @@ description: >
 * 只能持有字符串的消费者——渲染器、存储、旧式桥接——会把部件列表渲染为其 `text` 部件按顺序拼接，并忽略其余部分。这样做是有损的，SHOULD 予以宣告，正如任何降级一样（[版本管理](../../basic/versioning/)）。
 * 内容部件出现之前的对端不发送 `protocolVersion`；知道自己在与这样的对端通信的生产者，MAY 在发出结果前以同样的方式扁平化它，并且当扁平化丢弃了某个部件时 MUST 发出警告。它 MUST NOT 在被丢弃部件的位置放入占位符：降级是重塑，而不是凭空创造。
 
-## 前端工具
+## 前端工具 {#frontend-tools}
 
 [运行输入](../../basic/run-input/#tools)中的 `tools` 列表属于应用：Agent 提出调用，应用执行它。协议没有从消费者到生产者的运行中途通道，因此答案只能跨越运行边界——这决定了往返的形态：
 
@@ -108,7 +108,7 @@ description: >
 
 生产者 SHOULD 只调用已声明列表中的前端工具；命名输入未声明工具的一次调用本身并不构成协议违规——如何处理它由消费者决定。生产者自己的工具在 Agent 侧执行，从不需要声明，并通过 `TOOL_CALL_RESULT` 在流内应答。
 
-## 消息流程
+## 消息流程 {#message-flow}
 
 由客户端执行的工具跨越两次运行：
 
@@ -125,17 +125,17 @@ sequenceDiagram
     Application->>Agent: 下一次 RunAgentInput（messages 包含工具结果）
 ```
 
-## 数据类型
+## 数据类型 {#data-types}
 
 事件形状由[模式参考](../../schema/)定义：[`ToolCallStartEvent`](../../schema/#toolcallstartevent)、[`ToolCallArgsEvent`](../../schema/#toolcallargsevent)、[`ToolCallEndEvent`](../../schema/#toolcallendevent)、[`ToolCallChunkEvent`](../../schema/#toolcallchunkevent)、[`ToolCallResultEvent`](../../schema/#toolcallresultevent)。在对话历史中，调用以 [`AssistantMessage`](../../schema/#assistantmessage) 上的 [`ToolCall`](../../schema/#toolcall) 形式出现，结果则以 [`ToolMessage`](../../schema/#toolmessage) 形式出现，其内容是字符串或 [`ContentPart`](../../schema/#contentpart) 的列表。声明的工具是 [`RunAgentInput`](../../schema/#runagentinput) 上的 [`Tool`](../../schema/#tool) 对象。
 
 这些部件按它们是什么来命名——`TextPart`、`ImagePart`——而不是按它们传输的方向命名，因为同一个部件既会在用户消息中进入模型，也会在工具结果中从流中输出。`ReasoningPart`、`ToolCallPart` 和 `AssistantPart` 这些名称保留给后续的次版本，届时助手消息也会携带部件；目前没有任何内容定义它们，生产者 MUST NOT 发出它们。
 
-## 错误处理
+## 错误处理 {#error-handling}
 
 [流式模式](../../basic/patterns/streaming/)的序列规则原样适用：继续或关闭一个未打开的调用，或重新开启一个已打开的调用，都是致命的。运行结束时仍有调用保持打开，是违规。
 
-## 安全考量
+## 安全考量 {#security-considerations}
 
 工具调用是协议最大的攻击面，因为它们把模型输出变成了行动。
 

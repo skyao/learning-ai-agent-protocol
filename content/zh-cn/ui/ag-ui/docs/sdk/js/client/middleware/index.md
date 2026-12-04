@@ -9,7 +9,7 @@ description: >
 
 > 面向 AG-UI Agent 的事件流转换与过滤
 
-## 中间件
+## 中间件 {#middleware}
 
 `@ag-ui/client` 中的中间件系统提供了一种强大的方式，用于转换、过滤和增强流经 Agent 的事件流。中间件可以拦截和修改事件、添加日志、实现认证、过滤工具调用等等。
 
@@ -29,7 +29,7 @@ import { Observable } from "rxjs"
 
 下面的示例假定已导入相关的 RxJS 操作符/工具（`map`、`tap`、`filter`、`finalize`、`catchError`、`switchMap`、`timer`、`of` 等）。
 
-## 类型
+## 类型 {#types}
 
 ### MiddlewareFunction
 
@@ -76,11 +76,11 @@ abstract class Middleware {
 * `runNext()` 运行 `next.run(...)`，并把分块事件规范化为完整的 `TEXT_MESSAGE_*` / `TOOL_CALL_*` 序列。
 * `runNextWithState()` 做同样的事，并在每个事件应用后额外提供累积的 `messages` 和 `state`。
 
-## 基于函数的中间件
+## 基于函数的中间件 {#function-based-middleware}
 
 创建中间件最简单的方式是使用函数。函数中间件非常适合无状态转换。
 
-### 基本示例
+### 基本示例 {#basic-example}
 
 ```typescript
 const loggingMiddleware: MiddlewareFunction = (input, next) => {
@@ -95,7 +95,7 @@ const loggingMiddleware: MiddlewareFunction = (input, next) => {
 agent.use(loggingMiddleware)
 ```
 
-### 转换事件
+### 转换事件 {#transforming-events}
 
 ```typescript
 const timestampMiddleware: MiddlewareFunction = (input, next) => {
@@ -113,7 +113,7 @@ const timestampMiddleware: MiddlewareFunction = (input, next) => {
 }
 ```
 
-### 错误处理
+### 错误处理 {#error-handling}
 
 ```typescript
 const errorMiddleware: MiddlewareFunction = (input, next) => {
@@ -131,11 +131,11 @@ const errorMiddleware: MiddlewareFunction = (input, next) => {
 }
 ```
 
-## 基于类的中间件
+## 基于类的中间件 {#class-based-middleware}
 
 对于有状态操作或复杂逻辑，请扩展 `Middleware` 类。
 
-### 基本实现
+### 基本实现 {#basic-implementation}
 
 ```typescript
 class CounterMiddleware extends Middleware {
@@ -159,7 +159,7 @@ class CounterMiddleware extends Middleware {
 agent.use(new CounterMiddleware())
 ```
 
-### 基于配置的中间件
+### 基于配置的中间件 {#configuration-based-middleware}
 
 ```typescript
 class AuthMiddleware extends Middleware {
@@ -191,7 +191,7 @@ const apiKey = process.env.API_KEY ?? ""
 agent.use(new AuthMiddleware(apiKey))
 ```
 
-## 累加器辅助方法（类中间件）
+## 累加器辅助方法（类中间件） {#accumulator-helpers-class-middleware}
 
 类中间件可以使用 `Middleware` 提供的辅助方法，以处理规范化事件和累积状态。
 
@@ -222,7 +222,7 @@ class MetricsWithStateMiddleware extends Middleware {
 }
 ```
 
-## 内置中间件
+## 内置中间件 {#built-in-middleware}
 
 ### FilterToolCallsMiddleware
 
@@ -234,7 +234,7 @@ class MetricsWithStateMiddleware extends Middleware {
 import { FilterToolCallsMiddleware } from "@ag-ui/client"
 ```
 
-#### 配置
+#### 配置 {#configuration}
 
 ```typescript
 type FilterToolCallsConfig =
@@ -242,7 +242,7 @@ type FilterToolCallsConfig =
   | { disallowedToolCalls: string[]; allowedToolCalls?: never }
 ```
 
-#### 允许特定工具
+#### 允许特定工具 {#allow-specific-tools}
 
 ```typescript
 const allowFilter = new FilterToolCallsMiddleware({
@@ -252,7 +252,7 @@ const allowFilter = new FilterToolCallsMiddleware({
 agent.use(allowFilter)
 ```
 
-#### 阻止特定工具
+#### 阻止特定工具 {#block-specific-tools}
 
 ```typescript
 const blockFilter = new FilterToolCallsMiddleware({
@@ -264,9 +264,9 @@ agent.use(blockFilter)
 
 你必须且只能指定 `allowedToolCalls` 或 `disallowedToolCalls` 之一。如果同时提供或都不提供，构造函数会抛出异常。
 
-## 中间件模式
+## 中间件模式 {#middleware-patterns}
 
-### 计时中间件
+### 计时中间件 {#timing-middleware}
 
 ```typescript
 const timingMiddleware: MiddlewareFunction = (input, next) => {
@@ -281,7 +281,7 @@ const timingMiddleware: MiddlewareFunction = (input, next) => {
 }
 ```
 
-### 速率限制
+### 速率限制 {#rate-limiting}
 
 ```typescript
 class RateLimitMiddleware extends Middleware {
@@ -316,7 +316,7 @@ agent.use(new RateLimitMiddleware(1000))
 
 其他常见模式包括重试逻辑和响应缓存。
 
-## 链式组合中间件
+## 链式组合中间件 {#chaining-middleware}
 
 多个中间件可以组合起来，构建精密的处理管道。
 
@@ -331,9 +331,9 @@ agent.use(logger, auth, filter)
 // logger → auth → filter → agent → filter → auth → logger
 ```
 
-## 高级用法
+## 高级用法 {#advanced-usage}
 
-### 条件中间件
+### 条件中间件 {#conditional-middleware}
 
 ```typescript
 const debugMiddleware: MiddlewareFunction = (input, next) => {
@@ -351,11 +351,11 @@ const debugMiddleware: MiddlewareFunction = (input, next) => {
 }
 ```
 
-## 生命周期说明
+## 生命周期说明 {#lifecycle-notes}
 
 通过 `agent.use(...)` 添加的中间件在 `runAgent()` 中运行（以及旧版桥接路径）。`connectAgent()` 目前直接调用 `connect()`，不会运行中间件。
 
-## 最佳实践
+## 最佳实践 {#best-practices}
 
 1. **单一职责**：每个中间件应只关注一个关注点
 2. **错误处理**：始终优雅地处理错误，并考虑恢复策略
@@ -364,7 +364,7 @@ const debugMiddleware: MiddlewareFunction = (input, next) => {
 5. **测试**：为每个中间件独立编写单元测试
 6. **文档**：记录中间件的行为和副作用
 
-## TypeScript 支持
+## TypeScript 支持 {#typescript-support}
 
 中间件系统具有完整的类型定义，可提供出色的 IDE 支持：
 

@@ -20,7 +20,7 @@ description: >
 [处理模型](../processing/)在每种
 绑定上都相同。
 
-## 绑定契约
+## 绑定契约 {#the-binding-contract}
 
 绑定必须提供：
 
@@ -43,7 +43,7 @@ description: >
 AG-UI 不定义凭据，绑定携带其通道所用的任何东西（HTTP 认证、
 环境中的进程身份，或者什么都不用）。
 
-## 标准绑定
+## 标准绑定 {#standard-bindings}
 
 1. [HTTP + Server-Sent Events](./http-sse/)：运行
    输入是一个 HTTP POST；事件以携带 JSON 的 SSE 帧流式返回。
@@ -54,7 +54,7 @@ AG-UI 不定义凭据，绑定携带其通道所用的任何东西（HTTP 认证
 编码上不同，由内容协商选择。使用 HTTP 的实现
 必须支持 SSE 绑定；protobuf 绑定是可选的。
 
-## 截断
+## 截断 {#truncation}
 
 流在没有终止事件的情况下结束的消费者遇到的是被截断的运行：生产者
 可能仍在继续，但该消费者永远看不到其余内容。被
@@ -64,7 +64,7 @@ AG-UI 不定义凭据，绑定携带其通道所用的任何东西（HTTP 认证
 失败——由消费者自行决定；重新运行是一次带有新
 `runId` 的新运行。
 
-## 自定义传输
+## 自定义传输 {#custom-transports}
 
 实现可以通过其他通道承载 AG-UI——WebSocket、消息
 总线、进程内管道。自定义传输必须保留事件模型、

@@ -17,7 +17,7 @@ Agent User Interaction Protocol SDK 采用流式、基于事件的架构，并�
 npm install @ag-ui/core
 ```
 
-## 类型
+## 类型 {#types}
 
 表示系统构建块的核心数据结构：
 
@@ -31,7 +31,7 @@ npm install @ag-ui/core
 >
 > @ag-ui/core 包中所有类型的完整文档
 
-## 事件
+## 事件 {#events}
 
 驱动 Agent 与前端之间通信的事件：
 

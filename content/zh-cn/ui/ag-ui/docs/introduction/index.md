@@ -7,7 +7,7 @@ description: >
   AG-UI 是一个开放、轻量、基于事件的协议，用于标准化 AI Agent 与面向用户的应用之间的连接。
 ---
 
-## Agent–User 交互（AG-UI）协议
+## Agent–User 交互（AG-UI）协议 {#the-agentuser-interaction-ag-ui-protocol}
 
 AG-UI 是一个**开放**、**轻量**、**基于事件**的协议，用于标准化 AI Agent 与面向用户的应用之间的连接方式。
 
@@ -19,7 +19,7 @@ AG-UI 被设计为面向用户的应用与任意 Agent 后端之间的通用双�
 
 ***
 
-## Agent 协议
+## Agent 协议 {#agentic-protocols}
 
 > [!NOTE]
 >
@@ -35,7 +35,7 @@ AG-UI 是三种重要的开放 [Agent 协议](../agentic-protocols/)之一。
 
 ***
 
-## 构建模块（现状与规划）
+## 构建模块（现状与规划） {#building-blocks-today-upcoming}
 
 流式聊天
 
@@ -91,11 +91,11 @@ Agent 操控
 
 ***
 
-## 为什么 Agent 应用需要 AG-UI
+## 为什么 Agent 应用需要 AG-UI {#why-agentic-apps-need-ag-ui}
 
 Agent 应用打破了前 Agent 时代主导前后端开发的简单请求/响应模型：客户端发出请求，服务端返回数据，客户端渲染数据，交互结束。
 
-#### 面向用户的 Agent 有哪些要求
+#### 面向用户的 Agent 有哪些要求 {#the-requirements-of-userfacing-agents}
 
 虽然 Agent 本质上只是软件，但它们表现出一些特性，使得通过传统 REST/GraphQL API 来提供服务颇具挑战：
 
@@ -109,7 +109,7 @@ AG-UI 是一个基于事件的协议，支持 Agent 前端与后端之间的动�
 
 ***
 
-## AG-UI 实践
+## AG-UI 实践 {#ag-ui-in-action}
 
 <video width="100%" height="auto" autoPlay muted loop controls>
   <source src="https://mintcdn.com/tawkitai/3646SYYoMG8sZMDf/videos/Dojo-overview.mp4?fit=max&auto=format&n=3646SYYoMG8sZMDf&q=85&s=0b26be27024fa21fcadace432f310d64" type="video/mp4" />
@@ -121,26 +121,26 @@ AG-UI 是一个基于事件的协议，支持 Agent 前端与后端之间的动�
 
 ***
 
-## 支持的集成
+## 支持的集成 {#supported-integrations}
 
 AG-UI 诞生于 CopilotKit 与 LangChain、CrewAI 的初始**合作**——并将极受欢迎的 Agent-用户交互基础设施带给了更广泛的 Agent 生态。
 
 **一方（1st party）** = 内置 AG-UI 并提供指导文档的平台。
 
-### 直连 LLM
+### 直连 LLM {#direct-to-llm}
 
 | 框架 | 状态 | AG-UI 资源 |
 | :- | - | - |
 | Direct to LLM | 已支持 | [文档](https://docs.copilotkit.ai/direct-to-llm) |
 
-### Agent 框架 - 合作伙伴
+### Agent 框架 - 合作伙伴 {#agent-framework---partnerships}
 
 | 框架 | 状态 | AG-UI 资源 |
 | :- | - | - |
 | [LangChain](https://www.langchain.com/langgraph) | 已支持 | [文档](https://docs.copilotkit.ai/langgraph/)、[演示](https://dojo.ag-ui.com/langgraph-fastapi/feature/shared_state) |
 | [CrewAI](https://crewai.com/) | 已支持 | [文档](https://docs.copilotkit.ai/crewai-flows)、[演示](https://dojo.ag-ui.com/crewai/feature/shared_state) |
 
-### Agent 框架 - 一方支持
+### Agent 框架 - 一方支持 {#agent-framework---1st-party}
 
 | 框架 | 状态 | AG-UI 资源 |
 | :- | - | - |
@@ -157,7 +157,7 @@ AG-UI 诞生于 CopilotKit 与 LangChain、CrewAI 的初始**合作**——并�
 | [AG2](https://ag2.ai/) | 已支持 | [文档](https://docs.copilotkit.ai/ag2/) [演示](https://dojo.ag-ui.com/ag2/feature/shared_state) |
 | [AWS Bedrock Agents](https://aws.amazon.com/bedrock/agents/) | 进行中 | – |
 
-### Agent 框架 - 社区
+### Agent 框架 - 社区 {#agent-framework---community}
 
 | 框架 | 状态 | AG-UI 资源 |
 | :- | - | - |
@@ -168,32 +168,32 @@ AG-UI 诞生于 CopilotKit 与 LangChain、CrewAI 的初始**合作**——并�
 | [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) | 已支持 | [集成](https://github.com/ag-ui-protocol/ag-ui/tree/main/integrations/openai-agents)、[演示](https://dojo.ag-ui.com/openai-agents-python/feature/tool_based_generative_ui) |
 | [Cloudflare Agents](https://developers.cloudflare.com/agents/) | 已支持 | [集成](https://github.com/ag-ui-protocol/ag-ui/tree/main/integrations/community/cloudflare-agents) |
 
-### Agent 交互协议
+### Agent 交互协议 {#agent-interaction-protocols}
 
 | 协议 | 状态 | AG-UI 资源 | 集成方式 |
 | :- | - | - | - |
 | [A2A Middleware](https://a2a-protocol.org/) | 已支持 | [文档](https://docs.copilotkit.ai/a2a-protocol) | 合作伙伴 |
 
-### 基础设施 / 部署
+### 基础设施 / 部署 {#infrastructure-deployment}
 
 | 平台 | 状态 | AG-UI 资源 | 集成方式 |
 | :- | - | - | - |
 | [Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) | 已支持 | [文档](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-agui.html) | 一方支持 |
 
-### 规范（标准）
+### 规范（标准） {#specification-standard}
 
 | 框架 | 状态 | AG-UI 资源 |
 | :- | - | - |
 | [Oracle Agent Spec](http://oracle.github.io/agent-spec/) | 已支持 | [文档](https://go.copilotkit.ai/copilotkit-oracle-docs)、[演示](https://dojo.ag-ui.com/agent-spec-langgraph/feature/tool_based_generative_ui) |
 
-### 生成式 UI
+### 生成式 UI {#generative-ui}
 
 | 框架 | 状态 | AG-UI 资源 |
 | :- | - | - |
 | [A2UI](https://github.com/google/A2UI) | 已支持 | [文档](../concepts/generative-ui-specs/) |
 | [MCP Apps](https://blog.modelcontextprotocol.io/posts/2025-11-21-mcp-apps/) | 已支持 | [文档](https://docs.copilotkit.ai/generative-ui-specs/mcp-apps) |
 
-### SDK
+### SDK {#sdks}
 
 | SDK | 状态 | AG-UI 资源 | 集成方式 |
 | :- | - | - | - |
@@ -209,7 +209,7 @@ AG-UI 诞生于 CopilotKit 与 LangChain、CrewAI 的初始**合作**——并�
 | [Flowise]() | 进行中 | [GitHub 源码](https://github.com/ag-ui-protocol/ag-ui/issues/367) | 社区 |
 | [Langflow]() | 进行中 | [GitHub 源码](https://github.com/ag-ui-protocol/ag-ui/issues/366) | 社区 |
 
-### 客户端
+### 客户端 {#clients}
 
 | 客户端 | 状态 | AG-UI 资源 | 集成方式 |
 | :- | - | - | - |
@@ -227,7 +227,7 @@ AG-UI 客户端不一定是 Web 应用。该协议描述的是事件流而非渲
 
 ***
 
-## 快速开始
+## 快速开始 {#quick-start}
 
 选择适合你需求的路径：
 
@@ -243,7 +243,7 @@ AG-UI 客户端不一定是 Web 应用。该协议描述的是事件流而非渲
 >
 > 为 AG-UI 兼容 Agent 构建新的客户端（Web、移动端、Slack、消息平台等）。
 
-## 探索 AG-UI
+## 探索 AG-UI {#explore-ag-ui}
 
 深入了解 AG-UI 的核心概念与能力：
 
@@ -255,7 +255,7 @@ AG-UI 客户端不一定是 Web 应用。该协议描述的是事件流而非渲
 >
 > 了解 AG-UI 的事件驱动协议
 
-## 资源
+## 资源 {#resources}
 
 探索指南、工具和集成，帮助你构建、优化和扩展 AG-UI 实现。这些资源涵盖了从实际开发工作流到调试技巧的方方面面。
 
@@ -267,11 +267,11 @@ AG-UI 客户端不一定是 Web 应用。该协议描述的是事件流而非渲
 >
 > 解决使用 AG-UI 服务端和客户端时的常见问题
 
-## 贡献
+## 贡献 {#contributing}
 
 想要贡献？请查看我们的[贡献指南](../development/contributing/)，了解如何帮助改进 AG-UI。
 
-## 支持与反馈
+## 支持与反馈 {#support-and-feedback}
 
 获取帮助或提供反馈的方式如下：
 

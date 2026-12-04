@@ -23,7 +23,7 @@ Agent 的状态、活动的内容、对话本身。
 `ACTIVITY_DELTA`）。本页说明它们共享的内容；各族页面说明
 各自替换和修正什么。
 
-## 快照
+## 快照 {#snapshots}
 
 快照携带完整的值。消费者必须用快照的内容替换自己的副本——
 快照不是合并——除非快照本身通过其族定义的某个字段
@@ -36,7 +36,7 @@ Agent 的状态、活动的内容、对话本身。
 在增量无法表达的内容之后，或在继续旧线程的
 运行开始时。
 
-## 增量
+## 增量 {#deltas}
 
 增量修正当前值，表示为
 [RFC 6902](https://datatracker.ietf.org/doc/html/rfc6902) JSON Patch：一个按顺序原子应用的操作数组——如果任何操作失败，
@@ -53,7 +53,7 @@ Agent 的状态、活动的内容、对话本身。
   RFC 6902 未定义的成员是协议合法材料，
   [处理模型](../../processing/)不得剥离。
 
-## 当补丁无法应用时
+## 当补丁无法应用时 {#when-a-patch-does-not-apply}
 
 结构有效并不意味着补丁可以应用：一个格式良好的操作可能
 指向不存在的路径，而 RFC 6902 把这一点留给应用者。
@@ -78,7 +78,7 @@ Agent 的状态、活动的内容、对话本身。
 消费者必须采纳下一个快照，而不管它在之前跳过了什么——
 正是这一点使恢复成为可能。
 
-## 消息流
+## 消息流 {#message-flow}
 
 ```mermaid
 sequenceDiagram
@@ -92,7 +92,7 @@ sequenceDiagram
     Producer->>Consumer: STATE_SNAPSHOT（重新同步）
 ```
 
-## 数据类型
+## 数据类型 {#data-types}
 
 补丁的形状——[`JsonPatch`](../../../schema/#jsonpatch)、它的操作、[`JsonPointer`](../../../schema/#jsonpointer)——由
 [模式参考](../../../schema/)参照 RFC 6902 定义。

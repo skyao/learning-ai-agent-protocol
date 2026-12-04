@@ -15,20 +15,20 @@ description: >
 
 推理是模型在作答之前思考的内容。生产者将其流式传输，好让 UI 展示进行中的工作，并且在提供商把真正的思维链保持私密之处，携带一个加密产物，由消费者存储并返回，而无法读取其内容。
 
-## 用户交互模型
+## 用户交互模型 {#user-interaction-model}
 
 推理通常与对话分开渲染——默认折叠，以思考的样式呈现。协议不强制任何呈现方式；消费者 MAY 完全隐藏推理。
 
-## 事件
+## 事件 {#events}
 
-### 区间：`REASONING_START` 与 `REASONING_END`
+### 区间：`REASONING_START` 与 `REASONING_END` {#spans-reasoning_start-and-reasoning_end}
 
 一个推理区间括住一段思考，由 `REASONING_START` 开启、`REASONING_END` 关闭，通过 `messageId` 匹配。一个区间 MAY 包含多条推理消息。
 
 * 生产者 MUST NOT 开启一个 `messageId` 已经开启的区间，MUST 在运行结束之前关闭它开启的每个区间，并且 MUST NOT 关闭它没有开启的区间。
 * 区间的标识符不构成任何命名空间：区间内的推理消息携带它们自己的 `messageId`。
 
-### 推理消息
+### 推理消息 {#reasoning-messages}
 
 推理消息遵循[流式模式](../../basic/patterns/streaming/)：
 `REASONING_MESSAGE_START` 开启一条（其 `role` 固定为 `reasoning`），`REASONING_MESSAGE_CONTENT` 扩展它，`REASONING_MESSAGE_END` 关闭它，全部通过 `messageId` 匹配——而 `REASONING_MESSAGE_CHUNK` 是紧凑写法，其首个分块 MUST 携带 `messageId`。该模式的规则与文本消息完全一样地适用。
@@ -66,7 +66,7 @@ description: >
 
 该事件是独立事件：它不开启任何东西、不关闭任何东西，并且 MAY 出现在已开启运行内的任何位置，尽管按惯例它到达于捕获其思考的那个区间之内。
 
-## 消息流
+## 消息流 {#message-flow}
 
 ```mermaid
 sequenceDiagram
@@ -82,20 +82,20 @@ sequenceDiagram
     Note over Client: 存储 msg-9 及其加密值，<br/>在下一次运行的输入中返回两者
 ```
 
-## 数据类型
+## 数据类型 {#data-types}
 
 事件形状由[模式参考](../../schema/)定义：
 [`ReasoningStartEvent`](../../schema/#reasoningstartevent)、[`ReasoningEndEvent`](../../schema/#reasoningendevent)、[`ReasoningMessageStartEvent`](../../schema/#reasoningmessagestartevent)、
 [`ReasoningMessageContentEvent`](../../schema/#reasoningmessagecontentevent)、[`ReasoningMessageEndEvent`](../../schema/#reasoningmessageendevent)、
 [`ReasoningMessageChunkEvent`](../../schema/#reasoningmessagechunkevent)、[`ReasoningEncryptedValueEvent`](../../schema/#reasoningencryptedvalueevent)。在对话历史中，推理消息是 [`ReasoningMessage`](../../schema/#reasoningmessage)。
 
-## 错误处理
+## 错误处理 {#error-handling}
 
 `entityId` 未指名消费者所知任何东西的 `REASONING_ENCRYPTED_VALUE` 无法存储到它所属的位置；消费者 SHOULD 警告并 MAY 丢弃它，并且 MUST NOT 因此使运行失败。
 
 格式错误的推理事件——缺少必需字段、`subtype` 不是字符串——是格式错误的已知值，与其他任何情况一样致命。`subtype` 是模式未命名的字符串则不同：它属于无法识别的材料——在此消费者发布之后新增的成员——[处理模型](../../basic/processing/)会伴随警告将其剥离，若它位于必需位置，则会把携带它的事件整个移除。
 
-## 安全考虑
+## 安全考虑 {#security-considerations}
 
 推理内容通常包含生产者选择不在答案中说出的材料。消费者 SHOULD 以与对话相同的保密级别对待它，并且 MUST NOT 将 `encryptedValue` 提供给除了发出它的生产者之外的任何东西——它是用于恢复上下文的能力，而不是供应用使用的数据。
 

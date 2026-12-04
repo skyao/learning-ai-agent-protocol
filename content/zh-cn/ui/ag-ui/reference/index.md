@@ -2,7 +2,7 @@
 title: "AG-UI 参考资料"
 linkTitle: "参考资料"
 weight: 100
-date: 2026-12-01
+date: 2026-12-04
 description: >
   AG-UI 官方文档、规范、仓库和相关文章
 ---
@@ -15,6 +15,10 @@ description: >
 - 规范：[Spec draft（1.1 草案）](https://docs.ag-ui.com/spec/draft)，JSON Schema 为结构的权威定义
 - SDK 类型：[JS Core Types](https://docs.ag-ui.com/sdk/js/core/types)
 - 仓库：[ag-ui-protocol/ag-ui](https://github.com/ag-ui-protocol/ag-ui)
+- 规范源文件：仓库 [`spec/`](https://github.com/ag-ui-protocol/ag-ui/tree/main/spec)，含 `1.0/schema.json`、`draft/schema.json`、一致性测试的 `fixtures/` 和测试套件，以及 `RECONCILIATION.md`（TypeScript、Python、.NET 各 SDK 与 Schema 在字段必填与否上的对照，自动生成）
+  - Schema 的原则是"**对象精确、接收方宽容**"：每个对象都是封闭的（`unevaluatedProperties: false`），多一个字段就校验失败；跨版本兼容交给接收方，SDK 遇到不认识的字段时剥掉并警告，而不是拒绝整个流。所以用现成的校验器校验线上流量只能做同版本的一致性检查，要用不旧于生产方的 Schema 版本
+  - 每个定义都有锚点，可以单独引用，如 `https://ag-ui.com/spec/1.0/schema.json#RunAgentInput`
+- 弃用清单：[DEPRECATIONS.md](https://github.com/ag-ui-protocol/ag-ui/blob/main/DEPRECATIONS.md)，0.x 兼容层及其到期时间（2027-09-17）
 - 在线演示：[AG-UI Dojo](https://dojo.ag-ui.com/)
 
 ## 平台与框架

@@ -9,7 +9,7 @@ description: >
 
 消费者发送一个 [`RunAgentInput`](../../basic/run-input/)；生产者以携带一次或多次运行的事件流作答——所请求的那次运行，前面可能还有重放的历史。本页说明一次运行何时开始与结束，以及这些边界意味着什么；运行*内部*的排序规则属于[事件模式](../../basic/patterns/)。
 
-## 运行
+## 运行 {#the-run}
 
 流 MUST 以 `RUN_STARTED` 或 `RUN_ERROR` 开始。生产者 MUST NOT 先发出任何其他事件，消费者 MUST 把以任何其他事件开头的流视为协议违规。之所以允许 `RUN_ERROR` 首先出现，是因为运行可能在开始之前就失败——一个无法到达 Agent 的传输有失败要报告，却没有可供报告该失败的运行。
 
@@ -43,7 +43,7 @@ stateDiagram-v2
 >
 > 这限定了 outcome 集合能有用增长的范围。在后续版本中添加的终止状态会以一次成功运行的形式到达较旧的消费者，因此一个需要较旧消费者*注意到*新结束方式的版本，不能只通过 `outcome` 来表达——它需要一个那些消费者已视为有意义的载体。这也是下文的取消 outcome 在 1.0 中就被命名、而不是留待以后的原因：如果之后才添加，一次被取消的运行会以已完成运行的形式到达每一个 1.0 消费者。
 
-### 被取消的运行
+### 被取消的运行 {#cancelled-runs}
 
 一次运行可以在完成前被有意停止——由它为之运行的人、由应用自己的代码、由生产者强制执行的某个限制。它没有失败，也不是在等待任何东西，但它同样没有完成，而无法把它与已完成运行区分开的消费者会把部分工作呈现为全部。取消 outcome 命名了这种结束。
 
@@ -61,7 +61,7 @@ stateDiagram-v2
 
 `RUN_ERROR` 是一个格式良好的事件：生产者是在报告自己的失败，而不是发送消费者应当拒绝的内容。把一次运行视为失败，意味着消费者 MUST 向应用代码呈现该失败，并且 MUST NOT 把该运行报告为已成功。它并不规定如何呈现——启动该运行的那个调用是抛出异常、以失败结果解析，还是通过回调报告，都是实现自己的事，两个符合规范的消费者可以有所不同。
 
-### Token 用量
+### Token 用量 {#token-usage}
 
 `RUN_FINISHED` 和 `RUN_ERROR` 上的 `usage` 报告该运行的模型调用所耗费的用量，每个提供商和模型一个 [`TokenUsage`](../../schema/#tokenusage) 条目。提供商的计数方式各不相同——一家把缓存的提示 token 折算进输入计数，另一家把它与输入计数并列报告，第三家把推理 token 与其余输出分开报告——因此协议固定一种核算方式，由生产者换算进去。每个计数要么是一个总量，要么是其中被命名的部分：
 
@@ -78,7 +78,7 @@ stateDiagram-v2
 
 在这种核算方式下，只需要总量的消费者会对各条目与各次运行的 `totalTokens` 求和，而计算成本的消费者则拥有按各自费率对缓存读取、缓存写入和推理定价所需的每个部分，且不会对其中任何一项重复计数。
 
-### 运行关闭之后
+### 运行关闭之后 {#after-a-run-closes}
 
 一次运行以 `RUN_FINISHED` 或 `RUN_ERROR` 结束，之后它便关闭了。一旦运行关闭：
 
@@ -89,7 +89,7 @@ stateDiagram-v2
 
 消费者 MUST 拒绝在运行关闭之后到达的任何其他事件。
 
-### 一个流上的多次运行
+### 一个流上的多次运行 {#several-runs-on-one-stream}
 
 单条流 MAY 依次携带多次运行——重放的线程是常见情形。生产者 MUST 在开启下一次运行之前关闭当前运行：在一次运行仍处于活动状态时发出 `RUN_STARTED` 是违规。
 
@@ -97,7 +97,7 @@ stateDiagram-v2
 
 运行范围的跟踪——打开的消息、打开的工具调用、打开的步骤、活动的子代理——不会跨越边界：`RUN_FINISHED` 要求该运行所开启的一切都已关闭，而 `RUN_ERROR` 会随运行一起结束任何仍处于打开状态的东西。新运行开始时没有任何东西处于打开状态。
 
-## 步骤
+## 步骤 {#steps}
 
 步骤标记运行的各个阶段，供展示进度的 UI 使用。`STEP_STARTED` 开启一个步骤，`STEP_FINISHED` 关闭它，通过 `stepName` 匹配。
 
@@ -105,11 +105,11 @@ stateDiagram-v2
 * 生产者开启的每个步骤 MUST 在运行结束之前关闭。
 * 步骤 MAY 相互重叠，也可以与运行中的任何其他内容重叠；步骤是覆盖流中一段区间的标签，而不是容器。
 
-## 数据类型
+## 数据类型 {#data-types}
 
 事件形状由[模式参考](../../schema/)定义：[`RunStartedEvent`](../../schema/#runstartedevent)、[`RunFinishedEvent`](../../schema/#runfinishedevent)（连同 [`RunFinishedOutcome`](../../schema/#runfinishedoutcome)）、[`RunErrorEvent`](../../schema/#runerrorevent)、[`StepStartedEvent`](../../schema/#stepstartedevent)、[`StepFinishedEvent`](../../schema/#stepfinishedevent) 以及 [`TokenUsage`](../../schema/#tokenusage)。
 
-## 错误处理
+## 错误处理 {#error-handling}
 
 有两种不同的情况会让一次运行糟糕地结束，消费者要把它们区分开。
 

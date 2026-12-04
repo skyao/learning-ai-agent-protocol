@@ -11,7 +11,7 @@ description: >
 
 Agent User Interaction Protocol SDK 采用流式、基于事件的架构。事件是 Agent 与前端之间通信的基本单元。本节记录事件类型及其属性。
 
-## EventType 枚举
+## EventType 枚举 {#eventtype-enum}
 
 `EventType` 枚举定义了系统中所有可能的事件类型：
 
@@ -75,7 +75,7 @@ type BaseEvent = {
 使用 `@ag-ui/core` 中的 `mergeMetadata` 将事件元数据折叠进
 消息；参见[元数据](../../../../concepts/metadata/)。
 
-## 生命周期事件
+## 生命周期事件 {#lifecycle-events}
 
 这些事件表示 Agent 运行的生命周期。
 
@@ -203,7 +203,7 @@ type StepFinishedEvent = BaseEvent & {
 | - | - | - |
 | `stepName` | `string` | 步骤名称 |
 
-## 文本消息事件
+## 文本消息事件 {#text-message-events}
 
 这些事件表示会话中文本消息的生命周期。
 
@@ -280,7 +280,7 @@ type TextMessageChunkEvent = BaseEvent & {
   `TextMessageContent` 事件。当另一条消息开始或流完成时，
   会自动发出 `TextMessageEnd`。
 
-## 工具调用事件
+## 工具调用事件 {#tool-call-events}
 
 这些事件表示 Agent 发起工具调用的生命周期。
 
@@ -356,7 +356,7 @@ type ToolCallResultEvent = BaseEvent & {
 | `content` | `string` | 工具执行的实际结果/输出内容 |
 | `role` | `"tool"` (optional) | 可选的角色标识符，工具结果通常为 "tool" |
 
-## 状态管理事件
+## 状态管理事件 {#state-management-events}
 
 这些事件用于管理 Agent 状态。
 
@@ -445,7 +445,7 @@ type ActivityDeltaEvent = BaseEvent & {
 | `activityType` | `string` | 与最近一次快照对应的活动判别符 |
 | `patch` | `any[]` | 应用于结构化活动载荷的 JSON Patch 操作 |
 
-## 推理事件
+## 推理事件 {#reasoning-events}
 
 这些事件表示 Agent 内部推理/思考过程的生命周期。推理事件
 允许 Agent 将内部思考过程暴露给前端，创建以角色
@@ -577,7 +577,7 @@ type ReasoningEncryptedValueEvent = BaseEvent & {
 | `entityId` | `string` | 要附加该值的工具调用或消息的 ID |
 | `encryptedValue` | `string` | 要附加到实体的加密值 |
 
-## 子代理事件
+## 子代理事件 {#subagent-events}
 
 这些事件报告 Agent 将工作委派给了子 Agent，因此前端
 可以将输出归属到产生它的子代理。归属本身在大多数其他事件类型上
@@ -650,7 +650,7 @@ type SubagentErrorEvent = BaseEvent & {
 | `message` | `string` | 人类可读的错误消息 |
 | `code` | `string` | 可选的错误代码 |
 
-### 其他事件上的归属
+### 其他事件上的归属 {#attribution-on-other-events}
 
 大多数事件类型都接受一个可选的 `subagentRunId`。不带该字段的事件
 属于父 Agent，因此从不设置该字段的流，其行为与子代理出现之前
@@ -669,7 +669,7 @@ type SubagentErrorEvent = BaseEvent & {
 `onSubagentFinishedEvent` 和 `onSubagentErrorEvent` 直接响应
 这些生命周期事件。
 
-## 特殊事件
+## 特殊事件 {#special-events}
 
 ### RawEvent
 
@@ -705,14 +705,14 @@ type CustomEvent = BaseEvent & {
 | `name` | `string` | 自定义事件的名称 |
 | `value` | `any` | 与该事件关联的值 |
 
-## 已弃用事件
+## 已弃用事件 {#deprecated-events}
 
 > [!WARNING]
 >
 > `THINKING_*` 事件已弃用，并将在 1.0.0 版本中移除。
 > 新实现应改用 `REASONING_*` 事件。
 
-### 思考事件（已弃用）
+### 思考事件（已弃用） {#thinking-events-deprecated}
 
 以下事件类型已弃用：
 
@@ -726,7 +726,7 @@ type CustomEvent = BaseEvent & {
 
 详细的迁移指引参见[推理迁移](../../../../concepts/reasoning/#migration-from-thinking-events)。
 
-## 事件模式
+## 事件模式 {#event-schemas}
 
 SDK 使用 Zod 模式来校验事件：
 

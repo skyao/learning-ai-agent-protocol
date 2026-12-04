@@ -9,7 +9,7 @@ description: >
 
 Agent User Interaction Protocol 采用流式的事件驱动架构。事件是 Agent 与前端之间通信的基本单元，实现实时、结构化的交互。
 
-## 事件类型概览
+## 事件类型概览 {#event-types-overview}
 
 协议中的事件按用途分类：
 
@@ -24,7 +24,7 @@ Agent User Interaction Protocol 采用流式的事件驱动架构。事件是 Ag
 | 特殊事件 | 支持自定义功能 |
 | 草稿事件 | 开发中的拟议事件 |
 
-## 基础事件属性
+## 基础事件属性 {#base-event-properties}
 
 所有事件共享一组通用的基础属性：
 
@@ -35,7 +35,7 @@ Agent User Interaction Protocol 采用流式的事件驱动架构。事件是 Ag
 | `rawEvent` | 可选字段，若事件经过转换，保存原始事件数据 |
 | `metadata` | 可选的附加信息，附着在事件上 |
 
-### 元数据
+### 元数据 {#metadata}
 
 `metadata` 是一个可选的、按 key 开放的对象，用于向事件附加额外信息——token 用量、trace id、finish reason。它在基础事件上声明一次，因此每种事件类型都携带它。
 
@@ -45,7 +45,7 @@ Agent User Interaction Protocol 采用流式的事件驱动架构。事件是 Ag
 
 大多数事件还接受一个可选的 `subagentRunId`，用于标识产生该事件的子代理。没有该字段的事件属于父 Agent。见[子代理](../subagents/)。
 
-## 生命周期事件
+## 生命周期事件 {#lifecycle-events}
 
 这些事件表示一次 Agent 运行的生命周期。典型的 Agent 运行遵循可预测的模式：以 `RunStarted` 事件开始，中间可能包含多个可选的 `StepStarted`/`StepFinished` 对，并以 `RunFinished` 事件（成功）或 `RunError` 事件（失败）结束。
 
@@ -133,7 +133,7 @@ sequenceDiagram
 | - | - |
 | `stepName` | 步骤名称 |
 
-## 文本消息事件
+## 文本消息事件 {#text-message-events}
 
 这些事件表示对话中文本消息的生命周期。文本消息事件遵循流式模式，内容增量投递。一条消息以 `TextMessageStart` 事件开始，随后是一个或多个 `TextMessageContent` 事件，在文本分块可用时立即投递，最后以 `TextMessageEnd` 事件结束。
 
@@ -205,7 +205,7 @@ sequenceDiagram
 | `role` | 可选的发送者角色（"developer"、"system"、"assistant"、"user"） |
 | `delta` | 可选的消息文本内容 |
 
-## 工具调用事件
+## 工具调用事件 {#tool-call-events}
 
 这些事件表示 Agent 发起工具调用的生命周期。工具调用遵循与文本消息类似的流式模式。当 Agent 需要使用某个工具时，它会发出 `ToolCallStart` 事件，随后是一个或多个 `ToolCallArgs` 事件，流式传输传给该工具的参数，最后以 `ToolCallEnd` 事件结束。
 
@@ -295,7 +295,7 @@ sequenceDiagram
 | `parentMessageId` | 可选的父消息 ID |
 | `delta` | 可选的参数数据分块（通常是 JSON 片段） |
 
-## 状态管理事件
+## 状态管理事件 {#state-management-events}
 
 这些事件用于管理 Agent 状态并与前端同步。协议中的状态管理遵循高效的快照-增量模式：初始或低频发送完整的状态快照，而持续变化则使用增量更新。
 
@@ -362,7 +362,7 @@ sequenceDiagram
 
 这两种角色默认都属于客户端侧，因此省略它们是安全的。活动消息从不回传给 Agent——它们会被从 `RunAgentInput` 中剥离——而推理通常只以流式的 `Reasoning` 事件形式存在。既不跟踪二者的后端只需在快照中省略它们，客户端持有的内容不会丢失。
 
-## 活动事件
+## 活动事件 {#activity-events}
 
 活动事件暴露发生在聊天消息之间的、结构化的进行中活动更新。它们遵循与状态系统相同的快照/增量模式，使 UI 能够立即渲染完整的活动视图，然后在有新信息时增量更新。
 
@@ -393,7 +393,7 @@ sequenceDiagram
 
 活动增量应按顺序应用到此前已同步的活动内容上。如果应用检测到偏差，可以请求或发出新的 `ActivitySnapshot` 以重新同步。
 
-## 特殊事件
+## 特殊事件 {#special-events}
 
 特殊事件通过允许系统特定功能以及与外部系统集成，为协议提供了灵活性。这些事件不遵循其他事件类型的标准生命周期或流式模式，而是服务于专门用途。
 
@@ -419,7 +419,7 @@ sequenceDiagram
 | `name` | 自定义事件的名称 |
 | `value` | 与该事件关联的值 |
 
-## 推理事件
+## 推理事件 {#reasoning-events}
 
 推理事件支持 LLM 推理的可见性与连续性，在保持隐私的同时实现思维链推理。这些事件让 Agent 能够呈现推理信号（例如摘要），并支持加密推理条目跨轮次携带状态——尤其是在 `store:false` 或零数据保留策略下——而不暴露原始思维链。
 
@@ -524,7 +524,7 @@ sequenceDiagram
 * **消息推理**：将加密推理附加到 `AssistantMessage` 或 `ReasoningMessage`，为后续轮次保留上下文
 * **工具调用推理**：将加密推理附加到工具调用，记录 Agent 为何选择特定参数或如何解读结果
 
-## 子代理事件
+## 子代理事件 {#subagent-events}
 
 子代理事件让 Agent 能够报告它已将工作委派给子 Agent，从而使前端可以分辨哪段输出由哪个子代理产生。没有这些事件时，三个并发流式传输的子代理会以一个无法区分的流到达。
 
@@ -588,13 +588,13 @@ sequenceDiagram
 >
 > `StateSnapshot` 和 `StateDelta` 可以携带归属信息，但其归属是**来源标识，而非所有权**：它记录的是哪个子代理产生了该更新。状态仍然以运行为作用域，带归属的快照或增量会像无归属的一样应用到该运行唯一的那个状态文档上。不存在按子代理划分的状态。
 
-## 已废弃事件
+## 已废弃事件 {#deprecated-events}
 
 > [!WARNING]
 >
 > 以下事件已废弃，将在 1.0.0 版本中移除。请改用对应的推理事件。
 
-### Thinking 事件（已废弃）
+### Thinking 事件（已废弃） {#thinking-events-deprecated}
 
 `THINKING_*` 事件已由 `REASONING_*` 事件取代：
 
@@ -608,11 +608,11 @@ sequenceDiagram
 
 详细的迁移指引见[推理迁移](../reasoning/#migration-from-thinking-events)。
 
-## 草稿事件
+## 草稿事件 {#draft-events}
 
 这些事件目前处于草稿状态，最终确定前可能发生变化。它们代表正在积极开发和讨论中的协议扩展提议。
 
-### Meta 事件
+### Meta 事件 {#meta-events}
 
 草稿
 
@@ -629,7 +629,7 @@ Meta 事件提供独立于 Agent 运行的注解和信号，例如用户反馈�
 | `metaType` | 应用定义的类型（例如 "thumbs\_up"、"tag"） |
 | `payload` | 应用定义的载荷 |
 
-### 修改后的生命周期事件
+### 修改后的生命周期事件 {#modified-lifecycle-events}
 
 草稿
 
@@ -637,7 +637,7 @@ Meta 事件提供独立于 Agent 运行的注解和信号，例如用户反馈�
 
 对现有生命周期事件的扩展，以支持中断和分支。
 
-#### RunFinished（扩展）
+#### RunFinished（扩展） {#runfinished-extended}
 
 `RunFinished` 事件新增字段，以支持中断感知的工作流。
 
@@ -648,7 +648,7 @@ Meta 事件提供独立于 Agent 运行的注解和信号，例如用户反馈�
 
 关于血缘和输入捕获，见[序列化](../serialization/)。
 
-#### RunStarted（扩展）
+#### RunStarted（扩展） {#runstarted-extended}
 
 `RunStarted` 事件新增字段，以支持分支和输入跟踪。
 
@@ -657,7 +657,7 @@ Meta 事件提供独立于 Agent 运行的注解和信号，例如用户反馈�
 | `parentRunId` | 可选：用于分支/时间旅行的父运行 ID |
 | `input` | 可选：本次运行的确切 Agent 输入 |
 
-## 事件流模式
+## 事件流模式 {#event-flow-patterns}
 
 协议中的事件通常遵循特定模式：
 
@@ -674,7 +674,7 @@ Meta 事件提供独立于 Agent 运行的注解和信号，例如用户反馈�
    * `Started` 事件标志开始
    * `Finished`/`Error` 事件标志结束
 
-## 实现注意事项
+## 实现注意事项 {#implementation-considerations}
 
 实现事件处理器时：
 

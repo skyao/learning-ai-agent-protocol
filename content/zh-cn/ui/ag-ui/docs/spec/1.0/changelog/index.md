@@ -9,7 +9,7 @@ description: >
 
 本页列出 1.0 相对于协议 0.x 系列所做的行为变更，面向熟悉 0.x、希望直接了解差异而非通读全文的审阅者。它是信息性的：所链接的页面才是规范。
 
-## 主要变更
+## 主要变更 {#major-changes}
 
 1. **规范本身已经存在。** 0.x 定义了形态；行为则存在于 TypeScript 客户端中。这些页面上的规则——顺序、未知与格式错误的区分、警告、归属——现在都是规范性的，以 [BCP 14](https://datatracker.ietf.org/doc/html/bcp14) 语言书写，其中[模式](../schema/)对结构具有权威性，而本文档对行为具有权威性。
 
@@ -31,7 +31,7 @@ description: >
 
 10. **工具结果携带内容部件。** `TOOL_CALL_RESULT.content` 及其所创建的工具消息接受一个字符串，或一个与用户消息所携带部件相同的有序列表，因此工具可以返回文档、图像或搜索结果，而无需将其编码为字符串（[工具调用](../events/tool-calls/#result-content)）。为此，这些部件被重命名——`InputContent` → `ContentPart`、`TextInputContent` → `TextPart`、`ImageInputContent` → `ImagePart` 等等，`InputContentSource` → `PartSource`，以及 `DataSource` 和 `UrlSource`——因为一个按方向命名的部件，在它反向传输的那一刻就名不副实了。线格式没有变化：每个 `type` 值都相同，只有定义名称和锚点移动，并且 SDK 将旧名称保留为别名。每个部件都获得一个可选的 `id`，文本部件获得媒体部件早已具备的 `metadata`。`ReasoningPart`、`ToolCallPart` 和 `AssistantPart` 保留给助手消息也携带部件的那个版本。
 
-## 次要变更
+## 次要变更 {#minor-changes}
 
 1. 运行输入上的 `tools` 和 `context` 是可选的：缺失与空表示相同含义（[运行输入](../basic/run-input/)）。
 2. 元数据合并语义成为规范：按 key、最后写入胜出、不递归、按家族设定合并目标；`ag-ui` 键被保留（[元数据](../basic/metadata/)）。

@@ -9,7 +9,7 @@ description: >
 
 > AG-UI 客户端传输抽象与 HTTP 事件流
 
-## 传输
+## 传输 {#transport}
 
 `AGUI.Client` 通过 `IAGUITransport` 把聊天客户端与线上协议分离。
 `AGUIChatClient` 构建 `RunAgentInput`，将其传给传输层，
@@ -37,7 +37,7 @@ public interface IAGUITransport
 上下文、转发属性，以及用于中断运行的恢复条目。输出
 是[事件参考](../../abstractions/events/)中描述的有序 AG-UI 事件流。
 
-## HTTP 传输
+## HTTP 传输 {#http-transport}
 
 `AGUIChatClientOptions(HttpClient, endpoint)` 构造函数会在内部创建
 内置的 HTTP 传输：
@@ -60,7 +60,7 @@ SSE 项都会被反序列化为 `BaseEvent`。
 > 构造函数使用的内置 HTTP+SSE 实现。大多数应用
 > 不需要直接实例化传输。
 
-## 自定义传输
+## 自定义传输 {#custom-transports}
 
 当你想在没有服务端的情况下测试，或使用
 不同的传输时，实现 `IAGUITransport`。然后把实现传给 `AGUIChatClient`。
@@ -97,7 +97,7 @@ IAGUITransport transport = new InMemoryAGUITransport();
 IChatClient client = new AGUIChatClient(new() { Transport = transport });
 ```
 
-## 事件转换
+## 事件转换 {#event-conversion}
 
 传输层返回 AG-UI 协议事件。随后 `AGUIChatClient` 把它们转换成
 `ChatResponseUpdate` 值：
@@ -117,7 +117,7 @@ IChatClient client = new AGUIChatClient(new() { Transport = transport });
 会清除 `ConversationId`，这样调用方就会继续向无状态的 AG-UI 服务端
 发送完整消息历史。
 
-## 取消
+## 取消 {#cancellation}
 
 `SendAsync` 接收调用方的 `CancellationToken`。自定义传输应在
 发送请求和生产事件的过程中观察它：
@@ -142,7 +142,7 @@ public async IAsyncEnumerable<BaseEvent> SendAsync(
 }
 ```
 
-## 相关参考
+## 相关参考 {#related-references}
 
 * [AGUIChatClient](../chat-client/)
 * [事件](../../abstractions/events/)

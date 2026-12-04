@@ -9,7 +9,7 @@ description: >
 
 状态管理是 AG-UI 协议的核心特性，支持 Agent 与前端应用之间的实时同步。通过提供高效的共享和更新状态的机制，AG-UI 为 AI Agent 与人类用户无缝协作的体验奠定了基础。
 
-## 共享状态架构
+## 共享状态架构 {#shared-state-architecture}
 
 在 AG-UI 中，状态是一个结构化数据对象，它：
 
@@ -24,11 +24,11 @@ description: >
 * 前端可以观察并响应 Agent 内部状态的变化
 * 双方都可以修改状态，形成协作式工作流
 
-## 状态同步方法
+## 状态同步方法 {#state-synchronization-methods}
 
 AG-UI 提供两种互补的状态同步方法：
 
-### 状态快照
+### 状态快照 {#state-snapshots}
 
 `STATE_SNAPSHOT` 事件投递 Agent 当前状态的完整表示：
 
@@ -48,7 +48,7 @@ interface StateSnapshotEvent {
 
 当前端收到 `STATE_SNAPSHOT` 事件时，应以快照的内容完全替换其现有的状态模型。
 
-### 状态增量
+### 状态增量 {#state-deltas}
 
 `STATE_DELTA` 事件使用 JSON Patch 格式（RFC 6902）投递状态的增量更新：
 
@@ -65,7 +65,7 @@ interface StateDeltaEvent {
 * 大部分属性保持不变的大型状态对象
 * 以完整快照发送会效率低下的高频更新
 
-## JSON Patch 格式
+## JSON Patch 格式 {#json-patch-format}
 
 AG-UI 使用 JSON Patch 格式（RFC 6902）表示状态增量，该格式定义了表达 JSON 文档变化的标准方式：
 
@@ -105,7 +105,7 @@ interface JsonPatchOperation {
 
 前端应按顺序应用这些补丁，以保持准确的状态表示。如果应用补丁后检测到不一致，前端可以请求新的 `STATE_SNAPSHOT`。
 
-## AG-UI 中的状态处理
+## AG-UI 中的状态处理 {#state-processing-in-ag-ui}
 
 在 AG-UI 的实现中，状态增量通过 `fast-json-patch` 库应用：
 
@@ -136,7 +136,7 @@ case EventType.STATE_DELTA: {
 * 应用过程中不修改原始状态
 * 错误被捕获并优雅处理
 
-## 人类参与的协作
+## 人类参与的协作 {#human-in-the-loop-collaboration}
 
 共享状态系统是 AG-UI 中人类参与（human-in-the-loop）工作流的基础。它支持：
 
@@ -159,7 +159,7 @@ case EventType.STATE_DELTA: {
 
 前端可以将此提议展示给用户，用户可以在执行前批准、拒绝或修改它。
 
-## CopilotKit 实现
+## CopilotKit 实现 {#copilotkit-implementation}
 
 [CopilotKit](https://docs.copilotkit.ai) 是一个广受欢迎的 AI 助手构建框架，它通过“共享状态”特性利用 AG-UI 的状态管理系统。该实现支持 Agent（尤其是 LangGraph Agent）与前端应用之间的双向状态同步。
 
@@ -200,7 +200,7 @@ async def tool_node(self, state: ResearchState, config: RunnableConfig):
 
 这些状态更新通过 AG-UI 的状态快照和增量机制传输，在 Agent 与前端之间形成无缝的共享上下文。
 
-## 最佳实践
+## 最佳实践 {#best-practices}
 
 在 AG-UI 中实现状态管理时：
 
@@ -211,7 +211,7 @@ async def tool_node(self, state: ResearchState, config: RunnableConfig):
 5. **包含错误恢复**：提供在检测到不一致时重新同步状态的机制。
 6. **考虑安全影响**：避免在共享状态中存储敏感信息。
 
-## 结论
+## 结论 {#conclusion}
 
 AG-UI 的状态管理系统为构建人类与 AI Agent 协同工作的协作式应用提供了强大的基础。通过快照和 JSON Patch 增量在前端与后端之间高效同步状态，AG-UI 支持复杂的人类参与工作流，将人类的直觉与 AI 的能力结合起来。
 

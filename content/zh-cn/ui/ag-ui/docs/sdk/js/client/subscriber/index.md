@@ -17,17 +17,17 @@ description: >
 import { AgentSubscriber } from "@ag-ui/client"
 ```
 
-## 概述
+## 概述 {#overview}
 
 `AgentSubscriber` 定义了一组可选的事件处理器和生命周期钩子，可以响应 Agent 执行的不同阶段。该接口中的所有方法都是可选的，因此你可以只实现自己需要处理的事件。
 
 所有订阅者方法既可以是同步的，也可以是异步的——如果它们返回 Promise，Agent 会在继续之前等待其完成。
 
-## 向 Agent 添加订阅者
+## 向 Agent 添加订阅者 {#adding-subscribers-to-agents}
 
 可以通过两种方式向 Agent 添加订阅者：
 
-### 永久订阅
+### 永久订阅 {#permanent-subscription}
 
 使用 `subscribe()` 方法添加一个会在多次 Agent 运行间持续存在的订阅者：
 
@@ -47,7 +47,7 @@ const subscription = agent.subscribe(subscriber)
 subscription.unsubscribe()
 ```
 
-### 临时订阅
+### 临时订阅 {#temporary-subscription}
 
 将订阅者直接传给 `runAgent()` 以一次性使用：
 
@@ -62,7 +62,7 @@ const temporarySubscriber: AgentSubscriber = {
 await agent.runAgent({ tools: [myTool] }, temporarySubscriber)
 ```
 
-## 核心接口
+## 核心接口 {#core-interfaces}
 
 ### AgentSubscriber
 
@@ -100,9 +100,9 @@ interface AgentSubscriberParams {
 }
 ```
 
-## 事件处理器
+## 事件处理器 {#event-handlers}
 
-### 生命周期事件
+### 生命周期事件 {#lifecycle-events}
 
 #### onRunInitialized()
 
@@ -128,7 +128,7 @@ onRunFailed?(params: { error: Error } & AgentSubscriberParams): MaybePromise<Omi
 onRunFinalized?(params: AgentSubscriberParams): MaybePromise<Omit<AgentStateMutation, "stopPropagation"> | void>
 ```
 
-### 事件处理器
+### 事件处理器 {#event-handlers-1}
 
 #### onEvent()
 
@@ -178,7 +178,7 @@ onStepStartedEvent?(params: { event: StepStartedEvent } & AgentSubscriberParams)
 onStepFinishedEvent?(params: { event: StepFinishedEvent } & AgentSubscriberParams): MaybePromise<AgentStateMutation | void>
 ```
 
-### 消息事件
+### 消息事件 {#message-events}
 
 #### onTextMessageStartEvent()
 
@@ -204,7 +204,7 @@ onTextMessageContentEvent?(params: { event: TextMessageContentEvent; textMessage
 onTextMessageEndEvent?(params: { event: TextMessageEndEvent; textMessageBuffer: string } & AgentSubscriberParams): MaybePromise<AgentStateMutation | void>
 ```
 
-### 工具调用事件
+### 工具调用事件 {#tool-call-events}
 
 #### onToolCallStartEvent()
 
@@ -238,7 +238,7 @@ onToolCallEndEvent?(params: { event: ToolCallEndEvent; toolCallName: string; too
 onToolCallResultEvent?(params: { event: ToolCallResultEvent } & AgentSubscriberParams): MaybePromise<AgentStateMutation | void>
 ```
 
-### 状态事件
+### 状态事件 {#state-events}
 
 #### onStateSnapshotEvent()
 
@@ -303,7 +303,7 @@ onRawEvent?(params: { event: RawEvent } & AgentSubscriberParams): MaybePromise<A
 onCustomEvent?(params: { event: CustomEvent } & AgentSubscriberParams): MaybePromise<AgentStateMutation | void>
 ```
 
-### 状态变更处理器
+### 状态变更处理器 {#state-change-handlers}
 
 #### onMessagesChanged()
 
@@ -337,7 +337,7 @@ onNewMessage?(params: { message: Message } & Omit<AgentSubscriberParams, "input"
 onNewToolCall?(params: { toolCall: ToolCall } & Omit<AgentSubscriberParams, "input"> & { input?: RunAgentInput }): MaybePromise<void>
 ```
 
-### 消息和状态是只读的
+### 消息和状态是只读的 {#messages-and-state-are-read-only}
 
 请把处理器收到的消息和状态，以及 `agent.messages`，都视为只读。修改之前请先复制。
 
@@ -345,7 +345,7 @@ onNewToolCall?(params: { toolCall: ToolCall } & Omit<AgentSubscriberParams, "inp
 * 发生变化的消息会与 reducer 的工作副本共享其未变化的嵌套值，例如元数据和多模态内容。就地编辑这些值可能会改变后续更新所包含的内容。
 * `agent.state` 和活动消息的 `content` 在发出时会被复制，因此对它们的编辑不会影响后续更新。但持有同一对象的更早更新仍会看到这次编辑。
 
-## 异步支持
+## 异步支持 {#async-support}
 
 所有订阅者方法都同时支持同步和异步执行：
 
@@ -371,7 +371,7 @@ const subscriber: AgentSubscriber = {
 }
 ```
 
-## 多个订阅者
+## 多个订阅者 {#multiple-subscribers}
 
 Agent 可以有多个订阅者，它们按添加顺序依次处理：
 
@@ -394,7 +394,7 @@ agent.subscribe(stateEnricher)
 agent.subscribe(logger)
 ```
 
-## 与 Agent 集成
+## 与 Agent 集成 {#integration-with-agents}
 
 基本用法模式：
 

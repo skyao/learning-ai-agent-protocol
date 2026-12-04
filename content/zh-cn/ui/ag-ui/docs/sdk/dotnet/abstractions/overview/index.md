@@ -25,7 +25,7 @@ dotnet add package AGUI.Abstractions
 > `netstandard2.0` 和 `net472`。它与 AOT 兼容：可序列化的协议类型注册在
 > 源生成的 `AGUIJsonSerializerContext` 中。
 
-## SDK 包
+## SDK 包 {#sdk-packages}
 
 .NET SDK 被拆分为多个小包，以便协议类型、传输格式、客户端代码和服务端代码可以独立采用。
 
@@ -37,7 +37,7 @@ dotnet add package AGUI.Abstractions
 | `AGUI.Client` | 用于消费 AG-UI 端点的 HTTP 客户端和 `IChatClient` 实现。 |
 | `AGUI.Server` | 从 `ChatResponseUpdate` 流到 AG-UI 事件的、与框架无关的适配器。 |
 
-## 传输格式与一致性
+## 传输格式与一致性 {#wire-formats-and-parity}
 
 基于 Server-Sent Events 的 JSON 是全保真的事件流。`AGUI.Formatting` 定义了事件流格式化器契约和 SSE 支持。`AGUI.Protobuf` 为共享 proto 模式支持的协议子集增加了二进制事件流格式化。
 
@@ -50,7 +50,7 @@ dotnet test tests/AGUI.Formatting.UnitTests/
 dotnet test tests/AGUI.Protobuf.UnitTests/
 ```
 
-## 类型
+## 类型 {#types}
 
 表示协议构建块的核心数据结构：
 
@@ -68,7 +68,7 @@ dotnet test tests/AGUI.Protobuf.UnitTests/
 >
 > 用于文本、图像、音频、视频、文档和二进制输入的用户消息内容片段
 
-## 事件
+## 事件 {#events}
 
 事件驱动 Agent 与前端之间的通信：
 

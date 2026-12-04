@@ -17,7 +17,7 @@ description: >
 [Server-Sent Events](https://html.spec.whatwg.org/multipage/server-sent-events.html)
 流，承载该运行。
 
-## 请求
+## 请求 {#request}
 
 * 客户端向 Agent 端点发送 `POST`。主体是
   [`RunAgentInput`](../../run-input/)，即单个 JSON 对象，
@@ -25,7 +25,7 @@ description: >
 * 客户端发送 `Accept: text/event-stream`（当其也能消费
   [protobuf 媒体类型](../http-protobuf/)时一并加上）。
 
-## 响应
+## 响应 {#response}
 
 * 成功开始的运行以 `200` 和 `Content-Type: text/event-stream` 应答。
 * 每个 SSE 事件的 `data` 载荷恰好是一个协议事件，表示为 JSON
@@ -44,7 +44,7 @@ description: >
   当生产者在所请求运行之前重放线程历史时——按照
   [绑定契约](../#the-binding-contract)，不会为这些运行传输更多输入。
 
-## 错误
+## 错误 {#errors}
 
 * 在运行开始前被拒绝的输入——畸形 JSON、验证失败、
   认证被拒——是 HTTP 错误状态，没有事件流。该运行从未
@@ -55,13 +55,13 @@ description: >
 * 没有终止事件就断开的连接是
   [被截断的运行](../#truncation)。
 
-## 不支持恢复
+## 不支持恢复 {#no-resumption}
 
 该绑定没有流恢复：不使用 SSE 的 `Last-Event-ID` 机制，
 断开的流无法重新进入。重新运行是一次带有新 `runId` 的新运行，
 其输入携带消费者保留的任何内容。
 
-## 示例
+## 示例 {#example}
 
 ```
 POST /agent HTTP/1.1

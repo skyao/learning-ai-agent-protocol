@@ -15,7 +15,7 @@ description: >
 
 Agent 可以把一次运行的一部分委派给另一个 Agent。被委派者产生的一切都在同一条流中传递，因此消费者需要知道哪些工作属于谁，而无需重放该运行。
 
-## 归属
+## 归属 {#attribution}
 
 `subagentRunId` 标识子代理的一次调用。子代理产生的事件携带它；父 Agent 产生的事件不携带。`subagentRunId` 缺失表示父 Agent，且 MUST NOT 写作 `null`。
 
@@ -23,7 +23,7 @@ id 标识的是一次*调用*，而不是一个 Agent。生产者 MUST NOT 在�
 
 哪些事件可以携带归属是一个结构性问题，由[模式](../../schema/#attributable)回答。独立事件上的归属标记——`STEP_*`、`CUSTOM`、`RAW`、状态事件——应当作来源来读：它记录的是谁产生了该事件，而不是生产者拥有该事件所触及内容的私有副本。
 
-## 生命周期
+## 生命周期 {#lifecycle}
 
 `SUBAGENT_STARTED` 宣告一次调用，`SUBAGENT_FINISHED` 关闭它，`SUBAGENT_ERROR` 报告它失败了。三者都携带其所涉的 `subagentRunId`，生产者 MUST NOT 省略它。
 
@@ -40,7 +40,7 @@ id 标识的是一次*调用*，而不是一个 Agent。生产者 MUST NOT 在�
 
 `SUBAGENT_FINISHED` 报告该片段为何结束。outcome 缺失表示成功。挂起 outcome 表示该调用已暂停，等待外部输入——对这条流是终态的，但对调用不是，后续运行 MAY 以同一 id 继续它。生产者 MUST NOT 发送模式未描述的 outcome 值，也 MUST NOT 将中断 id 附加到成功 outcome 上。
 
-## 所有权
+## 所有权 {#ownership}
 
 归属不是建议性的。一旦某个实体在某个所有者下被开启，继续它的每个事件 MUST 对该所有者保持一致。
 
@@ -52,19 +52,19 @@ id 标识的是一次*调用*，而不是一个 Agent。生产者 MUST NOT 在�
 
 工具调用继承承载它的消息的归属。生产者 MUST NOT 把工具调用归属于一个所有者，而承载它的消息却归属于另一个。
 
-## 嵌套与并行
+## 嵌套与并行 {#nesting-and-parallelism}
 
 子代理 MAY 自己再委派。`SUBAGENT_STARTED` 上的 `parentSubagentRunId` 指明催生此调用的那次调用；缺失表示父 Agent 直接催生它。生产者 MUST NOT 指名一个尚未在此运行中宣告过的父调用。
 
 各次调用 MAY 并行运行，它们的事件 MAY 任意交错。每次调用的实体分别跟踪，因此两个子代理 MAY 同时流式发送消息。消费者 MUST NOT 假定一次调用的事件是连续的，也 MUST NOT 因为另一次调用结束就关闭某次调用的实体。
 
-## 状态
+## 状态 {#state}
 
 状态是运行作用域的。子代理发送的 `STATE_SNAPSHOT` 或 `STATE_DELTA` 与来自父 Agent 的完全一样地更新运行的状态，消费者 MUST 以那种方式应用它。
 
 状态事件上的 `subagentRunId` 是来源信息：它记录是哪次调用产生了该更新。它 MUST NOT 被读作子代理拥有自己的私有状态，消费者也 MUST NOT 因为更新是子代理发送的就将其排除在运行状态之外。本协议中不存在按子代理划分的状态。
 
-## 终止
+## 终止 {#termination}
 
 在调用仍处于活动状态时，运行 MUST NOT 结束。工作已到尽头却仍有调用打开的生产者有 bug：要么该调用已结束而未被报告，要么它没有结束，运行也就没有结束。
 

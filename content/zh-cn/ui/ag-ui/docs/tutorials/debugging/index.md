@@ -12,11 +12,11 @@ description: >
 
 调试基于 Agent 的应用可能颇具挑战，尤其是在处理像 AG-UI 这样实时、事件驱动的协议时。本指南向你介绍 AG-UI Dojo，这是一个用于学习、测试和调试 AG-UI 实现的强大工具。
 
-## AG-UI Dojo
+## AG-UI Dojo {#the-ag-ui-dojo}
 
 AG-UI Dojo 是将 AG-UI 带到新界面的最佳方式，也是学习协议基础能力的绝佳资源。它提供了一个结构化的环境，你可以在其中测试并验证 AG-UI 协议的每个组件。
 
-### 什么是 Dojo？
+### 什么是 Dojo？ {#what-is-the-dojo}
 
 Dojo 由一系列“hello world”规模的演示组成，涵盖 AG-UI 提供的不同构建块。每个演示：
 
@@ -24,7 +24,7 @@ Dojo 由一系列“hello world”规模的演示组成，涵盖 AG-UI 提供的
 2. 并排呈现用户可见的交互与底层代码
 3. 让你测试并验证自己的实现
 
-### 将 Dojo 用作实现检查清单
+### 将 Dojo 用作实现检查清单 {#using-the-dojo-as-an-implementation-checklist}
 
 在将 AG-UI 带到新界面或平台时，你可以把 Dojo 当作一份全面的“待办清单”：
 
@@ -34,7 +34,7 @@ Dojo 由一系列“hello world”规模的演示组成，涵盖 AG-UI 提供的
 
 这种有条不紊的方法可确保你覆盖了完整 AG-UI 实现所需的全部功能。
 
-### 将 Dojo 用作学习资源
+### 将 Dojo 用作学习资源 {#using-the-dojo-as-a-learning-resource}
 
 对于刚接触 AG-UI 的开发者，Dojo 是一个交互式学习资源：
 
@@ -43,7 +43,7 @@ Dojo 由一系列“hello world”规模的演示组成，涵盖 AG-UI 提供的
 * 底层代码同时展示，帮助你理解其工作原理
 * 递增的复杂度有助于从基础到高级特性逐步建立理解
 
-### 常见调试模式
+### 常见调试模式 {#common-debugging-patterns}
 
 使用 Dojo 调试你的 AG-UI 实现时，请留意以下模式：
 
@@ -57,7 +57,7 @@ Dojo 由一系列“hello world”规模的演示组成，涵盖 AG-UI 提供的
 
 5. **工具执行**：验证工具调用和响应是否被正确格式化与处理
 
-## Dojo 入门
+## Dojo 入门 {#getting-started-with-the-dojo}
 
 要开始使用 AG-UI Dojo：
 

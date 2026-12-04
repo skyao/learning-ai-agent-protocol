@@ -41,16 +41,16 @@ message = UserMessage(
 )
 ```
 
-## 来源类型
+## 来源类型 {#source-types}
 
 使用 `source.type` 描述负载的传递方式：
 
 * `data`：内联 base64 负载，`mime_type` 必填
 * `url`：HTTP(S) 或 data URL，`mime_type` 可选
 
-## 常见用例
+## 常见用例 {#common-use-cases}
 
-### 视觉问答
+### 视觉问答 {#visual-qa}
 
 ```python
 from ag_ui.core import UserMessage, TextPart, ImagePart, UrlSource
@@ -70,7 +70,7 @@ message = UserMessage(
 )
 ```
 
-### 音频转写
+### 音频转写 {#audio-transcription}
 
 ```python
 from ag_ui.core import UserMessage, TextPart, AudioPart, UrlSource
@@ -89,7 +89,7 @@ message = UserMessage(
 )
 ```
 
-### 已弃用的二进制模型
+### 已弃用的二进制模型 {#deprecated-binary-model}
 
 `BinaryInputContent` 已弃用，并会发出 `DeprecationWarning`。它被保留为迁移到按模态划分片段期间的临时兼容路径。
 

@@ -9,7 +9,7 @@ description: >
 
 消息构成了 AG-UI 协议中通信的骨干。它们表示用户与 AI Agent 之间的对话历史，并提供一种标准化的信息交换方式，而与所使用的底层 AI 服务无关。
 
-## 消息结构
+## 消息结构 {#message-structure}
 
 AG-UI 消息遵循厂商中立的格式，在保持结构一致的同时确保跨不同 AI 提供商的兼容性。这使应用可以在不同 AI 服务（如 OpenAI、Anthropic 或自定义模型）之间切换，而无需改动客户端实现。
 
@@ -32,11 +32,11 @@ interface BaseMessage {
 
 > `encryptedContent` 字段支持隐私保护的工作流：敏感内容（例如推理链）可以跨轮次传递，而不暴露原始内容。这对零数据保留（ZDR）合规和 `store:false` 场景尤其有用。
 
-## 消息类型
+## 消息类型 {#message-types}
 
 AG-UI 支持多种消息类型，以适应对话中的不同参与者：
 
-### 用户消息
+### 用户消息 {#user-messages}
 
 来自终端用户发往 Agent 的消息：
 
@@ -110,7 +110,7 @@ interface DocumentPart {
 
 这种结构既保留了传统纯文本输入的可用性，又支持在同一条消息中携带更丰富的内容，如图片、音频片段或上传的文件。
 
-### 助手消息
+### 助手消息 {#assistant-messages}
 
 来自 AI 助手发往用户的消息：
 
@@ -125,7 +125,7 @@ interface AssistantMessage {
 }
 ```
 
-### 系统消息
+### 系统消息 {#system-messages}
 
 提供给 Agent 的指令或上下文：
 
@@ -138,7 +138,7 @@ interface SystemMessage {
 }
 ```
 
-### 工具消息
+### 工具消息 {#tool-messages}
 
 工具执行的结果：
 
@@ -159,7 +159,7 @@ interface ToolMessage {
 * 使用 `error` 表示工具执行失败
 * 使用 `encryptedValue` 附加与 Agent 如何解读或处理工具结果相关的加密思维链
 
-### 活动消息
+### 活动消息 {#activity-messages}
 
 仅存在于前端的结构化 UI 消息。用于进度、状态或任何不应发送给模型的自定义视觉元素：
 
@@ -180,7 +180,7 @@ interface ActivityMessage {
 * **可流式传输**：可以随时间更新，用于长时间运行的操作。
 * 通过把自定义事件转换为持久的消息对象，帮助持久化和恢复这些事件。
 
-### 开发者消息
+### 开发者消息 {#developer-messages}
 
 用于开发或调试的内部消息：
 
@@ -193,7 +193,7 @@ interface DeveloperMessage {
 }
 ```
 
-### 推理消息
+### 推理消息 {#reasoning-messages}
 
 表示 Agent 内部推理或思维链过程的消息：
 
@@ -221,7 +221,7 @@ interface ReasoningMessage {
 
 流式事件生命周期见[推理事件](../events/#reasoning-events)。
 
-## 厂商中立
+## 厂商中立 {#vendor-neutrality}
 
 AG-UI 消息被设计为厂商中立，这意味着它们可以轻松地映射到各种 AI 提供商使用的专有格式，或从中映射回来：
 
@@ -250,11 +250,11 @@ const openaiMessages = agUiMessages
 
 这种抽象使 AG-UI 无论底层 AI 服务如何，都能充当通用接口。
 
-## 消息同步
+## 消息同步 {#message-synchronization}
 
 消息可以通过两种主要机制在客户端与服务端之间同步：
 
-### 完整快照
+### 完整快照 {#complete-snapshots}
 
 `MESSAGES_SNAPSHOT` 事件提供对话中所有消息的完整视图：
 
@@ -272,7 +272,7 @@ interface MessagesSnapshotEvent {
 * 发生重大状态变化时
 * 确保客户端与服务端同步
 
-### 流式消息
+### 流式消息 {#streaming-messages}
 
 对于实时交互，新消息可以在生成时流式发送：
 
@@ -306,11 +306,11 @@ interface MessagesSnapshotEvent {
 
 这种流式方式通过即时反馈提供响应迅速的用户体验。
 
-## 消息中的工具集成
+## 消息中的工具集成 {#tool-integration-in-messages}
 
 AG-UI 消息优雅地集成了工具使用，使 Agent 能够执行操作并处理其结果：
 
-### 工具调用
+### 工具调用 {#tool-calls}
 
 工具调用嵌入在助手消息中：
 
@@ -345,7 +345,7 @@ interface ToolCall {
 }
 ```
 
-### 工具结果
+### 工具结果 {#tool-results}
 
 工具执行的结果表示为工具消息：
 
@@ -364,7 +364,7 @@ interface ToolCall {
 2. 工具执行并返回结果
 3. 助手可以引用该结果并作出响应
 
-## 流式工具调用
+## 流式工具调用 {#streaming-tool-calls}
 
 与文本消息类似，工具调用也可以流式传输，从而实时呈现 Agent 的操作：
 
@@ -399,7 +399,7 @@ interface ToolCall {
 
 这使前端能够在 Agent 构建推理的过程中逐步展示被调用的工具。
 
-## 实际示例
+## 实际示例 {#practical-example}
 
 下面是一个包含工具使用的完整对话示例：
 
@@ -449,7 +449,7 @@ interface ToolCall {
 ]
 ```
 
-## 结论
+## 结论 {#conclusion}
 
 AG-UI 的消息结构在保持厂商中立的同时，支持复杂的对话式 AI 体验。通过标准化消息的表示、同步和流式传输方式，AG-UI 提供了一种一致的途径，无论底层 AI 服务如何，都能实现交互式的人与 Agent 通信。
 

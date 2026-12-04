@@ -68,7 +68,7 @@ class ResumeEntry(GeneratedBaseModel):
 
 `metadata` 遵循协议中其他所有位置元数据的相同约定：键开放，任意 JSON 值都允许出现在某个键下，包括 `None`；对象本身可以缺失或在传输中是映射，但绝不为 `null`；`ag-ui` 键保留。恢复条目是请求字段，因此不会向其中合并任何内容；参见[元数据](../../../../concepts/metadata/#resume-entries)。
 
-## 消息类型
+## 消息类型 {#message-types}
 
 SDK 包含若干消息类型，用于表示系统中不同种类的消息。
 

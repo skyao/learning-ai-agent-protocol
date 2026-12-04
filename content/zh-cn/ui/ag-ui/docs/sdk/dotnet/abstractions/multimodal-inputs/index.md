@@ -45,7 +45,7 @@ var message = new AGUIUserMessage
 };
 ```
 
-## 用户消息内容
+## 用户消息内容 {#user-message-content}
 
 用户消息的 AG-UI 传输模型是 `content: string | InputContent[]`。在 .NET 中，这由 `AGUIContent` 表示。
 
@@ -76,7 +76,7 @@ var parts = new AGUIUserMessage
 
 `AGUIContent` 支持从 `string`、`List<AGUIInputContent>` 和 `AGUIInputContent[]` 的隐式转换，支持集合表达式，并实现 `IReadOnlyList<AGUIInputContent>` 以提供规范化读取。当存储值是字符串时，只读列表外观会将其作为单个 `AGUITextInputContent` 暴露。
 
-## 输入内容类型
+## 输入内容类型 {#input-content-types}
 
 所有内容片段都派生自 `AGUIInputContent`，并使用 JSON `type` 鉴别符。
 
@@ -89,7 +89,7 @@ var parts = new AGUIUserMessage
 | `AGUIDocumentInputContent` | `document` | `source`、可选 `metadata` |
 | `AGUIBinaryInputContent` | `binary` | `mimeType`、可选 `id`、`url`、`data`、`filename` |
 
-### 文本
+### 文本 {#text}
 
 ```csharp
 var text = new AGUITextInputContent
@@ -105,7 +105,7 @@ var text = new AGUITextInputContent
 | `Text` | `text` | `string` | 文本内容 |
 | `Metadata` | `metadata` | `JsonElement?` | 可选元数据，例如搜索命中的来源和标题 |
 
-### 媒体片段
+### 媒体片段 {#media-parts}
 
 图像、音频、视频和文档都派生自 `AGUIMediaInputContent`。
 
@@ -134,7 +134,7 @@ var image = new AGUIImageInputContent
 
 在客户端方向，`AsAGUIMessages(jsonSerializerOptions)` 会根据 MIME 类型将 `DataContent` 和 `UriContent` 映射为规范的媒体片段，并把它们的 `AdditionalProperties` 序列化为片段的 `metadata`。当 `metadata.filename` 尚不存在时，`DataContent.Name` 会作为 `metadata.filename` 包含在内。
 
-### 二进制
+### 二进制 {#binary}
 
 `AGUIBinaryInputContent` 表示任意二进制输入片段。
 
@@ -156,11 +156,11 @@ var binary = new AGUIBinaryInputContent
 | `Data` | `data` | `string?` | 可选的内联 base64 数据 |
 | `Filename` | `filename` | `string?` | 可选的文件名 |
 
-## 来源类型
+## 来源类型 {#source-types}
 
 媒体输入片段使用 `AGUIInputContentSource`，这是一个基于鉴别符的层次结构，JSON 字段为 `type`。
 
-### 数据来源
+### 数据来源 {#data-source}
 
 对内联 base64 负载使用 `AGUIInputContentDataSource`。`mimeType` 必填。
 
@@ -178,7 +178,7 @@ var source = new AGUIInputContentDataSource
 | `Value` | `value` | `string` | 内联 base64 负载 |
 | `MimeType` | `mimeType` | `string` | 负载 MIME 类型 |
 
-### URL 来源
+### URL 来源 {#url-source}
 
 对 HTTP(S) URL 或 data URL 使用 `AGUIInputContentUrlSource`。`mimeType` 可选。
 
@@ -196,7 +196,7 @@ var source = new AGUIInputContentUrlSource
 | `Value` | `value` | `string` | URL 或 data URL |
 | `MimeType` | `mimeType` | `string?` | 可选的 MIME 类型 |
 
-### 文件来源
+### 文件来源 {#file-source}
 
 对已经存在于模型提供方那里的字节使用 `AGUIInputContentFileSource`——OpenAI 或 Anthropic 的文件 ID、Gemini 的文件 URI。不会获取任何内容，`Value` 是不透明的：将它交给签发它的提供方，或丢弃该片段。`provider` 和 `mimeType` 是可选的。
 
@@ -216,9 +216,9 @@ var source = new AGUIInputContentFileSource
 | `Provider` | `provider` | `string?` | 签发者，例如 `"openai"`、`"anthropic"`、`"google"` |
 | `MimeType` | `mimeType` | `string?` | 可选的 MIME 类型 |
 
-## 常见用例
+## 常见用例 {#common-use-cases}
 
-### 视觉问答
+### 视觉问答 {#visual-qa}
 
 ```csharp
 var message = new AGUIUserMessage
@@ -243,7 +243,7 @@ var message = new AGUIUserMessage
 };
 ```
 
-### 音频转写
+### 音频转写 {#audio-transcription}
 
 ```csharp
 var message = new AGUIUserMessage
@@ -267,7 +267,7 @@ var message = new AGUIUserMessage
 };
 ```
 
-### 混合媒体比较
+### 混合媒体比较 {#mixed-media-comparison}
 
 ```csharp
 var message = new AGUIUserMessage

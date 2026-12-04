@@ -66,7 +66,7 @@ type ResumeEntry = {
 
 `metadata` 遵循协议中其他各处元数据的相同约定：按键开放，任意键下允许任意 JSON 值（包括 `null`），对象本身缺省或为对象但绝不为 `null`，且 `ag-ui` 键为保留键。恢复条目是请求字段，因此不会有任何内容合并到其中；参见[元数据](../../../../concepts/metadata/#resume-entries)。
 
-## 消息类型
+## 消息类型 {#message-types}
 
 SDK 包含若干消息类型，表示系统中不同种类的消息。
 

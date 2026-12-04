@@ -11,7 +11,7 @@ description: >
 
 本节包含正在考虑中的 AG-UI 协议变更草案。这些提案正在内部评审，在实现前可能会被修改或撤回。
 
-## 当前草案
+## 当前草案 {#current-drafts}
 
 > [card] [推理](https://docs.ag-ui.com/drafts/reasoning)
 >
@@ -29,7 +29,7 @@ description: >
 >
 > 独立于 Agent 运行的注解与信号
 
-## 状态定义
+## 状态定义 {#status-definitions}
 
 * **Draft** - 正在考虑的初始提案
 * **Under Review** - 正在积极开发与测试

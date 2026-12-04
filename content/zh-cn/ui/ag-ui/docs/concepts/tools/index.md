@@ -11,7 +11,7 @@ description: >
 
 AG-UI 区分由 Agent 后端定义的工具和由客户端在运行时提供的工具。后端定义的工具保留在后端 Agent 或框架配置中。客户端定义的工具通过 `RunAgentInput.tools` 传入，以便 Agent 可以回调应用特定的前端行为，例如 UI 操作、批准或由用户参与的工作流。
 
-## 什么是工具？
+## 什么是工具？ {#what-are-tools}
 
 在 AG-UI 中，工具是 Agent 可以调用的函数，用于：
 
@@ -22,7 +22,7 @@ AG-UI 区分由 Agent 后端定义的工具和由客户端在运行时提供的�
 
 工具弥合了 AI 推理与现实世界操作之间的差距，使 Agent 能够完成仅靠对话无法完成的任务。
 
-## 工具结构
+## 工具结构 {#tool-structure}
 
 工具遵循一致的结构，该结构定义了它们的名称、用途和预期参数：
 
@@ -43,7 +43,7 @@ interface Tool {
 
 `parameters` 字段使用 [JSON Schema](https://json-schema.org/) 来定义工具所接受参数的结构。该 schema 同时被 Agent（用于生成有效的工具调用）和前端（用于校验和解析工具参数）使用。
 
-## 前端定义的工具
+## 前端定义的工具 {#frontend-defined-tools}
 
 AG-UI 工具系统的一个关键方面是，工具在前端定义，并在执行期间传递给 Agent：
 
@@ -85,7 +85,7 @@ agent.runAgent({
 
 `RunAgentInput.tools` 仅用于这些由客户端提供的工具。它并不打算包含后端 Agent 可用的每一个工具。如果你的集成有后端工具，请在后端框架中定义它们，或通过 Agent 能力来声明它们，而不是从客户端发送它们的 schema。
 
-## 工具调用生命周期
+## 工具调用生命周期 {#tool-call-lifecycle}
 
 当 Agent 需要使用工具时，它会遵循标准化的事件序列：
 
@@ -136,7 +136,7 @@ agent.runAgent({
 
 前端累积这些增量，以构造完整的工具调用参数。工具调用完成后，前端可以执行该工具并将结果返回给 Agent。
 
-### 工具调用元数据
+### 工具调用元数据 {#tool-call-metadata}
 
 上述三个事件都可以携带 `metadata` 对象，并且它会累积到**工具调用本身**，而不是累积到拥有该调用的助手消息上：
 
@@ -149,7 +149,7 @@ assistantMessage.toolCalls[0].metadata
 
 `ToolCallResult` 则不同——它会创建一条工具消息，因此其元数据会像任何其他构建消息的事件一样合并到该消息中。参见 [元数据](../metadata/)。
 
-## 工具结果
+## 工具结果 {#tool-results}
 
 工具执行后，结果以“工具消息”的形式发送回 Agent：
 
@@ -178,7 +178,7 @@ assistantMessage.toolCalls[0].metadata
 
 `error` 是协议表达客户端工具失败的方式。如果没有它，失败的工具与成功的工具就无法区分——前端恰好放入 `content` 的内容就是 Agent 所能依据的全部信息。有关 `ToolMessage` 的完整形态，参见 [消息](../messages/)。
 
-## 人在回路工作流
+## 人在回路工作流 {#human-in-the-loop-workflows}
 
 AG-UI 工具系统在实现人在回路工作流方面尤为强大。通过定义请求人工输入或确认的工具，开发者可以创造将自主运行与人的判断无缝融合的 AI 体验。
 
@@ -198,7 +198,7 @@ AG-UI 工具系统在实现人在回路工作流方面尤为强大。通过定�
 * **协作决策**：AI 与人类共同解决复杂问题
 * **监督学习**：人工反馈改进未来的 AI 决策
 
-## CopilotKit 集成
+## CopilotKit 集成 {#copilotkit-integration}
 
 [CopilotKit](https://docs.copilotkit.ai/) 通过其 [`useCopilotAction`](https://docs.copilotkit.ai/guides/frontend-actions) 钩子，提供了一种在 React 应用中使用 AG-UI 工具的简化方式：
 
@@ -229,11 +229,11 @@ useCopilotAction({
 
 这种方法可以轻松定义与 React 组件集成、并以清晰、声明式方式处理工具执行逻辑的工具。
 
-## 工具示例
+## 工具示例 {#tool-examples}
 
 以下是 AG-UI 应用中常见的一些工具类型：
 
-### 用户确认
+### 用户确认 {#user-confirmation}
 
 ```typescript
 {
@@ -257,7 +257,7 @@ useCopilotAction({
 }
 ```
 
-### 数据检索
+### 数据检索 {#data-retrieval}
 
 ```typescript
 {
@@ -283,7 +283,7 @@ useCopilotAction({
 }
 ```
 
-### 用户界面控制
+### 用户界面控制 {#user-interface-control}
 
 ```typescript
 {
@@ -306,7 +306,7 @@ useCopilotAction({
 }
 ```
 
-### 内容生成
+### 内容生成 {#content-generation}
 
 ```typescript
 {
@@ -337,7 +337,7 @@ useCopilotAction({
 }
 ```
 
-## 最佳实践
+## 最佳实践 {#best-practices}
 
 为 AG-UI 设计工具时：
 
@@ -348,7 +348,7 @@ useCopilotAction({
 5. **错误处理**：在工具执行代码中实现健壮的错误处理
 6. **用户体验**：设计能为人工决策提供适当上下文的工具 UI
 
-## 结论
+## 结论 {#conclusion}
 
 AG-UI 中的工具弥合了 AI 推理与现实世界操作之间的差距，使结合 AI 与人类智能优势的复杂工作流成为可能。通过在前端定义工具并将其传递给 Agent，开发者可以创造 AI 与人类高效协作的交互体验。
 

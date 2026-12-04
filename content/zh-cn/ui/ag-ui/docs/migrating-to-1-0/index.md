@@ -11,7 +11,7 @@ AG-UI 1.0 是第一个有规范支撑的版本：[schema](../spec/1.0/schema/) �
 
 协议层面的变化列在规范的 [Key Changes](../spec/1.0/changelog/) 中；本页不再重复它们，而是说明每一项对你现有代码意味着什么。
 
-## 哪些保持不变
+## 哪些保持不变 {#what-keeps-working}
 
 **0.x 的 Agent 可以继续与 1.0 客户端配合工作。** TypeScript 客户端带有一个始终启用的兼容边界，会转换它在传入流中遇到的已退役形态——五个 `THINKING_*` 事件会变成对应的 `REASONING_*`，遗留的 `binary` 内容部分会变成其媒体类型所指的媒体部分，历史上被接受的整字段可选 `null` 会在校验前变为缺失。每一次入站转换都会给出警告。这些兼容层（shim）及其替代方案和过期时间记录在 [`DEPRECATIONS.md`](https://github.com/ag-ui-protocol/ag-ui/blob/main/DEPRECATIONS.md) 中。它们的过期日期是暂定的——为每个 shim 编写之日起十二个月，如果 1.0 发布推迟，则重新设定——此后已退役的形态将完全停止工作。
 
@@ -21,7 +21,7 @@ AG-UI 1.0 是第一个有规范支撑的版本：[schema](../spec/1.0/schema/) �
 
 ***
 
-## 生产者：声明你的版本
+## 生产者：声明你的版本 {#producers-declare-your-version}
 
 1.0 的生产者必须在 `RUN_STARTED` 上声明它所使用的协议版本（参见[版本管理](../spec/1.0/basic/versioning/)）。该字段在 schema 中是可选的，因为它的缺失正是识别 1.0 之前生产者的方式。这意味着，当你自己构造事件时，没有 SDK 会替你添加它。请使用 SDK 的常量，绝不要手写字符串，也绝不要从 `RunAgentInput.protocolVersion` 回显版本：声明表达的是生产者自己的版本。
 
@@ -69,7 +69,7 @@ new RunStartedEvent
 
 TypeScript SDK 的变化是三者中最大的，因为协议的行为过去就是在这里定义的。
 
-### 省略整个可选 null 字段
+### 省略整个可选 null 字段 {#omit-whole-optional-null-fields}
 
 可选协议字段必须缺失，而不是 `null`，包括 `rawEvent`、`RUN_FINISHED.result` 和 `forwardedProps`。`EventEncoder` 和出站 HTTP 输入会在传输前省略这些字段。内存中的 Agent 也应发出规范形态。
 
@@ -79,7 +79,7 @@ TypeScript SDK 的变化是三者中最大的，因为协议的行为过去就�
 
 此兼容性仅限于上面列出的字段。事件或消息的 `metadata: null` 仍然无效，其他可选 null 也一样，例如 `TEXT_MESSAGE_START.name`、`RUN_ERROR.code`、`usage[].model`、`RunAgentInput.parentRunId`，以及嵌套在消息中的 `subagentRunId: null`。必需的 JSON 载荷（如 `CUSTOM.value`）以及 state、metadata 或其他应用数据中的 null 值仍然有效并被保留。
 
-### zod 是 `@ag-ui/core` 的可选 peer 依赖
+### zod 是 `@ag-ui/core` 的可选 peer 依赖 {#zod-is-an-optional-peer-dependency-of-ag-uicore}
 
 `@ag-ui/core` 的主入口只有类型和常量，从不加载 zod。校验器位于子路径上，导入它们需要 zod（`3.25.18` 或更新版本，或任意 `4.x`）：
 
@@ -103,7 +103,7 @@ npm install @ag-ui/core zod      # 如果你使用校验器
 npm install @ag-ui/client zod
 ```
 
-### 未知材料不再进入你的代码
+### 未知材料不再进入你的代码 {#unknown-material-no-longer-reaches-your-code}
 
 客户端在中间件之后只有唯一的强制执行阶段，覆盖所有路径。类型无法识别的事件会被丢弃并给出警告。已知事件上的未知属性会被剥离，并给出指名其路径的警告。协议定义字段上的*格式错误*的值——本该是字符串却给了数字——会使运行失败，这一点与以往相同。
 
@@ -111,7 +111,7 @@ npm install @ag-ui/client zod
 
 这同样适用于你发送的内容：`RunAgentInput` 上的未知键会在传输前被剥离。为此目的而存在的字段是 `forwardedProps`，它会将任意 JSON 原样传给 Agent。
 
-### 1.0 中更严格的行为
+### 1.0 中更严格的行为 {#behaviour-that-is-stricter-in-10}
 
 客户端过去执行较宽松、或只在一条路径上执行的两条规则，现在在所有地方生效。每一条都会把原本静默成功的事情变成失败的运行。
 
@@ -121,13 +121,13 @@ npm install @ag-ui/client zod
 
 **`RUN_ERROR` 保持不变，这是有意为之。** 生产者发送的 `RUN_ERROR` 是格式良好的流——Agent 诚实地报告其运行失败并不构成协议违规——因此客户端会接受它：事件被投递给 `onRunErrorEvent`，流继续，`runAgent()` 正常 resolve，与 0.x 完全一致。`RUN_ERROR` 之后的 `RUN_STARTED` 会在同一流中开始新的运行，该运行产生的一切都会被应用。如果你需要在运行报告自身失败时得到一个被拒绝的 promise，请从你自己的 `onRunErrorEvent` 订阅者中抛出；客户端不会替你做这件事。
 
-### 从公开 API 中退役
+### 从公开 API 中退役 {#retired-from-the-public-api}
 
 * 五个 `THINKING_*` 事件——枚举成员、类型、schema、工厂函数。请发出 `REASONING_*`；传入的 `THINKING_*` 流仍会由上述边界转换。
 * `BinaryInputContent`（`{ type: "binary" }`）。请使用带 `source` 的媒体部分——`image`、`audio`、`video`、`document`。传入的遗留部分仍会被转换。
 * `@ag-ui/client` 中的 `stripUnknown` 和 `StripResult`。它们是强制执行阶段的内部实现。
 
-### 重命名与类型变更
+### 重命名与类型变更 {#renames-and-type-changes}
 
 * `SubAgentInfo` → `SubagentInfo`，以及 `AgentCapabilities` 上的 `multiAgent.subAgents` → `subagents`。线上键随之变化，且没有别名：仍然携带 `subAgents` 的声明会将该键视为未知。协议在各处都将该词拼写为一个单词（`subagentRunId`）。
 * 在 TypeScript 类型上，`RunAgentInput.tools` 和 `.context` 是非可选的。线上缺失仍表示空；SDK 将其呈现为 `[]`，因此下游无需再做收窄。
@@ -138,7 +138,7 @@ npm install @ag-ui/client zod
 * 每个内容部分都有一个可选的 `id`，`TextPart` 具有媒体部分早已有的可选 `metadata`。
 * 能力上的 `execution.maxIterations` 和 `maxExecutionTime` 会按 JavaScript 安全范围内的非负整数进行校验。
 
-### 新增内容，值得了解
+### 新增内容，值得了解 {#new-and-worth-knowing}
 
 客户端会在每个 `RunAgentInput` 上声明 `protocolVersion: "1.0"`，并在 `RUN_STARTED` 上读取生产者的回应，当生产者使用的版本更新或无法解释时给出警告。将 `maxProtocolVersion` 固定为低于此客户端包自身版本的值会省略该字段，以照顾解析器会拒绝未知成员的对方。
 
@@ -150,11 +150,11 @@ Protobuf 解码会合并单值消息字段的重复出现，包括嵌套消息�
 
 Python SDK 是生产者侧的：它定义 Agent 发出内容的形态。变化较窄，但其中一项会影响任何解析其输出的人。
 
-### 缺失字段被省略，绝不为 `null`
+### 缺失字段被省略，绝不为 `null` {#absent-fields-are-omitted-never-null}
 
 没有值的字段会从 JSON 中省略，而不是写成 `null`。这在 1.0 之前、`ag-ui-protocol` 0.1.20 中就已发布，因此只有当你从更早的版本迁移时它才是一个迁移步骤——但它是最有可能影响任何解析 Agent 输出之代码的变化。使用 `if payload["parentMessageId"] is None` 或类似写法的读取方需要改为 `"parentMessageId" not in payload`。*作为值*的 `null`——元数据键下、状态快照内、JSON Patch 的 `add: null`——会被原样保留；只有代表整个缺失字段的 `null` 才会消失。
 
-### 生成的模型取代手写模型
+### 生成的模型取代手写模型 {#generated-models-replace-the-hand-written-ones}
 
 `ag_ui.core` 保留它导出的每个名称，除了下面退役和重命名的那些，现在从生成的源码重新导出，构造方式不变：蛇形命名（snake\_case）关键字参数，线上使用别名。有三处行为不同：
 
@@ -164,7 +164,7 @@ Python SDK 是生产者侧的：它定义 Agent 发出内容的形态。变化�
 
 校验仍然和以前一样宽容：未知键被保留，pydantic 的默认强制转换生效。严格的契约是规范的[测试夹具语料库](../spec/1.0/schema-files/)，而不是 SDK 模型。
 
-### 将 JSON Patch 条目作为对象读取
+### 将 JSON Patch 条目作为对象读取 {#read-json-patch-entries-as-objects}
 
 `StateDeltaEvent.delta` 和 `ActivityDeltaEvent.patch` 中的条目是类型化操作模型，即使你用字典构造事件也是如此。请将 `patch["path"]` 和 `patch.get("op")` 之类的字典读取替换为 `patch.path` 和 `patch.op`。通过线上发送的 JSON 不变。
 
@@ -184,13 +184,13 @@ assert patches == [{"op": "replace", "path": "/count", "value": 1}]
 
 同时支持旧版 SDK 字典和 1.0 模型的适配器可以保持字典条目不变，仅当条目是模型时才调用 `model_dump(by_alias=True)`。
 
-### 已退役
+### 已退役 {#retired}
 
 * `ag_ui.core`、`ag_ui.core.types` 和 `ag_ui.core.events` 中的 `MetadataMixin`。生成的协议模型已携带其元数据字段，因此这个独立辅助类不再导出。请移除该导入；对于继承了它的自定义模型，请继承 `ag_ui.core.types` 中的 `ConfiguredBaseModel` 并声明 `metadata: Optional[Metadata] = None`，同时从 `typing` 导入 `Optional`、从 `ag_ui.core` 导入 `Metadata`。
 * `THINKING_*` 事件。请发出 `REASONING_*`。没有生产者侧的 shim；TypeScript 客户端会在它那一侧转换旧流。
 * 作为*部分*的 `BinaryInputContent`：`ContentPart` 没有 `binary` 成员，携带它的消息会在 `RunAgentInput` 校验时被拒绝。该类本身在一个发布周期内仍可从 `ag_ui.core` 导入（参见 `DEPRECATIONS.md`），因此针对 0.x 编写的适配器仍然可以导入，其遗留分支只是永远不会运行；SDK 永远不会构造它。请使用媒体部分。
 
-### 已重命名
+### 已重命名 {#renamed}
 
 * `SubAgentInfo` → `SubagentInfo`；`MultiAgentCapabilities.sub_agents` → `subagents`（线上键 `subagents`）。`SubAgentInfo` 在一个发布周期内仍作为同一类的别名导出；旧字段和线上键则不再保留。
 * `ExecutionCapabilities.max_iterations` 和 `max_execution_time` 现在会拒绝负值。
@@ -204,21 +204,21 @@ assert patches == [{"op": "replace", "path": "/count", "value": 1}]
 
 .NET SDK 的跨度最大，因为它是最后一个仍在手写协议类型的 SDK，而且它获得了另外两个 SDK 已有的特性。
 
-### 生成的模型取代约 60 个手写类
+### 生成的模型取代约 60 个手写类 {#generated-models-replace-60-hand-written-classes}
 
 消费者看到的外表与从前相同，减去 schema 退役的内容：相同的 sealed 类、相同的 `[JsonPropertyName]` 线上名称、缺失成员在写入时省略。.NET 对未识别材料的宽容度不变——未知属性会被跳过，正如 `System.Text.Json` 一直以来的行为——因此不要期待并不存在的严格性。
 
 有一处行为比以前更宽容：SDK 没有对应模型的某种事件*类型*现在会被两个流读取器跳过并给出追踪警告，而不是结束流。单独解码单个未知事件时仍会抛出 `AGUIUnknownEventTypeException`。
 
-### 子代理
+### 子代理 {#subagents}
 
 `SUBAGENT_STARTED`、`SUBAGENT_FINISHED` 和 `SUBAGENT_ERROR` 具有模型、JSON 处理和 protobuf 映射器。`SubagentRunId` 是可携带归属信息的事件上的属性——不在基础事件上——因此按事件类型做 switch 的消费者需从具体类型读取它。[子代理规则](../spec/1.0/events/subagents/)规定了消费者必须如何处理它。
 
-### 已退役
+### 已退役 {#retired-1}
 
 * `AGUIBinaryInputContent`、其类型常量及其转换器分支。跨越 Microsoft.Extensions.AI 边界的 `DataContent` 或 `UriContent` 会变成其媒体类型所指的媒体部分，文件名放在该部分的元数据中。.NET 没有中间件层，也没有任何东西会转换传入的遗留部分：`{ "type": "binary" }` 部分是一个未知判别符，转换器会抛出 `JsonException`，导致整条消息的反序列化失败——以及携带它的快照或运行输入的反序列化失败。仍在发出遗留部分的生产者必须先升级，1.0 的 .NET 消费者才能读取它。
 
-### 重命名与类型变更
+### 重命名与类型变更 {#renames-and-type-changes-1}
 
 * `SubAgentInfo` → `SubagentInfo`；`MultiAgentCapabilities.SubAgents` → `Subagents`（线上键 `subagents`）。没有别名；旧键会被跳过。
 * `AgentCapabilities.Custom` 和 `IdentityCapabilities.Metadata` 是 `JsonElement?` 而不是 `IDictionary<string, object?>?`。请使用 `JsonSerializer.SerializeToElement(...)` 构建它们。
@@ -233,7 +233,7 @@ assert patches == [{"op": "replace", "path": "/count", "value": 1}]
 
 ***
 
-## 下一步该看什么
+## 下一步该看什么 {#where-to-look-next}
 
 * [Key Changes](../spec/1.0/changelog/) 页面，了解协议层面的差异，并附有指向规范的链接。
 * [Capabilities](../spec/1.0/basic/capabilities/)，了解一项声明在被规范之后现在要求什么。

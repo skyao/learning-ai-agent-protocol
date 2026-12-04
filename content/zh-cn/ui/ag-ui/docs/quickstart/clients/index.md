@@ -9,17 +9,17 @@ description: >
 
 > 展示：使用 AG-UI 和 Mastra 从零构建一个对话式 CLI Agent
 
-## 简介
+## 简介 {#introduction}
 
 客户端实现允许你**构建利用 AG-UI 事件驱动协议的对话式应用**。这种方式在用户与 AI Agent 之间建立直接接口，展示了对 AG-UI 协议的直接访问。
 
 客户端不必是 Web 应用。AG-UI 描述的是事件流，而不是渲染目标，因此任何能够消费这些事件并将其呈现给用户的东西都是客户端：Web 应用、下文构建的终端客户端、移动应用，或 Slack、Microsoft Teams 等聊天平台。[Channels SDK](https://github.com/CopilotKit/channels-sdk) 就是一种聊天平台实现，[OpenTag](https://github.com/CopilotKit/OpenTag) 则是完整的示例。
 
-## 何时使用客户端实现
+## 何时使用客户端实现 {#when-to-use-a-client-implementation}
 
 如果你想探索或改造 AG-UI 协议，构建自己的客户端会很有用。若用于生产环境，请使用功能完整的客户端，例如 [CopilotKit](https://copilotkit.ai)。
 
-## 你将构建什么
+## 你将构建什么 {#what-youll-build}
 
 在本指南中，我们将创建一个 CLI 客户端，它会：
 
@@ -30,7 +30,7 @@ description: >
 
 让我们开始吧！
 
-## 前置条件
+## 前置条件 {#prerequisites}
 
 在开始之前，请确保你已具备：
 
@@ -38,7 +38,7 @@ description: >
 * 一个 **OpenAI API key**
 * [pnpm](https://pnpm.io/) 包管理器
 
-### 1. 提供你的 OpenAI API key
+### 1. 提供你的 OpenAI API key {#1-provide-your-openai-api-key}
 
 首先，我们设置你的 API key：
 
@@ -47,7 +47,7 @@ description: >
 export OPENAI_API_KEY=your-api-key-here
 ```
 
-### 2. 安装 pnpm
+### 2. 安装 pnpm {#2-install-pnpm}
 
 如果你尚未安装 pnpm：
 
@@ -56,7 +56,7 @@ export OPENAI_API_KEY=your-api-key-here
 npm install -g pnpm
 ```
 
-## 第 1 步 – 初始化项目
+## 第 1 步 – 初始化项目 {#step-1-initialize-your-project}
 
 为你的 AG-UI 客户端创建一个新目录：
 
@@ -71,7 +71,7 @@ cd my-ag-ui-client
 pnpm init
 ```
 
-### 设置 TypeScript 和基础配置
+### 设置 TypeScript 和基础配置 {#set-up-typescript-and-basic-configuration}
 
 安装 TypeScript 和必要的开发依赖：
 
@@ -113,7 +113,7 @@ pnpm add -D typescript @types/node tsx
 }
 ```
 
-## 第 2 步 – 安装 AG-UI 和依赖
+## 第 2 步 – 安装 AG-UI 和依赖 {#step-2-install-ag-ui-and-dependencies}
 
 安装核心 AG-UI 包和依赖：
 
@@ -128,7 +128,7 @@ pnpm add @mastra/core @mastra/client-js @mastra/memory @mastra/libsql
 pnpm add zod
 ```
 
-## 第 3 步 – 创建你的 Agent
+## 第 3 步 – 创建你的 Agent {#step-3-create-your-agent}
 
 让我们创建一个基础的对话式 Agent。创建 `src/agent.ts`：
 
@@ -159,14 +159,14 @@ export const agent = new MastraAgent({
 })
 ```
 
-### Agent 中发生了什么？
+### Agent 中发生了什么？ {#whats-happening-in-the-agent}
 
 1. **MastraAgent** – 我们用 AG-UI 协议适配器包装一个 Mastra Agent
 2. **模型配置** – 我们使用 OpenAI 的 GPT-4o 以获得高质量响应
 3. **记忆设置** – 我们使用 LibSQL 配置持久化记忆以保存对话上下文
 4. **指令** – 我们为 Agent 提供进行有益对话的基本准则
 
-## 第 4 步 – 创建 CLI 界面
+## 第 4 步 – 创建 CLI 界面 {#step-4-create-the-cli-interface}
 
 现在让我们创建交互式聊天界面。创建 `src/index.ts`：
 
@@ -246,14 +246,14 @@ async function main() {
 main().catch(console.error)
 ```
 
-### CLI 界面中发生了什么？
+### CLI 界面中发生了什么？ {#whats-happening-in-the-cli-interface}
 
 1. **Readline 界面** – 我们创建一个交互式提示以接收用户输入
 2. **消息管理** – 我们将每次用户输入添加到 Agent 的对话历史中
 3. **事件处理** – 我们监听 AG-UI 事件以提供实时反馈
 4. **流式显示** – 我们在 Agent 响应生成时即时展示
 
-## 第 5 步 – 测试你的助手
+## 第 5 步 – 测试你的助手 {#step-5-test-your-assistant}
 
 让我们运行你的新 AG-UI 客户端：
 
@@ -279,7 +279,7 @@ Type your messages and press Enter. Press Ctrl+D to quit.
 
 你会看到 Agent 实时地以流式文本回复！
 
-## 第 6 步 – 理解 AG-UI 事件流
+## 第 6 步 – 理解 AG-UI 事件流 {#step-6-understanding-the-ag-ui-event-flow}
 
 让我们拆解发送消息时发生的过程：
 
@@ -289,17 +289,17 @@ Type your messages and press Enter. Press Ctrl+D to quit.
 4. **生成响应** – Agent 流式返回其响应
 5. **流式输出** – 你看到响应逐词出现
 
-### 你正在处理的事件类型：
+### 你正在处理的事件类型： {#event-types-youre-handling}
 
 * `onTextMessageStartEvent` – Agent 开始响应
 * `onTextMessageContentEvent` – 响应的每个分块
 * `onTextMessageEndEvent` – 响应完成
 
-## 第 7 步 – 添加工具功能
+## 第 7 步 – 添加工具功能 {#step-7-add-tool-functionality}
 
 现在你有了可用的聊天界面，让我们通过创建工具来添加一些真实世界的能力。我们先从一个天气工具开始。
 
-### 创建你的第一个工具
+### 创建你的第一个工具 {#create-your-first-tool}
 
 让我们创建一个 Agent 可以使用的天气工具。创建目录结构：
 
@@ -417,7 +417,7 @@ function getWeatherCondition(code: number): string {
 }
 ```
 
-### 天气工具中发生了什么？
+### 天气工具中发生了什么？ {#whats-happening-in-the-weather-tool}
 
 1. **工具定义** – 我们使用 Mastra 的 `createTool` 定义工具的接口
 2. **输入模式** – 我们指定工具接受一个 location 字符串
@@ -425,7 +425,7 @@ function getWeatherCondition(code: number): string {
 4. **API 集成** – 我们从 Open-Meteo 的免费天气 API 获取数据
 5. **数据处理** – 我们将天气代码转换为人类可读的天气状况
 
-### 更新你的 Agent
+### 更新你的 Agent {#update-your-agent}
 
 现在让我们更新 Agent 以使用天气工具。更新 `src/agent.ts`：
 
@@ -444,7 +444,7 @@ export const agent = new MastraAgent({
 })
 ```
 
-### 更新 CLI 以处理工具
+### 更新 CLI 以处理工具 {#update-your-cli-to-handle-tools}
 
 更新 `src/index.ts` 中的 CLI 界面以处理工具事件：
 
@@ -473,7 +473,7 @@ await agent.runAgent(
 )
 ```
 
-### 测试你的天气工具
+### 测试你的天气工具 {#test-your-weather-tool}
 
 现在重启应用并试着询问天气：
 
@@ -489,9 +489,9 @@ pnpm dev
 
 你会看到 Agent 使用天气工具获取真实数据并提供详细响应！
 
-## 第 8 步 – 添加更多功能
+## 第 8 步 – 添加更多功能 {#step-8-add-more-functionality}
 
-### 创建一个浏览器工具
+### 创建一个浏览器工具 {#create-a-browser-tool}
 
 让我们添加网页浏览能力。首先安装 `open` 包：
 
@@ -533,7 +533,7 @@ export const browserTool = createTool({
 })
 ```
 
-### 用两个工具更新你的 Agent
+### 用两个工具更新你的 Agent {#update-your-agent-with-both-tools}
 
 更新 `src/agent.ts`，加入这两个工具：
 
@@ -578,9 +578,9 @@ export const agent = new MastraAgent({
 
 现在你可以让助手打开网站："Open Google for me" 或 "Show me the weather website"。
 
-## 第 9 步 – 部署你的客户端
+## 第 9 步 – 部署你的客户端 {#step-9-deploy-your-client}
 
-### 构建你的客户端
+### 构建你的客户端 {#building-your-client}
 
 创建生产构建：
 
@@ -588,7 +588,7 @@ export const agent = new MastraAgent({
 pnpm build
 ```
 
-### 创建启动脚本
+### 创建启动脚本 {#create-a-startup-script}
 
 添加到你的 `package.json`：
 
@@ -613,7 +613,7 @@ pnpm build
 chmod +x dist/index.js
 ```
 
-### 全局链接
+### 全局链接 {#link-globally}
 
 全局安装你的 CLI：
 
@@ -623,31 +623,31 @@ pnpm link --global
 
 现在你可以在任何地方运行 `weather-assistant` 了！
 
-## 扩展你的客户端
+## 扩展你的客户端 {#extending-your-client}
 
 你的 AG-UI 客户端现在已经是一个坚实的基础。以下是一些增强思路：
 
-### 添加更多工具
+### 添加更多工具 {#add-more-tools}
 
 * **计算器工具** – 用于数学运算
 * **文件系统工具** – 用于读写文件
 * **API 工具** – 用于连接其他服务
 * **数据库工具** – 用于查询数据
 
-### 改进界面
+### 改进界面 {#improve-the-interface}
 
 * **丰富格式** – 使用 `chalk` 等库实现彩色输出
 * **进度指示器** – 为长时间操作显示加载状态
 * **配置文件** – 允许用户自定义设置
 * **命令行参数** – 支持不同的模式和选项
 
-### 添加持久化
+### 添加持久化 {#add-persistence}
 
 * **对话历史** – 保存并恢复聊天会话
 * **用户偏好** – 记住用户设置
 * **工具结果缓存** – 缓存开销较大的 API 调用
 
-## 分享你的客户端
+## 分享你的客户端 {#share-your-client}
 
 构建了有用的东西？考虑与社区分享：
 
@@ -656,7 +656,7 @@ pnpm link --global
 3. **创建文档** – 帮助他人理解并扩展你的工作
 4. **加入讨论** – 在 [AG-UI GitHub Discussions](https://github.com/orgs/ag-ui-protocol/discussions) 中分享你的经验
 
-## 结论
+## 结论 {#conclusion}
 
 你已经从零构建了一个完整的 AG-UI 客户端！你的天气助手演示了核心概念：
 

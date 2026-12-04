@@ -20,7 +20,7 @@ description: >
 dotnet add package AGUI.Server
 ```
 
-## 核心理念
+## 核心理念 {#the-core-idea}
 
 你不需要学习新的 Agent 编程模型。你托管的是一个 `IChatClient`。
 
@@ -28,7 +28,7 @@ dotnet add package AGUI.Server
 消息和选项，调用你的聊天客户端，然后把流式返回的
 `ChatResponseUpdate` 值转换回 AG-UI 协议事件。
 
-## 依赖项
+## 依赖项 {#what-it-depends-on}
 
 `AGUI.Server` 有意保持精简：
 
@@ -44,7 +44,7 @@ ASP.NET Core）。它也不依赖 .NET AG-UI 客户端包。服务端和客户�
 >
 > 服务端包的目标框架为 `net10.0`、`net9.0` 和 `net8.0`。
 
-## 托管层负责的内容
+## 托管层负责的内容 {#what-the-hosting-layer-handles}
 
 托管层为你处理协议细节：
 
@@ -60,7 +60,7 @@ ASP.NET Core）。它也不依赖 .NET AG-UI 客户端包。服务端和客户�
   中断映射为 AG-UI 事件
 * 把结果作为 Server-Sent Events 流式发送
 
-## 验证与框架归属
+## 验证与框架归属 {#verification-and-framework-ownership}
 
 服务端测试验证 `RunAgentInput` 会变成 `ChatMessage` 和
 `ChatOptions`，恢复载荷会变成标准 MEAI 响应内容，生命周期
@@ -81,7 +81,7 @@ Microsoft Agent Framework 可以使用 `AGUI.Server` 完成通用桥接，然后
 通过 `AGUIStreamOptions` 或原始 AG-UI 事件映射它自己的工作流、步骤和
 Agent 事件。
 
-## 服务端与客户端配合使用
+## 服务端与客户端配合使用 {#server-and-client-together}
 
 在构建 AG-UI 服务端时使用 `AGUI.Server`。当 .NET 代码需要把
 AG-UI 端点作为 `IChatClient` 消费时，使用

@@ -77,7 +77,7 @@ var input = new RunAgentInput
 
 `Metadata` 遵循协议中其他所有位置元数据的相同约定：键开放，任意 JSON 值都允许出现在某个键下，包括 `null`；对象本身可以缺失或是对象，但在传输上绝不为 `null`；`ag-ui` 键（`AGUIMetadata.ReservedKey`）保留。恢复条目是请求字段，因此不会向其中合并任何内容；参见[元数据](../../../../concepts/metadata/#resume-entries)。对于非工具中断，托管层会将其带到 `InterruptResponseContent.Metadata` 上，`AGUIChatClient` 会把它从 `InterruptResponseContent` 复制到它发送的条目上。工具审批条目通过 MEAI 自身的审批内容类型转换，这些类型没有元数据表面——如果需要在那里读取元数据，请从 `RunAgentInput.Resume` 的原始条目中读取。
 
-## 消息类型
+## 消息类型 {#message-types}
 
 消息构成一个以 `AGUIMessage` 为根的封闭层次结构。基类型只携带每个角色共有的字段：`Id`、`Role` 和 `Metadata`。诸如 `content`、`name`、`encryptedValue`、`toolCalls` 和 `toolCallId` 等角色专属属性声明在密封的角色类上。
 
@@ -99,7 +99,7 @@ public abstract class AGUIMessage
 }
 ```
 
-### 角色
+### 角色 {#roles}
 
 `Role` 属性返回 `AGUIRoles` 中的一个小写常量：
 
@@ -426,7 +426,7 @@ var capabilities = new AgentCapabilities
 
 协议级概念和使用模式参见[能力](../../../../concepts/capabilities/)。
 
-## 序列化
+## 序列化 {#serialization}
 
 所有协议类型都注册在 `AGUIJsonSerializerContext` 中，这是一个源生成的 `JsonSerializerContext`。在对 AOT 敏感的代码中序列化协议类型时请使用它。
 

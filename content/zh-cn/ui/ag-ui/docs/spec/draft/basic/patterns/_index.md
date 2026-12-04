@@ -24,7 +24,7 @@ description: >
 [前端工具调用](../../events/tool-calls/#frontend-tools)留待
 未答复，并在下一次输入的消息中答复。
 
-## 流式传输
+## 流式传输 {#streaming}
 
 长值分片到达：一个 `*_START` 开启一项，内容
 事件扩展它，一个 `*_END` 关闭它——或者用分块简写把
@@ -41,7 +41,7 @@ sequenceDiagram
 
 参见[流式消息](./streaming/)。
 
-## 快照与增量
+## 快照与增量 {#snapshot-and-delta}
 
 会演进的值——Agent 状态、活动、对话本身——以
 替换整体的快照和修正的增量来承载，增量以 RFC 6902 JSON Patch 表示。
@@ -57,7 +57,7 @@ sequenceDiagram
 
 参见[快照与增量](./snapshots/)。
 
-## 中断与恢复
+## 中断与恢复 {#interrupt-and-resume}
 
 需要外部某种东西——一次批准、一个缺失的值——的运行
 以中断结果结束，而从中继续的运行会在其输入中携带
@@ -77,7 +77,7 @@ sequenceDiagram
 
 参见[中断与恢复](./interrupt-resume/)。
 
-## 新增模式
+## 新增模式 {#adding-patterns}
 
 所有协议特性都由这些模式构建。新增模式的协议修订
 在本页定义它。传输无需改动即可承载新模式，因为模式完全以事件和

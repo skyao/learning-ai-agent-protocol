@@ -9,7 +9,7 @@ description: >
 
 活动是并非对话内容的结构化进度——正在进行的搜索、逐步填充的清单、由 UI 渲染为自身部件的某个步骤。它以消息的形式实体化，从而在序列中保留自己的位置，但其内容是对象，而不是文本。
 
-## 事件
+## 事件 {#events}
 
 活动绑定[快照–增量模式](../../basic/patterns/snapshots/)，以每条活动消息为范围，并通过 `messageId` 匹配。
 
@@ -41,11 +41,11 @@ description: >
 * 打补丁后的结果 MUST 仍是对象：按模式，`content` 就是对象，生产者 MUST NOT 发送其应用结果会使其变成其他东西的补丁——比如根替换。不要求消费者检测这种违规。
 * 补丁失败处理属于[模式](../../basic/patterns/snapshots/#when-a-patch-does-not-apply)的范畴，并通过同一 `messageId` 的新快照重新同步。
 
-## 对话中的活动消息
+## 对话中的活动消息 {#activity-messages-in-the-conversation}
 
 活动消息以固定 role `activity` 出现在历史中。它是供消费者渲染的材料，而不是 Agent 从中恢复的对话：消费者 MUST 在[运行输入](../../basic/run-input/)中发送的 `messages` 里剥离活动消息。活动消息如何挺过 `MESSAGES_SNAPSHOT`，在该[事件](../state/#messages_snapshot)的说明中规定。
 
-## 消息流程
+## 消息流程 {#message-flow}
 
 ```mermaid
 sequenceDiagram
@@ -59,11 +59,11 @@ sequenceDiagram
     Note over UI: 组件在原位更新
 ```
 
-## 数据类型
+## 数据类型 {#data-types}
 
 [`ActivitySnapshotEvent`](../../schema/#activitysnapshotevent)、[`ActivityDeltaEvent`](../../schema/#activitydeltaevent) 和 [`ActivityMessage`](../../schema/#activitymessage) 由[模式参考](../../schema/)定义。[`ActivityMessage`](../../schema/#activitymessage) 独立存在，而不是组合基础消息，因为它的内容是对象而不是字符串。
 
-## 错误处理
+## 错误处理 {#error-handling}
 
 格式错误的活动事件作为格式错误的已知值是致命的。两种被容忍的失败——针对缺失消息或非活动消息的增量，以及格式良好但无法应用的补丁——会告警并跳过，如上所述；两者都会让生产者与消费者可能对该活动产生分歧，而生产者下一次的快照会修复这一点。
 

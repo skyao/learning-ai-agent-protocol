@@ -21,7 +21,7 @@ Agent 用户交互协议 SDK 采用基于流的、以事件驱动的架构，并
 from ag_ui.core import ...
 ```
 
-## 类型
+## 类型 {#types}
 
 表示系统构建块的核心数据结构：
 
@@ -35,7 +35,7 @@ from ag_ui.core import ...
 >
 > ag\_ui.core 包中所有类型的完整文档
 
-## 事件
+## 事件 {#events}
 
 驱动 Agent 与前端之间通信的事件：
 

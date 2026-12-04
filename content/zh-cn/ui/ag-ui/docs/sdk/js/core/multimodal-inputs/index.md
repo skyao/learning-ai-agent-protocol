@@ -39,16 +39,16 @@ const message: UserMessage = {
 }
 ```
 
-## 来源类型
+## 来源类型 {#source-types}
 
 使用 `source.type` 描述载荷的交付方式：
 
 * `data`：内联 base64 载荷，`mimeType` 必填
 * `url`：HTTP(S) 或 data URL，`mimeType` 可选
 
-## 常见用例
+## 常见用例 {#common-use-cases}
 
-### 视觉问答
+### 视觉问答 {#visual-qa}
 
 ```typescript
 {
@@ -65,7 +65,7 @@ const message: UserMessage = {
 }
 ```
 
-### 音频转写
+### 音频转写 {#audio-transcription}
 
 ```typescript
 {
@@ -81,7 +81,7 @@ const message: UserMessage = {
 }
 ```
 
-### 混合媒体比较
+### 混合媒体比较 {#mixed-media-comparison}
 
 ```typescript
 {

@@ -9,7 +9,7 @@ description: >
 
 Agent User Interaction Protocol（AG-UI）构建在灵活、事件驱动的架构之上，使前端应用与 AI Agent 之间能够进行无缝、高效的通信。本文介绍核心的架构组件与概念。
 
-## 设计原则
+## 设计原则 {#design-principles}
 
 AG-UI 的设计目标是轻量且尽可能少做规定，从而易于集成到各种 Agent 实现中。协议的灵活性来自其简单的需求：
 
@@ -25,7 +25,7 @@ AG-UI 的设计目标是轻量且尽可能少做规定，从而易于集成到�
 
 这种务实的方式使 AG-UI 易于采用，无需对现有 Agent 实现或前端应用做重大改动。
 
-## 架构概览
+## 架构概览 {#architectural-overview}
 
 AG-UI 采用客户端-服务端架构，标准化 Agent 与应用之间的通信：
 
@@ -65,9 +65,9 @@ flowchart LR
 * **Agent**：处理请求并生成流式响应的后端 AI Agent。
 * **安全代理（Secure Proxy）**：提供额外能力并充当安全代理的后端服务。
 
-## 核心组件
+## 核心组件 {#core-components}
 
-### 协议层
+### 协议层 {#protocol-layer}
 
 AG-UI 的协议层为 Agent 通信提供了灵活的基础。
 
@@ -97,7 +97,7 @@ class MyAgent extends AbstractAgent {
 }
 ```
 
-### 标准 HTTP 客户端
+### 标准 HTTP 客户端 {#standard-http-client}
 
 AG-UI 提供了标准 HTTP 客户端 `HttpAgent`，可用于连接任何端点：该端点接受请求体类型为 `RunAgentInput` 的 POST 请求，并发送 `BaseEvent` 对象流。
 
@@ -112,7 +112,7 @@ AG-UI 提供了标准 HTTP 客户端 `HttpAgent`，可用于连接任何端点�
   * 高性能且节省空间的定制传输
   * 面向生产环境的稳健二进制序列化
 
-### 消息类型
+### 消息类型 {#message-types}
 
 AG-UI 为 Agent 通信的不同方面定义了几类事件：
 
@@ -136,7 +136,7 @@ AG-UI 为 Agent 通信的不同方面定义了几类事件：
 * **特殊事件**
   * `RAW`、`CUSTOM`
 
-## 运行 Agent
+## 运行 Agent {#running-agents}
 
 要运行一个 Agent，你需要创建客户端实例并执行它：
 
@@ -167,7 +167,7 @@ agent.runAgent({
 });
 ```
 
-## 状态管理
+## 状态管理 {#state-management}
 
 AG-UI 通过专门的事件提供高效的状态管理：
 
@@ -177,7 +177,7 @@ AG-UI 通过专门的事件提供高效的状态管理：
 
 这些事件以最少的数据传输实现高效的客户端状态管理。
 
-## 工具与移交
+## 工具与移交 {#tools-and-handoff}
 
 AG-UI 通过标准化事件支持 Agent 之间的移交和工具使用：
 
@@ -185,7 +185,7 @@ AG-UI 通过标准化事件支持 Agent 之间的移交和工具使用：
 * 工具调用以 `TOOL_CALL_START` → `TOOL_CALL_ARGS` → `TOOL_CALL_END` 事件序列的形式流式传输
 * Agent 可以移交给其他 Agent，并保持上下文连续性
 
-## 事件
+## 事件 {#events}
 
 AG-UI 中的所有通信都基于带类型的事件。每个事件都继承自 `BaseEvent`：
 

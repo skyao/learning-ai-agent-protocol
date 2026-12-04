@@ -9,7 +9,7 @@ description: >
 
 Agent 是 AG-UI 协议中处理请求并生成响应的核心组件。它们为前端应用建立了一种标准化的方式，通过一致的接口与 AI 服务通信，而与底层实现无关。
 
-## 什么是 Agent？
+## 什么是 Agent？ {#what-is-an-agent}
 
 在 AG-UI 中，Agent 是一个类，它：
 
@@ -25,7 +25,7 @@ Agent 可以被实现为连接任何 AI 服务，包括：
 * 检索增强生成（RAG）系统
 * 多 Agent 系统
 
-## Agent 架构
+## Agent 架构 {#agent-architecture}
 
 AG-UI 中的所有 Agent 都继承 `AbstractAgent` 类，该类为以下能力提供基础：
 
@@ -44,7 +44,7 @@ class MyAgent extends AbstractAgent {
 }
 ```
 
-### 核心组件
+### 核心组件 {#core-components}
 
 AG-UI Agent 包含几个关键组件：
 
@@ -54,7 +54,7 @@ AG-UI Agent 包含几个关键组件：
 4. **事件**：用于与客户端通信的标准化消息
 5. **工具**：Agent 可用于与外部系统交互的函数
 
-## Agent 类型
+## Agent 类型 {#agent-types}
 
 AG-UI 提供不同的 Agent 实现以满足各种需求：
 
@@ -77,7 +77,7 @@ const agent = new HttpAgent({
 })
 ```
 
-### 自定义 Agent
+### 自定义 Agent {#custom-agents}
 
 你可以通过继承 `AbstractAgent` 创建自定义 Agent 来集成任何 AI 服务：
 
@@ -91,9 +91,9 @@ class CustomAgent extends AbstractAgent {
 }
 ```
 
-## 实现 Agent
+## 实现 Agent {#implementing-agents}
 
-### 基本实现
+### 基本实现 {#basic-implementation}
 
 要创建自定义 Agent，请继承 `AbstractAgent` 类并实现必需的 `run` 方法：
 
@@ -157,11 +157,11 @@ class SimpleAgent extends AbstractAgent {
 }
 ```
 
-## Agent 能力
+## Agent 能力 {#agent-capabilities}
 
 AG-UI 协议中的 Agent 提供丰富的能力，支持复杂的 AI 交互：
 
-### 交互式通信
+### 交互式通信 {#interactive-communication}
 
 Agent 通过事件流与前端应用建立双向通信通道。这实现了：
 
@@ -170,7 +170,7 @@ Agent 通过事件流与前端应用建立双向通信通道。这实现了：
 * 长时间运行操作的进度指示
 * 双向的结构化数据交换
 
-### 工具使用
+### 工具使用 {#tool-usage}
 
 Agent 可以使用工具执行操作并访问外部资源。重要的是，工具由前端应用定义并传入 Agent，从而形成灵活且可扩展的系统：
 
@@ -224,7 +224,7 @@ agent.runAgent({
 
 通过工具机制让 AI 了解人类的决策，应用可以保持上下文，并在用户与 AI 助手之间创造更自然的协作体验。
 
-### 状态管理
+### 状态管理 {#state-management}
 
 Agent 维护跨交互持久存在的结构化状态。该状态可以：
 
@@ -246,7 +246,7 @@ agent.runAgent().subscribe((event) => {
 })
 ```
 
-### 多 Agent 协作
+### 多 Agent 协作 {#multi-agent-collaboration}
 
 AG-UI 支持 Agent 之间的移交与协作：
 
@@ -257,7 +257,7 @@ AG-UI 支持 Agent 之间的移交与协作：
 
 例如，通用助手 Agent 可以在需要编程帮助时移交给专门的编码 Agent，同时传递对话上下文和具体要求。
 
-### 人类参与的工作流
+### 人类参与的工作流 {#human-in-the-loop-workflows}
 
 Agent 支持人类干预和协助：
 
@@ -268,7 +268,7 @@ Agent 支持人类干预和协助：
 
 这使应用中的 Agent 成为协作伙伴，而不是自主系统。
 
-### 对话记忆
+### 对话记忆 {#conversational-memory}
 
 Agent 维护完整的对话消息历史：
 
@@ -289,7 +289,7 @@ agent.messages.push({
 })
 ```
 
-### 元数据与插桩
+### 元数据与插桩 {#metadata-and-instrumentation}
 
 Agent 可以发出关于其内部过程的元数据：
 
@@ -300,7 +300,7 @@ Agent 可以发出关于其内部过程的元数据：
 
 这使前端能够透明地展示 Agent 的决策过程，帮助用户理解结论是如何得出的。
 
-## 使用 Agent
+## 使用 Agent {#using-agents}
 
 实现或实例化 Agent 后，你可以这样使用它：
 
@@ -341,7 +341,7 @@ agent
   })
 ```
 
-## Agent 配置
+## Agent 配置 {#agent-configuration}
 
 Agent 通过构造函数接受配置：
 
@@ -366,7 +366,7 @@ const agent = new HttpAgent({
 })
 ```
 
-## Agent 状态管理
+## Agent 状态管理 {#agent-state-management}
 
 AG-UI Agent 跨交互维护状态：
 
@@ -381,7 +381,7 @@ console.log(agent.messages)
 const clonedAgent = agent.clone()
 ```
 
-## 结论
+## 结论 {#conclusion}
 
 Agent 是 AG-UI 协议的基础，提供了一种将前端应用与 AI 服务连接起来的标准化方式。通过实现 `AbstractAgent` 类，你可以为任何 AI 服务创建自定义集成，同时为你的应用保持一致接口。
 

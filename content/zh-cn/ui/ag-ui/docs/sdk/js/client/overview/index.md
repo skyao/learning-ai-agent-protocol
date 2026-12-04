@@ -49,7 +49,7 @@ npm install @ag-ui/client
 > 开箱即用的 Agent 连接 HTTP 实现，采用高效的
 > 事件编码格式
 
-## 中间件
+## 中间件 {#middleware}
 
 通过灵活的中间件系统转换并拦截流经 Agent 的事件流：
 

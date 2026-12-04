@@ -12,7 +12,7 @@ description: >
 
 AG-UI 采用基于流的、以事件驱动的架构。事件是从 Agent 后端到前端 UI 的通信单位。在 .NET 中，每个协议事件都派生自 `BaseEvent`，并带有一个 `type` 鉴别符。
 
-## 事件类型常量
+## 事件类型常量 {#event-type-constants}
 
 `AGUIEventTypes` 定义了 SCREAMING\_SNAKE\_CASE 的传输鉴别符：
 
@@ -68,7 +68,7 @@ public abstract class BaseEvent
 
 `Metadata` 按键开放：任意 JSON 值都允许出现在某个键下，包括 `null`。对象可以缺失，但存在的对象绝不为 `null`——显式的 `null` 会被读回为缺失，缺失的对象会从传输中省略，而不是序列化为 `null`。`AGUIMetadata.ReservedKey`（`"ag-ui"`）保留给 AG-UI 自用。
 
-## 生命周期事件
+## 生命周期事件 {#lifecycle-events}
 
 生命周期事件表示运行和步骤的生命周期。
 
@@ -206,7 +206,7 @@ var evt = new StepFinishedEvent { StepName = "plan" };
 | `Type` | `type` | `"STEP_FINISHED"` | 事件鉴别符 |
 | `StepName` | `stepName` | `string` | 步骤名称 |
 
-## 文本消息事件
+## 文本消息事件 {#text-message-events}
 
 文本消息事件以开始/内容/结束序列流式传输助手文本。
 
@@ -255,7 +255,7 @@ var evt = new TextMessageEndEvent { MessageId = "msg-1" };
 | `Type` | `type` | `"TEXT_MESSAGE_END"` | 事件鉴别符 |
 | `MessageId` | `messageId` | `string` | 开始事件中的消息 ID |
 
-## 工具调用事件
+## 工具调用事件 {#tool-call-events}
 
 工具调用事件流式传输工具调用参数以及可选的服务端结果。
 
@@ -324,7 +324,7 @@ var evt = new ToolCallResultEvent
 | `Content` | `content` | `string` | 工具结果内容 |
 | `Role` | `role` | `string?` | 可选角色，通常为 `"tool"` |
 
-## 状态管理事件
+## 状态管理事件 {#state-management-events}
 
 状态事件同步前端状态和消息历史。
 
@@ -381,7 +381,7 @@ var evt = new MessagesSnapshotEvent
 | `Type` | `type` | `"MESSAGES_SNAPSHOT"` | 事件鉴别符 |
 | `Messages` | `messages` | `IList<AGUIMessage>` | 完整的消息列表 |
 
-## 推理事件
+## 推理事件 {#reasoning-events}
 
 推理事件暴露模型或 Agent 的推理流。它们可以在消息历史中创建和更新 `AGUIReasoningMessage` 条目。
 
@@ -488,7 +488,7 @@ var evt = new ReasoningEncryptedValueEvent
 | `EntityId` | `entityId` | `string` | 消息或工具调用 ID |
 | `EncryptedValue` | `encryptedValue` | `string` | 不透明的加密值 |
 
-## 活动事件
+## 活动事件 {#activity-events}
 
 活动事件为 UI 渲染器携带结构化的进度状态。
 
@@ -532,7 +532,7 @@ var evt = new ActivityDeltaEvent
 | `ActivityType` | `activityType` | `string` | 活动鉴别符 |
 | `Patch` | `patch` | `JsonElement` | 活动 JSON Patch 负载 |
 
-## 子代理事件
+## 子代理事件 {#subagent-events}
 
 这些事件报告 Agent 将工作委派给子代理，因此前端可以把输出归因到产生它的子代理。归因本身通过大多数其他事件类型上的可选 `SubagentRunId` 传递。
 
@@ -595,7 +595,7 @@ var evt = new SubagentErrorEvent
 | `Message` | `message` | `string` | 人类可读的错误消息 |
 | `Code` | `code` | `string?` | 可选的错误代码 |
 
-### 其他事件上的归因
+### 其他事件上的归因 {#attribution-on-other-events}
 
 大多数事件类型都提供可选的 `SubagentRunId`。不带该字段的事件属于父 Agent，因此从不设置该字段的流的行为与子代理出现之前完全一致。
 
@@ -605,7 +605,7 @@ var evt = new SubagentErrorEvent
 
 当事件被转换为 `Microsoft.Extensions.AI` 类型时，归因会保留在 `ChatMessage.AdditionalProperties` 的 `agui.subagentRunId` 键下，因为这些类型没有专门用于它的字段。
 
-## 特殊事件
+## 特殊事件 {#special-events}
 
 ### RawEvent
 
@@ -643,7 +643,7 @@ var evt = new CustomEvent
 | `Name` | `name` | `string` | 自定义事件名称 |
 | `Value` | `value` | `JsonElement?` | 可选的自定义负载 |
 
-## 序列化
+## 序列化 {#serialization}
 
 `BaseEvent` 使用基于 `type` 字段的鉴别式 JSON 转换器。所有具体事件类型都注册在 `AGUIJsonSerializerContext` 中。
 
