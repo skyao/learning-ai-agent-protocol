@@ -33,7 +33,7 @@ description: >
 | 推送通知 | 推送规则 + Push Gateway |
 | 加密 | 开启 `m.room.encryption` |
 | 团队组织 | Space |
-| 对接钉钉、飞书、企业微信等 | 桥接器（同样是 AppService），把外部 IM 的用户映射成 Matrix 虚拟用户 |
+| 对接钉钉、飞书、企业微信等 | 桥接器（同样是 AppService），把外部 IM 的用户映射成 Matrix 虚拟用户；钉钉、飞书只开放机器人接口，有不少限制，见[对接钉钉、飞书](../external-im/) |
 
 自己的 Web 应用在这里只是一个 Matrix 客户端，用 matrix-js-sdk 或 matrix-rust-sdk（WASM）实现。Element 等客户端可以同时使用同一个账号和房间。
 

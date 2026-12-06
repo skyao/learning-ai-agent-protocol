@@ -313,6 +313,8 @@ Manager 有一个"主通知频道"（`~/primary-channel.json`，见 `manager/age
 | 身份 | 同一个 Agent 同时持有多个 IM 账号（Matrix 用户、钉钉机器人……），各平台会话互相独立；跨平台的衔接靠 `replyRoute` 和 Leader 中转 |
 | 与桥接方案对比 | 标准 Matrix 桥接会把钉钉群映射成一个 Matrix 房间，两边看到同样的消息；AgentTeams 没有这样做 |
 
+如果不回避这个问题、要让钉钉、飞书用户也参与协作，本站的设计见[对接钉钉、飞书](../external-im/)。
+
 ## Matrix 只管通信
 
 AgentCore 文章的分工说得很清楚：
@@ -335,7 +337,7 @@ AgentCore 文章的分工说得很清楚：
 | 任务状态 | 独立的任务服务 | 状态事件或任务服务；AG-UI 活动消息给自己的客户端 |
 | 富前端 | 开源版没有，只用 Matrix 客户端；AgentCore 列出了 AG-UI 接入 | Matrix + AG-UI 双通道，见[与 AG-UI 联合](../with-ag-ui/) |
 | 文件 | MinIO，消息里放引用 | Matrix 媒体仓库（`m.file`） |
-| 钉钉、飞书 | 运行时上并列的 IM 频道，只做需求入口和通知；协作在 Matrix 任务房间，结果按 `replyRoute` 发回 | 桥接器（AppService）把外部 IM 用户映射成 Matrix 虚拟用户，见[三个场景](../scenarios/) |
+| 钉钉、飞书 | 运行时上并列的 IM 频道，只做需求入口和通知；协作在 Matrix 任务房间，结果按 `replyRoute` 发回 | 平台层的外部 IM 适配器（AppService），按群选择入口模式或镜像模式，见[对接钉钉、飞书](../external-im/) |
 | 凭证与工具 | Higress 网关托管 MCP 和凭证 | 网关与工具侧控制，不由房间决定 |
 
 资料里没有说明 AgentTeams 怎么处理流式输出、自定义事件类型和端到端加密。

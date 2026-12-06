@@ -80,5 +80,6 @@ flowchart LR
 5. [分工与选型](division/)：职责划分规则、任务与产物放在哪里、四种组合模式、什么场景用哪个、常见误用、演进路径
 6. [与 AG-UI 联合](with-ag-ui/)：模式 3 的详细设计：架构、入口、字段映射、流式、中断、历史
 7. [三个场景](scenarios/)：人和人、人和 Agent、多人多 Agent 群聊
-8. [阿里 AgentTeams 案例](agentteams/)
-9. [参考资料](reference/)
+8. [对接钉钉、飞书](external-im/)：机器人接口的限制、三种方案、外部 IM 适配器的入口模式与镜像模式
+9. [阿里 AgentTeams 案例](agentteams/)
+10. [参考资料](reference/)
