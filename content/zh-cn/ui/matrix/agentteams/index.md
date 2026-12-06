@@ -7,7 +7,7 @@ description: >
   阿里 AgentScope 团队开源的多 Agent 协作系统：人和 Agent 在 Matrix 房间里协作，任务、权限、凭证、文件放在 Matrix 之外
 ---
 
-> 依据：[agentscope-ai/AgentTeams](https://github.com/agentscope-ai/AgentTeams) README 与发布记录、[阿里云 AgentTeams 产品页](https://www.aliyun.com/product/agentteams)、[What Does Alibaba Cloud's Agent Infra Look Like](https://www.alibabacloud.com/blog/what-does-alibaba-clouds-agent-infra-look-like_603177)（2026-05-26）、[AgentTeams 深度解析](https://www.cnblogs.com/itech/p/23206961)（博客园 iTech，2026-10-06）、[阿里云 AgentCore 多 Agent 协作架构及实践](https://www.cnblogs.com/alisystemsoftware/p/23577216)（阿里云云原生，2026-11-06），2026-12 查阅；另在仓库源码（提交 `74de68f`，2026-12-02）中检索了 AG-UI、A2A 的使用情况，并阅读了仓库内的设计文档和发布博客。
+> 依据：[agentscope-ai/AgentTeams](https://github.com/agentscope-ai/AgentTeams) README 与发布记录、[阿里云 AgentTeams 产品页](https://www.aliyun.com/product/agentteams)、[What Does Alibaba Cloud's Agent Infra Look Like](https://www.alibabacloud.com/blog/what-does-alibaba-clouds-agent-infra-look-like_603177)（2026-05-26）、[AgentTeams 深度解析](https://www.cnblogs.com/itech/p/23206961)（博客园 iTech，2026-10-06）、[阿里云 AgentCore 多 Agent 协作架构及实践](https://www.cnblogs.com/alisystemsoftware/p/23577216)（阿里云云原生，2026-11-06），2026-12 查阅；另在仓库源码（提交 `74de68f`，2026-12-02）中检索了 AG-UI、A2A 的使用情况，并阅读了仓库内的设计文档和发布博客；Agent 如何接入 Matrix 一节依据提交 `9f87023`（2026-12-06）的源码。
 
 ## 是什么
 
@@ -55,7 +55,7 @@ flowchart TB
 |---|---|
 | 房间 | 每个房间都有用户、Manager 和相关 Worker；每个 Worker 也有自己的房间 |
 | 角色 | Manager（Leader）负责意图理解、任务拆分、进度监控；Worker 执行。人可以是配置团队的管理员，也可以是判断和验收结果的负责人 |
-| 加入 | 发布记录提到 Leader 和 Worker 在收到邀请后显式加入团队房间；接入方式用了 Matrix AppService 和人类用户的 SSO |
+| 加入 | 发布记录提到 Leader 和 Worker 在收到邀请后显式加入团队房间；人类用户用 SSO 登录。Agent 怎么收发消息见[下一节](#agent-怎么接入-matrix) |
 | 任务模型（AgentCore 文章） | Task：整体任务（目标、团队、验收要求）；SubTask：分工（谁做什么、依赖、状态）；Result：交付（产物、版本、评审意见） |
 | 凭证 | Worker 只拿 consumer token，真实的 API Key、GitHub PAT 留在网关 |
 | 文件 | MinIO 共享文件系统，Matrix 消息里只放引用 |
@@ -135,6 +135,77 @@ flowchart TB
 
 iTech 文章的分析与此一致：IM 天然提供可见性、人工介入和现成的客户端生态。
 
+## Agent 怎么接入 Matrix
+
+一个常见的疑问：只用 Matrix，难道每个 Agent 都要自己支持 Matrix 协议？
+
+答案是 Agent 确实直接说 Matrix，但这件事**由 Agent 运行时（Harness）的"Matrix 频道"层负责，LLM 和业务逻辑感知不到**。AgentTeams 不自己实现 Agent，而是托管现成的运行时（OpenClaw、QwenPaw、Hermes）。这些运行时本来就把"接入 IM"做成可插拔的频道，和接 Telegram、Slack 一样，Matrix 只是其中一个。频道层把房间消息转成运行时内部的用户输入，再把 LLM 的回复发回房间。
+
+### 三条接入路径
+
+| 方式 | 用于 | 做法 | 源码位置 |
+|---|---|---|---|
+| 运行时自带的 Matrix 频道 + 配置投影 | OpenClaw（托管镜像默认） | 用 OpenClaw 上游的 `extensions/matrix` 频道；AgentTeams 只把契约写进 `openclaw.json` 的 `channels.matrix`，"纯文件投影"，不调用 `openclaw`、不访问网络 | `plugins/agentteams-matrix/adapters/openclaw/`；控制器侧 `buildMatrixChannelConfig`（`agentteams-controller/internal/agentconfig/generator.go`） |
+| Harness 原生 Matrix 频道 | QwenPaw、Hermes | 在各自的 Harness 仓库里实现 | `agentteams-harness-qwenpaw/adapters/matrix`、`agentteams-harness-hermes/plugins/platforms/matrix` |
+| Matrix sidecar | OpenClaw 可选路径 | 共享的 Python Matrix 核心作为独立进程，负责 sync、E2EE、历史、mentions、媒体；运行时通过 Unix socket 上的简单协议和它通信 | `plugins/agentteams-matrix/core/`（`sidecar.py`、`transport.py` 等）；OpenClaw 侧插件在 `agentteams-harness-openclaw` |
+
+插件 README 说明，sidecar 插件源码已移到 OpenClaw Harness 仓库，"托管镜像默认仍使用原生 Matrix"。
+
+### 运行时无关的契约
+
+`plugins/agentteams-matrix/contract.yaml` 描述一个 Agent 的 Matrix 接入参数，作为唯一的真实来源；各运行时的适配器只负责把它转换成自己的配置格式，"不重新声明传输行为"：
+
+```yaml
+matrix:
+  homeserver: https://matrix.agentteams.local
+  user_id: "@agentteams-worker:agentteams.local"
+  access_token_ref: agentteams/matrix/access-token   # 只引用，不放密钥
+  rooms: ["!operations:agentteams.local"]
+  allow_from: ["@operator:agentteams.local"]          # 私聊白名单
+  group_allow_from: ["@operator:agentteams.local"]    # 群聊白名单
+  require_mention: true                               # 只响应 @
+  history_limit: 50
+  history_mode: mention-buffer
+```
+
+在 OpenClaw 上，`require_mention` 投影为每个房间的 `groups.<room>.requireMention`，`rooms` 投影为 `autoJoin: "allowlist"` 加 `autoJoinAllowlist`。发布博客说的"只有被 @ 才触发 LLM 调用"，落到实现上就是这一项配置。
+
+### sidecar 协议
+
+sidecar 让运行时不必内嵌 Matrix 客户端：Unix socket 权限为 0600，每行一个 JSON；首帧握手时协议版本必须一致，否则断开且不回退到原生 Matrix；一个 Agent 只有一个 sidecar、同时只允许一个连接；Matrix 凭证不经过这个协议。
+
+```
+{"type":"hello","protocol":1,"agent":"worker-a","capabilities":["text","media","e2ee","threads"]}
+{"type":"inbound","event_id":"$…","room_id":"!…","sender":"@…","text":"…","media":[],"mentions":[],"thread_root":null,"ts":0}
+{"type":"outbound","room_id":"!…","text":"…","reply_to":null,"kind":"final","media":[]}
+{"type":"typing","room_id":"!…","state":"start"}
+{"type":"ack","event_id":"$…"}
+{"type":"error","code":"…","message":"…"}
+```
+
+对运行时来说，它只需要"收一条文本、发一条文本"。
+
+### 控制器的 AppService：建号和唤醒，不转发消息
+
+Go 控制器可以以 Matrix Application Service 身份运行（`MatrixAppServiceEnabled`），但它的职责只有两项：
+
+- **建账号**：AppService 模式下用 `EnsureAppServiceUser` 为 Worker 和 Manager 创建 Matrix 用户，不需要密码（`internal/service/provisioner.go`）
+- **唤醒**：homeserver 通过 `PUT /transactions` 把事件推给控制器（`internal/server/appservice_handler.go`），控制器发现某个休眠的 Worker 被 @ 了，就把它从 Sleeping 改为 Running
+
+消息的收发仍然由各 Worker 容器里运行时自己的 Matrix 客户端（或 sidecar）完成，控制器不做消息中转。
+
+```mermaid
+flowchart LR
+    H["人<br/>Element"] --- HS["Tuwunel<br/>homeserver"]
+    HS --- OC["OpenClaw Worker<br/>内置 Matrix 频道"]
+    HS --- QP["QwenPaw / Hermes Worker<br/>Harness 原生频道"]
+    HS --- SC["Matrix sidecar"]
+    SC -- "JSON over Unix socket" --- RT["其他运行时"]
+    HS -- "AppService 推送" --> C["agentteams-controller<br/>建号、@ 时唤醒休眠 Worker"]
+```
+
+这条路线能走通，前提是主流个人 Agent 运行时已经把 IM 接入做成了插件。它不需要在 Matrix 和 Agent 之间再加一层协议翻译（例如 A2A）。
+
 ## Matrix 只管通信
 
 AgentCore 文章的分工说得很清楚：
@@ -152,7 +223,7 @@ AgentCore 文章的分工说得很清楚：
 | | AgentTeams | 本站设计 |
 |---|---|---|
 | IM 层 | Matrix（Tuwunel） | Matrix（任意 homeserver） |
-| Agent 接入 | AppService | AppService（Agent 网关） |
+| Agent 接入 | 每个 Agent 是独立的 Matrix 用户，由运行时的 Matrix 频道或 sidecar 直接收发；控制器的 AppService 只负责建号和 @ 唤醒 | 一个 Agent 网关作为 AppService 托管所有 Agent 账号并代为收发，Agent 侧不需要 Matrix 客户端 |
 | Agent 之间协作 | 房间里的对话，Manager 协调；不用 A2A | 同样以房间对话为主；可叠加 AG-UI 子 Agent、A2A |
 | 任务状态 | 独立的任务服务 | 状态事件或任务服务；AG-UI 活动消息给自己的客户端 |
 | 富前端 | 开源版没有，只用 Matrix 客户端；AgentCore 列出了 AG-UI 接入 | Matrix + AG-UI 双通道，见[与 AG-UI 联合](../with-ag-ui/) |

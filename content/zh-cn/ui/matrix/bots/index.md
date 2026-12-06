@@ -23,7 +23,7 @@ description: >
 | 加密 | 成熟：SDK 自带 | 难：相关提案还没合并（见下文） |
 | 适合 | 单个 Agent、接入别人的服务器 | **Agent 网关**：自己部署 homeserver，统一托管所有 Agent |
 
-阿里 AgentTeams 用的是 AppService（发布说明里提到 "Matrix AppService"）。本站推荐的架构也是：**一个 Agent 网关作为 AppService，托管所有 Agent 账号**。
+阿里 AgentTeams 两种都用：控制器是 AppService，负责建号和在 Worker 被 @ 时唤醒它；消息收发则由每个 Agent 运行时自带的 Matrix 频道完成，相当于每个 Agent 一个普通客户端账号（见 [AgentTeams 案例](../agentteams/#agent-怎么接入-matrix)）。本站推荐的架构是：**一个 Agent 网关作为 AppService，托管所有 Agent 账号并代为收发**，Agent 侧不需要 Matrix 客户端。
 
 ## AppService
 
