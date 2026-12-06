@@ -7,7 +7,7 @@ description: >
   阿里 AgentScope 团队开源的多 Agent 协作系统：人和 Agent 在 Matrix 房间里协作，任务、权限、凭证、文件放在 Matrix 之外
 ---
 
-> 依据：[agentscope-ai/AgentTeams](https://github.com/agentscope-ai/AgentTeams) README 与发布记录、[阿里云 AgentTeams 产品页](https://www.aliyun.com/product/agentteams)、[What Does Alibaba Cloud's Agent Infra Look Like](https://www.alibabacloud.com/blog/what-does-alibaba-clouds-agent-infra-look-like_603177)（2026-05-26）、[AgentTeams 深度解析](https://www.cnblogs.com/itech/p/23206961)（博客园 iTech，2026-10-06）、[阿里云 AgentCore 多 Agent 协作架构及实践](https://www.cnblogs.com/alisystemsoftware/p/23577216)（阿里云云原生，2026-11-06），2026-12 查阅；另在仓库源码（提交 `74de68f`，2026-12-02）中检索了 AG-UI、A2A 的使用情况，并阅读了仓库内的设计文档和发布博客；Agent 如何接入 Matrix 一节依据提交 `9f87023`（2026-12-06）的源码。
+> 依据：[agentscope-ai/AgentTeams](https://github.com/agentscope-ai/AgentTeams) README 与发布记录、[阿里云 AgentTeams 产品页](https://www.aliyun.com/product/agentteams)、[What Does Alibaba Cloud's Agent Infra Look Like](https://www.alibabacloud.com/blog/what-does-alibaba-clouds-agent-infra-look-like_603177)（2026-05-26）、[AgentTeams 深度解析](https://www.cnblogs.com/itech/p/23206961)（博客园 iTech，2026-10-06）、[阿里云 AgentCore 多 Agent 协作架构及实践](https://www.cnblogs.com/alisystemsoftware/p/23577216)（阿里云云原生，2026-11-06），2026-12 查阅；另在仓库源码（提交 `74de68f`，2026-12-02）中检索了 AG-UI、A2A 的使用情况，并阅读了仓库内的设计文档和发布博客；"Agent 怎么接入 Matrix""接入钉钉、飞书"两节依据提交 `9f87023`（2026-12-06）的源码和文档。
 
 ## 是什么
 
@@ -59,7 +59,7 @@ flowchart TB
 | 任务模型（AgentCore 文章） | Task：整体任务（目标、团队、验收要求）；SubTask：分工（谁做什么、依赖、状态）；Result：交付（产物、版本、评审意见） |
 | 凭证 | Worker 只拿 consumer token，真实的 API Key、GitHub PAT 留在网关 |
 | 文件 | MinIO 共享文件系统，Matrix 消息里只放引用 |
-| 外部 IM | 内置 Matrix 省掉了钉钉、飞书的接入成本；同时也能通过关联 Leader Agent 的机器人从钉钉、飞书、企业微信访问 |
+| 外部 IM | 内置 Matrix 省掉了钉钉、飞书的接入成本；同时也能通过关联 Leader Agent 的机器人从钉钉、飞书、企业微信访问。不是桥接，见[接入钉钉、飞书](#接入钉钉飞书) |
 | 前端接入（AgentCore） | Web 协作客户端、钉钉、飞书、企业微信，以及 **AG-UI 协议接入** |
 
 ## 用了哪些协议：Matrix，没有 AG-UI 和 A2A
@@ -206,6 +206,80 @@ flowchart LR
 
 这条路线能走通，前提是主流个人 Agent 运行时已经把 IM 接入做成了插件。它不需要在 Matrix 和 Agent 之间再加一层协议翻译（例如 A2A）。
 
+## 接入钉钉、飞书
+
+**钉钉、飞书不是桥接进 Matrix 的，而是 Agent 运行时上和 Matrix 并列的另一个 IM 频道。** 钉钉、飞书里的人直接和 Leader 或 Worker 的机器人对话，这些消息不进入 Matrix 房间，钉钉用户也不会被映射成 Matrix 用户。仓库里没有 mautrix 这类 Matrix 桥接器。
+
+### 原理：运行时多开一个频道
+
+同一个 Agent 可以同时启用 `matrix` 和 `dingtalk` 两个频道（以 OpenClaw 为例）：
+
+```json
+"channels": {
+  "matrix":   { "enabled": true, "homeserver": "...", "...": "..." },
+  "dingtalk": { "enabled": true, "clientId": "appKey", "clientSecret": "...",
+                "robotCode": "...", "dmPolicy": "allowlist", "groupPolicy": "allowlist" }
+}
+```
+
+钉钉机器人用 **Stream 模式**连接，不需要公网 IP。钉钉、飞书的应用和机器人仍然要按各平台流程申请、审批。README 说"不需要申请飞书/钉钉机器人"，指的是只用内置 Matrix 的情况。
+
+### 四种接法
+
+| 方式 | 适用 | 说明 | 依据 |
+|---|---|---|---|
+| 手工改 `openclaw.json` | OpenClaw 的 Manager、Worker | 安装社区插件 [`soimy/openclaw-channel-dingtalk`](https://github.com/soimy/openclaw-channel-dingtalk)，在 `plugins` 和 `channels` 中加入 `dingtalk`。Worker 的配置要在 manager 容器里修改（它通过 MinIO 同步），在 worker 容器里直接改会在重启后被覆盖。飞书、企业微信、Discord、Telegram 按 OpenClaw 渠道文档配置 | `docs/zh-cn/usage/integrations/dingtalk.md`；FAQ"如何对接飞书/钉钉/企业微信/Discord/Telegram" |
+| 让 Manager 自己配置 | Manager | 把已有的 OpenClaw 配置文件路径告诉 Manager，或者作为附件发给它，让它把相同的频道加到自己的配置里 | 同上 FAQ |
+| 声明式 CRD | Worker | `Worker.spec.channels.dingtalk`：`clientId`、`clientSecret`、`robotCode`、`streaming`、`showThinking`、`showToolCalls`、`messageType`（`markdown` 或 `card`）、`cardTemplateId`；控制器校验后写入运行时配置。`spec.channels` 只有 `dingtalk` 和 `matrix` 两项，没有飞书 | `agentteams-controller/api/v1beta1/types.go`（`ChannelsSpec`）、`internal/service/runtime_config.go` |
+| 图形界面 / API | QwenPaw Worker，仅 embedded 模式 | 控制器代理 QwenPaw 的频道 API（`/api/v1/workers/{name}/channels/{channel}`），支持 QQ、钉钉、飞书、微信等；表单由频道 schema 驱动，部分频道支持扫码登录。L2 用户修改凭证需要 `channel_secrets` 能力，凭证写入记入审计；Team Leader 只读 | `docs/zh-cn/design/worker-channels-api.md`、`internal/server/worker_channels.go` |
+
+钉钉的支持最完整：有 CRD 字段、回复路由，阿里内网的阿里钉也有专门的配置步骤。飞书主要依靠运行时自身的频道能力，TeamHarness 的提示词提到了它，但没有对应的 CRD 字段。
+
+### 来源频道和任务房间
+
+TeamHarness 区分两类协作场所（`plugins/teamharness/prompts/team/TEAMS.md`）：
+
+| 场所 | 是什么 | 用途 |
+|---|---|---|
+| 来源频道（requester room） | 钉钉、飞书、微信等外部频道，或 Matrix 私聊、团队房间 | 接收需求、澄清、给需求方回话 |
+| 任务房间（task room） | **只能是 Matrix 房间**，名称以 `TASK：<projectId>` 开头，或带项目、任务标记 | 创建项目、拆分、分派、提交结果、检查、验收 |
+
+钉钉里提出的需求这样进入团队协作：
+
+```mermaid
+sequenceDiagram
+    participant U as 钉钉用户
+    participant L as Leader（钉钉频道）
+    participant R as Matrix 任务房间
+    participant W as Worker
+    U->>L: 在钉钉群 @机器人 提需求
+    L->>R: 发送带 TeamHarness 标记的 PROJECT_REQUESTED 事件<br/>附结构化 replyRoute（dingtalk / 用户 / 会话）
+    R->>L: QwenPaw Matrix 频道把带标记的自发事件当作本房间的新事件
+    L->>W: 在任务房间拆分任务、@Worker
+    W->>R: 提交结果
+    L->>U: 按 replyRoute 用 message 工具发回原钉钉会话
+```
+
+- `replyRoute` 的结构是 `{channel, targetUser, targetSession}`；需求方记作 `dingtalk:{user_id}:{session_id}`，Matrix 来源只记房间。解析代码在 `plugins/teamharness/mcp/transport/route.py`，发送规则见 `plugins/teamharness/skills/team/communication/SKILL.md`
+- `PROJECT_REQUESTED` 必须带结构化的 `replyRoute`，否则工具拒绝发送；不带标记的普通 Matrix 消息会被目标房间当作 Leader 自己的普通发言忽略
+- 提示词明确禁止用 `chat_with_agent`、`spawn_subagent` 等运行时内部工具协调 Worker，Worker 之间的协作必须走 Matrix 任务房间
+
+### 主动通知
+
+Manager 有一个"主通知频道"（`~/primary-channel.json`，见 `manager/agent/skills/channel-management/references/primary-channel.md`）：
+
+- 管理员第一次从某个非 Matrix 频道私信 Manager 时，Manager 会询问是否把它设为主通知频道
+- 提醒、心跳、任务进展、升级请示，优先通过 OpenClaw 内置的 `message` 工具发到这个频道；没有设置时回退到 Matrix 私信
+- 在 Matrix 房间里卡在需要管理员决定的问题上时，Manager 通过钉钉、飞书等发出请示；管理员回复后，它回到原来的 Matrix 房间继续，并 @ 相关 Worker
+
+### 影响
+
+| 方面 | 结果 |
+|---|---|
+| 可见性 | 钉钉、飞书只是入口和通知通道。Worker 之间的讨论只在 Matrix 里，钉钉用户要旁观或插话得打开 Element |
+| 身份 | 同一个 Agent 同时持有多个 IM 账号（Matrix 用户、钉钉机器人……），各平台会话互相独立；跨平台的衔接靠 `replyRoute` 和 Leader 中转 |
+| 与桥接方案对比 | 标准 Matrix 桥接会把钉钉群映射成一个 Matrix 房间，两边看到同样的消息；AgentTeams 没有这样做 |
+
 ## Matrix 只管通信
 
 AgentCore 文章的分工说得很清楚：
@@ -228,6 +302,7 @@ AgentCore 文章的分工说得很清楚：
 | 任务状态 | 独立的任务服务 | 状态事件或任务服务；AG-UI 活动消息给自己的客户端 |
 | 富前端 | 开源版没有，只用 Matrix 客户端；AgentCore 列出了 AG-UI 接入 | Matrix + AG-UI 双通道，见[与 AG-UI 联合](../with-ag-ui/) |
 | 文件 | MinIO，消息里放引用 | Matrix 媒体仓库（`m.file`） |
+| 钉钉、飞书 | 运行时上并列的 IM 频道，只做需求入口和通知；协作在 Matrix 任务房间，结果按 `replyRoute` 发回 | 桥接器（AppService）把外部 IM 用户映射成 Matrix 虚拟用户，见[三个场景](../scenarios/) |
 | 凭证与工具 | Higress 网关托管 MCP 和凭证 | 网关与工具侧控制，不由房间决定 |
 
 资料里没有说明 AgentTeams 怎么处理流式输出、自定义事件类型和端到端加密。
