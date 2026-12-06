@@ -126,14 +126,47 @@ flowchart TB
 |---|---|
 | 协作过程可见、可审计 | 房间时间线，持久历史 |
 | 人随时介入、纠正某个 Agent | 人和 Agent 是平等的房间成员；`m.mentions` |
-| 不用自己做 IM 和客户端，省掉钉钉、飞书的接入和审批 | 现成的 homeserver（Tuwunel）和客户端（Element、FluffyChat） |
+| 不用自己做 IM 和客户端，省掉钉钉、飞书的接入和审批 | 现成的 homeserver（Tuwunel）和客户端（Element、FluffyChat）；这是替代钉钉、飞书，不是接入它们，见下文澄清 |
 | 开放、可自托管、可联邦 | 开放协议，联邦 |
 | 不同运行时的 Agent 在一起协作 | 房间不关心成员是什么实现 |
 | 共享上下文、按需唤醒 | 群聊上下文 + 只响应 @ |
 
-同时它也清楚 Matrix 的边界：文件放 MinIO，凭证放 Higress 网关，任务状态放任务服务，见下一节。
+同时它也清楚 Matrix 的边界：文件放 MinIO，凭证放 Higress 网关，任务状态放任务服务，见 [Matrix 只管通信](#matrix-只管通信)。
 
 iTech 文章的分析与此一致：IM 天然提供可见性、人工介入和现成的客户端生态。
+
+### 澄清："Matrix 生态"不包括钉钉、飞书
+
+官方资料多次把 Matrix 生态和钉钉、飞书放在一起讲，容易让人以为钉钉、飞书是通过 Matrix 接进来的。其实**钉钉、飞书都不支持 Matrix 协议**：它们是封闭的私有 IM，不提供 Matrix 联邦或客户端接入；Matrix 社区也没有成熟的钉钉、飞书桥接器。mautrix 系列覆盖 Discord、Telegram、Slack、WhatsApp 等，中国平台只有社区维护的 QQ（[matrix-qq](https://github.com/duo/matrix-qq)）、微信桥（见 [Matrix.org 桥接器列表](https://matrix.org/ecosystem/bridges/wechat/)）。
+
+资料里其实是两种不同的说法：
+
+**说法一：用 Matrix 代替钉钉、飞书**（README）
+
+> 使用 Element IM 客户端+Tuwunel IM 服务器（均基于 Matrix 实时通信协议）：节省钉钉、飞书 IM 的接入和企业内的审批成本……同时支持以 OpenClaw 原生的方式接入 IM。
+
+意思是：不想申请钉钉、飞书机器人的话，用内置的 Matrix 和 Element 就能直接开始用。这里的"客户端生态"只指 Matrix 客户端（Element、FluffyChat）。后半句"以 OpenClaw 原生的方式接入 IM"，指的是在运行时上另开一个频道，和 Matrix 无关，见[接入钉钉、飞书](#接入钉钉飞书)。
+
+**说法二：Matrix 作为统一通信层，"一次接入，处处可用"**（[`blog/zh-cn/agentteams-1.0.4-release.md`](https://github.com/agentscope-ai/AgentTeams/blob/main/blog/zh-cn/agentteams-1.0.4-release.md)，HiClaw 1.0.4 发布博客）
+
+博客先把"OpenClaw 支持十几种消息渠道 —— Discord、Telegram、Slack、飞书、钉钉、微信……"列为新运行时接入的痛点，然后说 Worker "只需要实现 Matrix Channel —— 一个协议，搞定所有渠道"，就能"复用 Manager 支持的所有 Channel 生态"。这里有两处含糊：
+
+- 架构图里 Manager 下面画的是 Discord、Telegram、Slack，并标注"通过桥接"，没有画飞书、钉钉；这三个平台正好都有成熟的 mautrix 桥
+- 开源仓库里没有部署任何 Matrix 桥接器。实际做法是：Worker 只说 Matrix；Manager（OpenClaw）另外挂着飞书、钉钉等频道，负责接需求、发通知。"复用 Manager 的 Channel 生态"的真实含义是**由 Manager 在两边中转**，不是让钉钉消息经过 Matrix 协议流转
+
+**源码说得很直白。** 代码和提示词把钉钉、飞书一律称为 non-Matrix channel：
+
+- `plugins/teamharness/skills/team/file-sharing/SKILL.md`："DingTalk, Feishu, WeChat, and other non-Matrix requester channels do not receive TeamHarness `artifact publish_file` room files"。Matrix 房间里的文件卡片到不了钉钉，只能在回复里写 `shared/...` 路径
+- `plugins/teamharness/skills/team/communication/SKILL.md`：给钉钉、飞书的报告不要把文件说成聊天附件或文件卡片
+- `plugins/teamharness/prompts/team/TEAMS.md`：钉钉、飞书只能做来源频道，任务房间必须是 Matrix 房间
+
+| 宣传说法 | 实际情况 |
+|---|---|
+| 利用 Matrix 生态，对接各种 IM 客户端 | 只限 Matrix 客户端（Element、FluffyChat 等） |
+| 能从钉钉、飞书访问 | 靠 OpenClaw、QwenPaw 的原生频道插件，与 Matrix 协议无关 |
+| Worker 实现 Matrix 就能获得十几种渠道 | 靠 Manager 挂多个频道再中转；博客图中的"桥接"在开源仓库里没有实现 |
+
+Matrix 在这里解决的是 **Agent 之间、Agent 和人之间的协作面**；钉钉、飞书是另外接上的入口。两者是并列关系，不是在 Matrix 协议之上的包含关系。
 
 ## Agent 怎么接入 Matrix
 
